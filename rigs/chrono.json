@@ -1,7 +1,6 @@
 {
   "height": 610,
   "width": 470,
-  "sitDepth": 23,
   "tube": { "root": 62, "width": 25, "colors": ["#2b6650", "#38795f", "#82b09c"] },
   "body": {
     "x": -185, "y": -610, "pivot": [0, -180],

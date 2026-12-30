@@ -1,6 +1,8 @@
 // Runs inside the browser, against a copy of dist/ and nothing else.
 import { PetController, loadPets, RIG_STATES, STATES, TRANSITIONS } from "/dist/pet-controller.js";
 
+/** The drawing's layers without the seat: legs, arms, body, hands. */
+const layers = (element) => [...element.querySelectorAll(".pet-rig > g:not(.pet-rig-seat)")];
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 const pets = await loadPets("/dist/pets.json");
@@ -281,7 +283,7 @@ export const groups = {
     async "limbs move separately while the body stays put"() {
       const { pet, element } = await make({ pet: puppet });
       const parts = () => {
-        const [legs, arms, body] = element.querySelectorAll(".pet-rig > g");
+        const [legs, arms, body] = layers(element);
         return {
           feet: [...legs.querySelectorAll("image")].map((n) => n.getAttribute("transform")).join(),
           arms: [...arms.children].map((g) => g.firstChild.getAttribute("d")),
@@ -327,16 +329,46 @@ export const groups = {
     async "limbs are optional, and moves that need them are refused"() {
       const abilities = async (id) => {
         const { pet, element } = await make({ pet: pets.find((p) => p.id === id) });
-        const parts = [...element.querySelectorAll(".pet-rig > g")].slice(0, 2).map((g) => g.children.length);
+        const parts = layers(element).slice(0, 2).map((g) => g.children.length);
         return [...parts, pet.canEnter("wave"), pet.canEnter("sit"), pet.canEnter("dance")].join();
       };
       equal(await abilities("heart"), "2,2,true,true,true");
       equal(await abilities("bladder"), "2,0,false,true,true");
       equal(await abilities("couch"), "0,0,false,false,true");
     },
+    async "sitting is on a seat, which goes away on standing up"() {
+      const { pet, element } = await make({ pet: puppet, size: 200 });
+      const seat = element.querySelector(".pet-rig-seat");
+      const body = layers(element)[2];
+      equal(getComputedStyle(seat).visibility, "hidden");
+      const standing = body.getBoundingClientRect().bottom;
+      await pet.sit();
+      await sleep(1000);
+      equal(getComputedStyle(seat).visibility, "visible");
+      const sitting = body.getBoundingClientRect().bottom;
+      const { top, bottom } = seat.getBoundingClientRect();
+      assert(sitting > standing + 5, `lowers from ${standing} to ${sitting}`);
+      assert(sitting > top && sitting < (top + bottom) / 2, `rests at ${sitting} on a seat from ${top} to ${bottom}`);
+      await pet.stop();
+      await sleep(800);
+      equal(getComputedStyle(seat).visibility, "hidden");
+    },
+    async "walking feet pass each other, both pointing ahead"() {
+      const { pet, element } = await make({ pet: puppet, size: 200, speed: 100 });
+      const shoes = [...element.querySelectorAll(".pet-rig-foot")];
+      pet.walkTo(300);
+      await sleep(600);
+      const order = new Set();
+      while (pet.state === "walk" && pet.position < 280) {
+        await frame();
+        const [left, right] = shoes.map((shoe) => shoe.getBoundingClientRect().x);
+        order.add(Math.sign(left - right));
+      }
+      assert(order.has(1) && order.has(-1), `order ${[...order]}`);
+    },
     async "a pet without legs hops and never sinks into the ground"() {
       const { pet, element } = await make({ pet: pets.find((p) => p.id === "couch"), size: 200, speed: 150 });
-      const body = element.querySelector(".pet-rig > g:nth-of-type(3)");
+      const body = layers(element)[2];
       pet.walkTo(300);
       const heights = [];
       while (pet.state === "walk") { await frame(); heights.push(new DOMMatrix(getComputedStyle(body).transform).f); }
@@ -405,7 +437,7 @@ export const groups = {
     async "the avatar turns its head apart from its body, and its hands end the sleeves"() {
       const { pet, element } = await make({ pet: pets.find((p) => p.id === "avatar"), size: 200 });
       const angle = (node) => { const m = node.getCTM(); return (Math.atan2(m.b, m.a) * 180) / Math.PI; };
-      const body = element.querySelector(".pet-rig > g:nth-of-type(3)");
+      const body = layers(element)[2];
       await pet.pose({ head: 12 });
       await sleep(900);
       assert(Math.abs(angle(body)) < 0.5, `body at ${angle(body)}`);

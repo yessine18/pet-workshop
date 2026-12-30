@@ -175,7 +175,7 @@ Interrupted animations ease into the next one, and leftovers of an interrupted a
 
 ### CSS variables
 
-Set these on `.pet`: `--pet-size`, `--pet-intensity`, `--pet-duration`, `--pet-turn-duration`, `--pet-jump-height`, `--pet-fall-height`, `--pet-shadow-color`, `--pet-zzz-color`, `--pet-heart-color`. The two heights are fractions of the pet's size.
+Set these on `.pet`: `--pet-size`, `--pet-intensity`, `--pet-duration`, `--pet-turn-duration`, `--pet-jump-height`, `--pet-fall-height`, `--pet-shadow-color`, `--pet-zzz-color`, `--pet-heart-color`, `--pet-seat-color` (the stool puppets sit and sleep on). The two heights are fractions of the pet's size.
 
 ## Puppets
 
@@ -206,12 +206,12 @@ Each pet has limbs of its own kind:
 | teddy | stuffed limbs, padded paws |
 | uterus | ballet slippers with ribbons |
 
-Limbs have no visible joints: each is one curve that grows out of the body, and arms move on springs. Puppets play every state above with the limbs they have, blink, and can do more:
+Limbs have no visible joints: each is one curve that grows out of the body, and arms move on springs that also drag behind the body. Puppets play every state above with the limbs they have, blink, and can do more:
 
 | Command | Effect | May be followed by |
 |---|---|---|
 | `wave()` `shrug()` `dance()` | play once, then idle | anything but itself |
-| `sit()` | sit until told otherwise | anything but itself |
+| `sit()` | sit on a stool until told otherwise | anything but itself |
 | `pose(pose)` | take any position and hold it | anything |
 | `play(frames)` | play your own movement once | anything |
 
@@ -234,7 +234,9 @@ await pet.play([
 | `head` | degrees; only Avatar has a neck, others ignore it |
 | `leftHand`, `rightHand` | `"fist"`, `"open"` or `"palm"` |
 | `face` | `"neutral"`, `"closed"`; Heart also has `"joy"` and `"sad"` |
-| `knees`, `legsInFront` | 0 (straight) to 1 (bent); draw legs over the body, for sitting |
+| `seat` | 0 (standing) to 1 (sitting on the stool, which appears by itself) |
+| `turn` | 0 (legs to the front) to 1 (legs sideways, as when walking) |
+| `knees`, `legsInFront` | 0 (straight) to 1 (bent); draw legs over the body |
 
 Left and right are as seen on screen while the pet faces right. Parts you leave out stay as when standing. `at` is in seconds.
 

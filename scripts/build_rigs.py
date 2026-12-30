@@ -186,7 +186,6 @@ def build(pet: str) -> str:
         "height": height,
         "width": round(width),
         "visibleHeight": round((tall + lift) / height, 4),
-        "sitDepth": round((GROUND_TO_BODY - 22) / height * 100, 1) if has_legs else 0,
         "body": {
             "x": round(left, 1), "y": round(top, 1), "scale": round(scale, 4),
             "pivot": [0, -GROUND_TO_BODY - 14 if has_legs else 0],

@@ -632,7 +632,7 @@ export class PetController {
     const dt = walk.last ? Math.min((now - walk.last) / 1000, 0.05) : 0;
     walk.last = now;
     const remaining = Math.abs(walk.target - this.#x);
-    const acceleration = this.#speed * 5;
+    const acceleration = this.#speed * 3.4;
     walk.velocity = Math.min(
       this.#speed,
       walk.velocity + acceleration * dt,

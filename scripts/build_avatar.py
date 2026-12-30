@@ -254,7 +254,8 @@ def main() -> None:
     sleeve = {"root": 35, "top": 47, "width": 35, "soft": True, "look": "cloth", "overHand": True, "accent": "#141416",
               "colors": ["#1b1b1d", "#343437", "#707076"]}
     rig = {
-        "height": height, "width": 330, "sitDepth": round((FLOOR - HEM - 8) * UNIT / height * 100, 1),
+        "height": height, "width": 330,
+        "seat": {"height": 112, "drop": 80, "dangle": 0, "width": 190},
         "body": {
             "x": x, "y": y, "scale": UNIT / FINE, "pivot": at(MIDDLE, 256), "neck": at(*NECK),
             "torso": {"src": "avatar-torso", "x": x, "y": y},

@@ -24,7 +24,12 @@
       "rig": {
         "height": 557,
         "width": 330,
-        "sitDepth": 30.7,
+        "seat": {
+          "height": 112,
+          "drop": 80,
+          "dangle": 0,
+          "width": 190
+        },
         "body": {
           "x": -145.0,
           "y": -562.6,
@@ -216,7 +221,6 @@
         "height": 550,
         "width": 297,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -148.5,
           "y": -550.0,
@@ -327,7 +331,6 @@
         "height": 550,
         "width": 335,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -132.7,
           "y": -550.0,
@@ -499,7 +502,6 @@
         "height": 509,
         "width": 485,
         "visibleHeight": 0.9996,
-        "sitDepth": 25.1,
         "body": {
           "x": -200.0,
           "y": -508.8,
@@ -654,7 +656,6 @@
         "height": 411,
         "width": 400,
         "visibleHeight": 0.8287,
-        "sitDepth": 0,
         "body": {
           "x": -200.0,
           "y": -340.6,
@@ -707,7 +708,6 @@
       "rig": {
         "height": 610,
         "width": 470,
-        "sitDepth": 23,
         "tube": {
           "root": 62,
           "width": 25,
@@ -864,7 +864,6 @@
         "height": 335,
         "width": 400,
         "visibleHeight": 0.7924,
-        "sitDepth": 0,
         "body": {
           "x": -200.0,
           "y": -265.5,
@@ -925,7 +924,6 @@
         "height": 550,
         "width": 404,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -160.0,
           "y": -550.0,
@@ -1087,7 +1085,6 @@
         "height": 470,
         "width": 348,
         "visibleHeight": 0.8511,
-        "sitDepth": 0,
         "body": {
           "x": -173.9,
           "y": -400.0,
@@ -1148,7 +1145,6 @@
         "height": 464,
         "width": 400,
         "visibleHeight": 0.849,
-        "sitDepth": 0,
         "body": {
           "x": -200.0,
           "y": -393.9,
@@ -1209,7 +1205,6 @@
         "height": 550,
         "width": 390,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -153.9,
           "y": -550.0,
@@ -1369,7 +1364,6 @@
       "rig": {
         "height": 570,
         "width": 440,
-        "sitDepth": 23,
         "tube": {
           "root": 62,
           "width": 25,
@@ -1537,7 +1531,6 @@
         "height": 550,
         "width": 432,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -144.0,
           "y": -550.0,
@@ -1700,7 +1693,6 @@
         "height": 550,
         "width": 487,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -197.0,
           "y": -550.0,
@@ -1863,7 +1855,6 @@
         "height": 470,
         "width": 398,
         "visibleHeight": 0.8511,
-        "sitDepth": 0,
         "body": {
           "x": -198.8,
           "y": -400.0,
@@ -1924,7 +1915,6 @@
         "height": 470,
         "width": 240,
         "visibleHeight": 0.8511,
-        "sitDepth": 0,
         "body": {
           "x": -120.0,
           "y": -400.0,
@@ -1985,7 +1975,6 @@
         "height": 550,
         "width": 412,
         "visibleHeight": 1.0,
-        "sitDepth": 23.3,
         "body": {
           "x": -206.0,
           "y": -550.0,
@@ -2147,7 +2136,6 @@
         "height": 528,
         "width": 490,
         "visibleHeight": 1.0001,
-        "sitDepth": 24.2,
         "body": {
           "x": -200.0,
           "y": -528.0,
@@ -2308,7 +2296,6 @@
         "height": 470,
         "width": 368,
         "visibleHeight": 0.8511,
-        "sitDepth": 0,
         "body": {
           "x": -184.2,
           "y": -400.0,
@@ -2369,7 +2356,6 @@
         "height": 425,
         "width": 400,
         "visibleHeight": 1.0004,
-        "sitDepth": 30.1,
         "body": {
           "x": -200.0,
           "y": -425.2,
@@ -2480,7 +2466,6 @@
         "height": 468,
         "width": 400,
         "visibleHeight": 0.8495,
-        "sitDepth": 0,
         "body": {
           "x": -200.0,
           "y": -397.6,
@@ -2534,7 +2519,6 @@
         "height": 470,
         "width": 370,
         "visibleHeight": 0.8511,
-        "sitDepth": 0,
         "body": {
           "x": -184.8,
           "y": -400.0,

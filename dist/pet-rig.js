@@ -14,6 +14,8 @@
  *     knees,                              // 0 straight to 1 fully bent
  *     face, leftHand, rightHand,          // names of images in the rig
  *     legsInFront,                        // draw the legs over the body
+ *     seat,                               // 0 standing to 1 sitting on a seat
+ *     turn,                               // 0 legs to the front to 1 legs sideways
  *   }
  *
  * A rig may lack arms, legs or both. It then ignores those parts of a pose,
@@ -33,7 +35,7 @@ const NUMBERS = {
   rightUpper: 34, rightLower: 4, rightWrist: 0,
   leftX: 0, leftY: 0, leftTurn: 0,
   rightX: 0, rightY: 0, rightTurn: 0,
-  knees: 0.3,
+  knees: 0.3, seat: 0, turn: 0,
 };
 const NAMES = { face: "neutral", leftHand: "fist", rightHand: "fist", legsInFront: false };
 const REST = Object.freeze({ ...NUMBERS, ...NAMES });
@@ -61,7 +63,7 @@ export function readPose(pose = {}, base = REST) {
     } else if (key === "leftFoot" || key === "rightFoot") {
       const side = key.slice(0, -4);
       set(`${side}X`, value[0]); set(`${side}Y`, value[1]); set(`${side}Turn`, value[2]);
-    } else if (key === "knees" || key === "head") set(key, value);
+    } else if (["knees", "head", "seat", "turn"].includes(key)) set(key, value);
     else if (key in NAMES) flat[key] = value;
     else throw new RangeError(`Unknown pose part "${key}"`);
   }
@@ -74,6 +76,26 @@ function blend(a, b, t) {
   // Images cannot be mixed; swap them early, while the limb is still moving.
   for (const key in NAMES) out[key] = (t > 0.35 ? b : a)[key];
   return out;
+}
+
+/** Go from one pose to the next the way a body does: one foot after the other. */
+function shift(a, b, t) {
+  const pose = blend(a, b, smooth(t));
+  const change = abs(b.seat - a.seat);
+  if (change) {
+    pose.tilt += sin(t * PI) * 5 * change; // lean forwards to sit down or get up
+    pose.head += sin(t * PI) * 6 * change;
+  } else {
+    for (const [side, from] of [["left", 0], ["right", 0.35]]) {
+      const [x, y] = [`${side}X`, `${side}Y`];
+      const far = abs(a[x] - b[x]) + abs(a.turn - b.turn) * 6;
+      if (far < 3 || a[y] > 9 || b[y] > 9) continue;
+      const k = clamp01((t - from) / 0.65);
+      pose[x] = mix(a[x], b[x], smooth(k));
+      pose[y] = mix(a[y], b[y], smooth(k)) + sin(k * PI) * min(far * 0.35, 3.5);
+    }
+  }
+  return pose;
 }
 
 /** Value at time t of [[time, value], ...], easing between the points. */
@@ -96,24 +118,41 @@ const hop = (t, start, length, height) => {
 // ---- Movements ---------------------------------------------------------------
 // time: seconds one play lasts; absent for movements that go on until changed.
 // still: the moment that represents the movement when motion is reduced.
+//
+// What keeps them from looking mechanical: left and right never do quite the
+// same thing at the same time, the body leads while head and arms follow, big
+// movements are prepared by a small one the other way, and repeats fade.
 
-const STEP = 11; // how far a foot reaches forwards, % of height
+const STEP = 13; // how far a foot reaches forwards, % of height
+const STANCE = 0.6; // share of a stride that a foot is on the ground
+const HOP = 44; // distance of two hops for pets without legs, % of height
+
+/** Breathing, 0 to 1: in quicker than out. */
+function breathe(t, length) {
+  const p = (t / length) % 1;
+  return p < 0.4 ? smooth(p / 0.4) : 1 - smooth((p - 0.4) / 0.6);
+}
+/** Slow, never quite repeating drift between about -1 and 1. */
+const drift = (t) => (sin(t * 1.7) + sin(t * 2.9 + 1.3) * 0.6 + sin(t * 0.73 + 4) * 0.8) / 2.4;
 
 const MOVES = {
+  // Stand on one leg for a while, then on the other, and look around.
   idle: {
     still: 0,
     pose(t) {
-      const breath = sin((t / 3.2) * TAU);
-      const shift = sin((t / 7.4) * TAU);
-      // Now and then, tap a foot.
-      const tapping = t % 11 - 8;
-      const tap = tapping > 0 && tapping < 1.8 ? max(0, sin(tapping * TAU * 1.67)) : 0;
+      const breath = breathe(t, 3.8);
+      const loop = t % 14;
+      const weight = track(loop, [[0, 0], [1.3, 1], [5.2, 0.8], [6.7, -1], [11, -0.8], [12.6, 0]]);
+      const glance = track(loop, [[2.2, 0], [2.8, 1], [4.1, 0.9], [4.9, -0.2], [7.6, -0.2], [8.3, -1], [9.7, -0.8], [10.5, 0]]);
+      const tapping = clamp01(track(loop, [[8.6, 0], [8.9, 1], [10.1, 1], [10.4, 0]]));
+      const tap = tapping * max(0, sin(loop * TAU * 1.5));
       return {
-        body: { x: shift * 0.7, y: breath * 0.25 - 0.4, tilt: shift * 1.3, squash: breath * 0.01 },
-        leftArm: [34 + breath * 2.5 + shift * 2, 4 + breath * 3],
-        rightArm: [34 + breath * 2.5 - shift * 2, 4 + breath * 3],
-        rightFoot: [0, tap * 1.1, tap * 9],
-        head: sin((t / 5.3) * TAU) * 2.6 + tap * 2,
+        body: { x: weight * 1.7, y: breath * 0.35 - 0.5 - abs(weight) * 0.3, tilt: weight * 1.7 + drift(t) * 0.5, squash: breath * 0.018 - 0.008 },
+        leftArm: [34 + breath * 2 + drift(t * 0.8) * 2.4, 5 + breath * 2 + drift(t * 0.8 - 0.5) * 4],
+        rightArm: [34 + breath * 2 + drift(t * 0.7 + 9) * 2.4, 1 + breath * 2 + drift(t * 0.7 + 8.5) * 4],
+        rightFoot: [0, tap * 0.9, -tap * 9],
+        head: glance * 4.5 + drift(t * 0.6 + 3) * 1.2,
+        knees: 0.35,
       };
     },
   },
@@ -122,193 +161,254 @@ const MOVES = {
   walk: {
     still: 0,
     pose(t, { travel }) {
-      const cycle = travel / (STEP * 4);
+      const cycle = (travel * STANCE) / (STEP * 2);
       const foot = (offset) => {
         const p = (((cycle + offset) % 1) + 1) % 1;
-        if (p < 0.5) return [STEP - STEP * 4 * p, 0, 0];
-        const s = (p - 0.5) * 2;
-        return [mix(-STEP, STEP, smooth(s)), sin(s * PI) * 6.5, sin(s * TAU) * 16];
+        if (p < STANCE) {
+          // Land on the heel, roll over the whole foot, push off with the toes.
+          const k = p / STANCE;
+          const heel = 1 - clamp01(k / 0.13);
+          const push = clamp01((k - 0.7) / 0.3) ** 2;
+          return [STEP - STEP * 2 * k, heel * 0.7 + push * 3, push * 27 - heel * 13];
+        }
+        const s = (p - STANCE) / (1 - STANCE);
+        return [mix(-STEP, STEP, smooth(s)), mix(3, 0.7, s) + sin(s * PI) * 4.6, mix(27, -13, smooth(clamp01(s * 1.25)))];
       };
-      const swing = sin((cycle + 0.25) * TAU);
-      const rise = (1 - cos(cycle * 2 * TAU)) / 2;
+      // Lowest just after a foot lands, highest while the legs pass.
+      const rise = (1 - cos((cycle - 0.04) * 2 * TAU)) / 2;
+      const swing = cos((cycle - 0.03) * TAU); // 1: left leg and right arm in front
+      const arm = (forwards, sign) => {
+        const upper = 27 + sign * forwards * 25;
+        return [upper, upper + sign * (9 + max(0, forwards) * 30)];
+      };
       return {
-        body: { x: 0, y: -2.6 + rise * 2.4, tilt: 3 + swing * 3.2, squash: (rise - 0.5) * 0.03 },
-        leftArm: [38 + swing * 26, 2 + swing * 40],
-        rightArm: [38 - swing * 26, 2 - swing * 40],
-        head: sin((cycle * 2 + 0.1) * TAU) * 1.6,
+        body: { x: sin((cycle * 2 + 0.1) * TAU) * 0.5, y: -2.7 + rise * 2.3, tilt: 3.6 + sin((cycle + 0.05) * TAU) * 2.2, squash: (rise - 0.55) * 0.035 },
+        leftArm: arm(-swing, -1),
+        rightArm: arm(swing, 1),
+        head: -1 + sin((cycle * 2 + 0.3) * TAU) * 1.4,
         leftFoot: foot(0),
         rightFoot: foot(0.5),
+        knees: 0.6,
+        turn: 1,
       };
     },
   },
 
+  // Swing down, push off through the toes, hang, and catch the landing.
   jump: {
-    time: 1.1,
-    still: 0.5,
+    time: 1.3,
+    still: 0.6,
     pose(t) {
-      const air = hop(t, 0.26, 0.5, 42);
-      const crouch = track(t, [[0, 0], [0.18, -7], [0.27, 1], [0.76, 0], [0.84, -7.5], [1.1, 0]]);
-      const tuck = hop(t, 0.3, 0.44, 5);
-      const arms = track(t, [[0, 34], [0.18, 12], [0.36, 150], [0.66, 128], [0.84, 48], [1.1, 34]]);
+      const air = hop(t, 0.38, 0.5, 42);
+      const crouch = track(t, [[0, 0], [0.24, -8], [0.32, -8.8], [0.4, 1.5], [0.88, 0], [0.97, -9.5], [1.12, -1.5], [1.2, 0.5], [1.3, 0]]);
+      const arm = (late) => {
+        const upper = track(t - late, [[0, 34], [0.26, 60], [0.35, 62], [0.55, 152], [0.74, 136], [0.94, 66], [1.12, 26], [1.3, 34]]);
+        return [upper, upper + track(t - late, [[0, -30], [0.26, 14], [0.36, -24], [0.58, 24], [0.76, 34], [0.96, -8], [1.3, -30]])];
+      };
+      const tuck = hop(t, 0.46, 0.38, 6);
+      const toes = track(t, [[0.32, 0], [0.42, 26], [0.6, 20], [0.8, -8], [0.9, 0]]);
+      const lifted = track(t, [[0.3, 0], [0.38, 2.6], [0.46, 0]]);
       return {
         body: {
           y: air + crouch,
-          tilt: track(t, [[0, 0], [0.18, 4], [0.4, -3], [0.76, 2], [1.1, 0]]),
-          squash: track(t, [[0, 0], [0.18, -0.06], [0.3, 0.06], [0.5, 0], [0.76, 0.03], [0.84, -0.08], [0.97, 0.02], [1.1, 0]]),
+          tilt: track(t, [[0, 0], [0.24, 5], [0.42, -4], [0.8, 2], [0.97, 4], [1.3, 0]]),
+          squash: track(t, [[0, 0], [0.28, -0.06], [0.42, 0.06], [0.62, 0], [0.86, 0.035], [0.96, -0.085], [1.12, 0.02], [1.3, 0]]),
         },
-        leftArm: [arms, arms + track(t, [[0, -30], [0.36, 20], [0.84, -10], [1.1, -30]])],
-        rightArm: [arms, arms + track(t, [[0, -30], [0.36, 20], [0.84, -10], [1.1, -30]])],
-        leftFoot: [-tuck * 0.5, air + tuck, -tuck * 4],
-        rightFoot: [tuck * 0.5, air + tuck, tuck * 4],
-        face: t > 0.26 && t < 0.86 ? "joy" : "neutral",
-        ...(t > 0.26 && t < 0.86 && { leftHand: "open", rightHand: "open" }),
+        leftArm: arm(0.035),
+        rightArm: arm(0),
+        leftFoot: [-tuck * 0.4, air + tuck * 0.7 + lifted, -toes],
+        rightFoot: [tuck * 0.5, air + tuck * 1.15 + lifted, toes],
+        head: track(t, [[0, 0], [0.26, 6], [0.5, -6], [0.95, 8], [1.3, 0]]),
+        knees: 0.5,
+        face: t > 0.4 && t < 1 ? "joy" : "neutral",
+        ...(t > 0.4 && t < 0.98 && { leftHand: "open", rightHand: "open" }),
       };
     },
   },
 
   fall: {
-    time: 1.35,
-    still: 1.3,
+    time: 1.5,
+    still: 1.4,
     entersFromAbove: true,
     pose(t) {
       const drop = t < 0.5 ? 125 * (1 - (t / 0.5) ** 2) : 0;
-      const falling = t < 0.5;
-      const flail = falling ? sin(t * TAU * 4.5) * 22 : 0;
-      const settle = track(t, [[0.5, 0], [0.6, -11], [0.82, 1], [0.98, -2], [1.35, 0]]);
-      const arms = track(t, [[0, 142], [0.5, 142], [0.62, 62], [0.95, 38], [1.35, 34]]);
-      const lower = track(t, [[0, 165], [0.5, 165], [0.62, 95], [0.95, 14], [1.35, 4]]);
+      const falling = 1 - clamp01((t - 0.42) / 0.12);
+      const kick = (phase) => sin(t * TAU * 3.2 + phase) * falling;
+      const settle = track(t, [[0.5, 0], [0.61, -12], [0.72, -11], [1, 1], [1.16, -1.2], [1.5, 0]]);
+      const arm = (late, phase) => {
+        const upper = track(t - late, [[0, 142], [0.5, 146], [0.64, 74], [0.8, 58], [1.05, 26], [1.5, 34]]);
+        return [upper + kick(phase) * 22, upper + track(t - late, [[0, 24], [0.5, 30], [0.68, 40], [1.05, -14], [1.5, -30]]) + kick(phase - 0.8) * 26];
+      };
       return {
         body: {
           y: drop + settle,
-          tilt: track(t, [[0, -7], [0.5, 4], [0.8, -2], [1.35, 0]]),
-          squash: track(t, [[0, 0.04], [0.5, 0.05], [0.6, -0.12], [0.82, 0.03], [1.35, 0]]),
+          tilt: track(t, [[0, -7], [0.5, 4], [0.66, 7], [1, -2], [1.5, 0]]),
+          squash: track(t, [[0, 0.04], [0.5, 0.05], [0.6, -0.12], [0.74, -0.07], [0.98, 0.025], [1.5, 0]]),
         },
-        leftArm: [arms + flail, lower + flail],
-        rightArm: [arms - flail, lower - flail],
-        leftFoot: [falling ? -2 : 0, drop + (falling ? 3 + flail * 0.12 : 0), falling ? -14 : 0],
-        rightFoot: [falling ? 2 : 0, drop + (falling ? 3 - flail * 0.12 : 0), falling ? 14 : 0],
-        face: t < 0.95 ? "sad" : "neutral",
-        ...(t < 0.75 && { leftHand: "open", rightHand: "open" }),
+        leftArm: arm(0.03, 0),
+        rightArm: arm(0, 2.2),
+        leftFoot: [kick(0) * 2.5, drop + falling * (3 + kick(0) * 2.5), -16 * falling],
+        rightFoot: [kick(2.6) * 2.5, drop + falling * (3 + kick(2.6) * 2.5), 16 * falling],
+        head: track(t, [[0, -4], [0.5, -5], [0.68, 11], [1.05, -2], [1.5, 0]]),
+        knees: 0.5,
+        face: t < 1 ? "sad" : "neutral",
+        ...(t < 0.8 && { leftHand: "open", rightHand: "open" }),
       };
     },
   },
 
-  // Feet stay planted; the arms trail behind the body.
+  // A shiver that starts in the body and runs out through head and arms.
   shake: {
-    time: 1,
+    time: 1.25,
     still: 0,
     pose(t) {
-      const fade = track(t, [[0, 0], [0.12, 1], [0.6, 0.8], [1, 0]]);
-      const body = sin(t * TAU * 3.5) * fade;
-      const late = sin(t * TAU * 3.5 - 1.1) * fade;
+      const wave = (late) => {
+        const at = max(0, t - late);
+        return sin(TAU * (3.5 * at - 0.55 * at * at)) * track(at, [[0, 0], [0.18, 1], [0.6, 0.75], [1.15, 0]]);
+      };
+      const fade = track(t, [[0, 0], [0.15, 1], [0.8, 0.6], [1.25, 0]]);
       return {
-        body: { x: body * 1.6, y: -1.2 * fade, tilt: body * 8 },
-        leftArm: [44 + late * 24, 20 + late * 42],
-        rightArm: [44 - late * 24, 20 - late * 42],
+        body: { x: wave(0) * 1.5, y: -1.8 * fade, tilt: wave(0.02) * 6.5, squash: -0.02 * fade },
+        leftArm: [44 + wave(0.09) * 20, 18 + wave(0.16) * 40],
+        rightArm: [44 - wave(0.1) * 20, 18 - wave(0.17) * 40],
+        head: -wave(0.07) * 11,
+        knees: 0.5,
       };
     },
   },
 
+  // Three hops of joy, each smaller than the one before.
   happy: {
-    time: 1.9,
-    still: 0.4,
+    time: 2.15,
+    still: 0.42,
     pose(t) {
-      const air = hop(t, 0.18, 0.38, 13) + hop(t, 0.72, 0.38, 13) + hop(t, 1.26, 0.38, 13);
-      const crouch = -3.5 * max(0, cos(((t - 0.1) / 0.54) * TAU)) * (t < 1.75 ? 1 : 0);
-      const side = t < 0.64 ? -1 : t < 1.18 ? 1 : -1;
-      const kick = air / 13;
-      const pump = sin(t * TAU * 3.7) * 14;
+      const hops = [[0.2, 0.44, 14], [0.8, 0.4, 11], [1.36, 0.32, 6.5]];
+      const lift = (at) => hops.reduce((sum, [start, length, height]) => sum + hop(at, start, length, height), 0);
+      const air = lift(t);
+      const crouch = track(t, [[0, 0], [0.13, -5], [0.22, 0], [0.64, 0], [0.72, -5], [0.82, 0], [1.2, 0], [1.28, -4], [1.38, 0], [1.68, 0], [1.76, -3.4], [1.95, 0.3], [2.15, 0]]);
+      const side = track(t, [[0, 0], [0.4, -1], [0.72, 0], [1, 1], [1.28, 0], [1.52, -0.6], [1.8, 0]]);
+      const arm = (late) => {
+        const up = track(t - late, [[0, 0], [0.14, -0.12], [0.36, 1], [1.62, 0.9], [2.15, 0]]);
+        const pump = (lift(t - late) / 14 - 0.4) * up;
+        return [mix(34, 132, up) + pump * 22, mix(4, 158, up) + pump * 34];
+      };
       return {
-        body: { y: air + crouch, tilt: side * kick * 7, squash: crouch * 0.012 + kick * 0.02 },
-        leftArm: [142 + pump, 172 + pump],
-        rightArm: [142 - pump, 172 - pump],
-        leftFoot: side < 0 ? [-6 * kick, air + 4 * kick, -24 * kick] : [0, air, 0],
-        rightFoot: side > 0 ? [6 * kick, air + 4 * kick, 24 * kick] : [0, air, 0],
-        face: "joy", leftHand: "open", rightHand: "open",
+        body: { x: side * 1.2, y: air + crouch, tilt: side * 6, squash: crouch * 0.011 + (air / 14) * 0.02 },
+        leftArm: arm(0.03),
+        rightArm: arm(0),
+        leftFoot: [min(0, side) * 5, air + max(0, -side) * (air / 14) * 5, min(0, side) * 24],
+        rightFoot: [max(0, side) * 5, air + max(0, side) * (air / 14) * 5, max(0, side) * 24],
+        head: -side * 6 + crouch * -0.8,
+        knees: 0.5,
+        face: "joy",
+        ...(t > 0.15 && t < 1.95 && { leftHand: "open", rightHand: "open" }),
       };
     },
   },
 
-  // Settles onto the ground and dozes, nodding slowly.
+  // Dozing on a seat: sinks to one side bit by bit, then catches itself.
   sleep: {
     still: 0,
-    pose(t, { sitDepth }) {
-      const breath = sin((t / 4.6) * TAU);
+    pose(t) {
+      const breath = breathe(t, 4.8);
+      const nod = track(t % 11, [[0, 0], [7.4, 1], [8.2, 1.15], [8.55, 0.1], [9.2, 0.25], [11, 0]]);
       return {
-        body: { y: -sitDepth + breath * 0.35, tilt: 3.5 + breath * 1.4, squash: -0.015 + breath * 0.02 },
-        leftArm: [30 + breath * 2, 2], rightArm: [24 + breath * 2, -4],
-        leftFoot: [-14, 0, -24], rightFoot: [14, 0, 24],
-        knees: 0.55, legsInFront: true, face: "closed", head: 9 + breath * 2.5,
+        body: { y: breath * 0.4 - 0.6, x: nod * 0.8, tilt: 2 + nod * 5, squash: breath * 0.026 - 0.018 },
+        leftArm: [27 + breath * 1.5, -2 + nod * 3], rightArm: [25 + breath * 1.5, -6 - nod * 3],
+        leftFoot: [0, 0, 0], rightFoot: [0, 0, 0],
+        head: 5 + nod * 11 - breath * 1.6,
+        seat: 1, legsInFront: true, face: "closed",
       };
     },
   },
 
+  // On a seat, legs over the edge, swinging them now and then.
   sit: {
     still: 0,
-    pose(t, { sitDepth }) {
-      const breath = sin((t / 3.4) * TAU);
-      // Feet sway from the heels, out of step with each other.
+    pose(t) {
+      const breath = breathe(t, 3.9);
+      const loop = t % 12;
+      const lean = track(loop, [[0, 0], [2.4, 0], [3.4, 1], [6.2, 0.8], [7.4, -0.8], [10.4, -0.7], [11.6, 0]]);
+      const swinging = track(loop, [[0, 0.25], [1, 1], [5, 1], [6.4, 0.2], [9, 0.2], [11, 0.5], [12, 0.25]]);
+      const leg = (phase) => sin(t * 3.1 + phase) * swinging;
       return {
-        body: { y: -sitDepth + breath * 0.25, tilt: sin((t / 5.2) * TAU) * 2, squash: breath * 0.01 },
-        leftArm: [48, 8 + breath * 2], rightArm: [48, 8 + breath * 2],
-        leftFoot: [-14, 0, -16 + sin(t * 2.6) * 12], rightFoot: [14, 0, 16 + sin(t * 2.6 + 1.4) * 12],
-        knees: 0.55, legsInFront: true, head: sin((t / 4.1) * TAU) * 4,
+        body: { x: lean * 0.7, y: breath * 0.35, tilt: lean * 2.6 + drift(t * 0.7) * 0.5, squash: breath * 0.016 - 0.006 },
+        leftArm: [28 + lean * 2 + breath, -3 + breath * 2], rightArm: [28 - lean * 2 + breath, -6 + breath * 2],
+        leftFoot: [leg(0) * 1.6, max(0, leg(0.5)) * 1.4, leg(-0.4) * 11],
+        rightFoot: [leg(2.5) * 1.6, max(0, leg(3)) * 1.4, leg(2.1) * 11],
+        head: -lean * 4 + drift(t * 0.6 + 2) * 2,
+        seat: 1, legsInFront: true,
       };
     },
   },
 
   wave: {
-    time: 2.5,
-    still: 0.4,
+    time: 2.7,
+    still: 0.75,
     pose(t) {
-      const beat = sin(t * TAU * 2.1);
-      const lag = sin(t * TAU * 2.1 - 0.9);
+      const up = track(t, [[0, 0], [0.15, -0.1], [0.56, 1.05], [0.74, 1], [2.15, 1], [2.7, 0.05]]);
+      const eager = track(t, [[0.42, 0], [0.7, 1], [1.4, 0.9], [2.05, 0.4], [2.25, 0]]);
+      const swing = (late) => sin((t - 0.5 - late) * TAU * 1.6) * eager;
+      const other = track(t, [[0, 0], [0.6, 1], [2.2, 1], [2.7, 0]]);
       return {
-        body: { x: -0.8, y: beat * 0.3, tilt: -3.5 + lag * 1.2 },
-        rightArm: [112 + beat * 5, 172 + beat * 25, lag * 16],
-        leftArm: [58, -38],
-        head: 5 + lag * 2,
-        face: "joy", rightHand: "open",
+        body: { x: -1.4 * up, y: swing(0.1) * 0.25 - 0.4, tilt: -3 * up + swing(0.12) * 1.1, squash: up * 0.01 },
+        rightArm: [mix(34, 116, up) + swing(0) * 5, mix(4, 170, up) + swing(0.03) * 23, swing(0.11) * 15],
+        leftArm: [mix(34, 56, other), mix(4, -36, other)],
+        head: 5 * up + swing(0.16) * 1.6,
+        face: "joy", rightHand: t > 0.25 && t < 2.45 ? "open" : "fist",
       };
     },
   },
 
   shrug: {
-    time: 2,
+    time: 2.1,
     still: 1,
     pose(t) {
-      const lift = track(t, [[0, 0], [0.15, -0.4], [0.4, 1], [0.6, 0.85], [1.5, 0.9], [2, 0]]);
+      const lift = (late) => track(t - late, [[0, 0], [0.16, -0.18], [0.46, 1.08], [0.62, 0.95], [1.4, 0.9], [2.05, 0]]);
+      const open = t > 0.25 && t < 1.8;
       return {
-        body: { y: lift * 1.2, tilt: track(t, [[0, 0], [0.5, -6], [1, -5], [1.4, 5], [2, 0]]), squash: lift * 0.02 },
-        leftArm: [mix(34, 28, lift), mix(4, 142, lift)],
-        rightArm: [mix(34, 28, lift), mix(4, 142, lift)],
-        face: "sad", leftHand: "palm", rightHand: "palm", head: lift * 8,
+        body: { y: lift(0.05) * 1.3 - 0.3, tilt: track(t, [[0, 0], [0.5, -4.5], [1, -4], [1.45, 3], [2.1, 0]]), squash: lift(0) * 0.022 },
+        leftArm: [mix(34, 27, lift(0.07)), mix(4, 138, lift(0.07)), lift(0.18) * 8],
+        rightArm: [mix(34, 30, lift(0)), mix(4, 145, lift(0)), lift(0.12) * 8],
+        head: lift(0.1) * 9,
+        face: "sad", leftHand: open ? "palm" : "fist", rightHand: open ? "palm" : "fist",
       };
     },
   },
 
+  // Four easy side steps with loose arms, then four with the arms in the air.
   dance: {
-    time: 3.84,
+    time: 5.76,
     still: 0.4,
     pose(t) {
-      const beat = (t / 0.96) * TAU; // one sway left and right
-      const sway = sin(beat);
-      const bounce = abs(cos(beat));
-      const up = (value) => clamp01(value * 1.4 * 0.5 + 0.5);
-      const left = smooth(up(-sway));
-      const right = smooth(up(sway));
+      const beat = (late) => ((t - late) / 1.44) * TAU; // a step to each side
+      const sway = (late) => sin(beat(late));
+      const ease = min(1, t / 0.5);
+      const free = smooth(clamp01((t - 2.6) / 0.5)) * (1 - smooth(clamp01((t - 5.3) / 0.4)));
+      const dip = (1 + cos(beat(0.05) * 2)) / 2;
+      const arm = (sign, late) => {
+        const s = sway(late) * sign;
+        const loose = [46 + s * 16, 104 + s * 34];
+        const high = [92 + s * 44, 118 + s * 58];
+        return [mix(loose[0], high[0], free), mix(loose[1], high[1], free), sway(late + 0.1) * sign * 12];
+      };
+      const step = (sign) => max(0, -sway(0.08) * sign) ** 1.4;
       return {
-        body: { x: sway * 4.5, y: -1 - bounce * 2.6, tilt: sway * 8, squash: (0.5 - bounce) * 0.04 },
-        leftArm: [mix(40, 140, left), mix(-30, 176, left)],
-        rightArm: [mix(40, 140, right), mix(-30, 176, right)],
-        head: -sway * 7,
-        leftFoot: [0, max(0, sway) * 4, -max(0, sway) * 18],
-        rightFoot: [0, max(0, -sway) * 4, max(0, -sway) * 18],
-        face: "joy", leftHand: "open", rightHand: "open",
+        body: { x: sway(0) * 5 * ease, y: -1 - dip * 2.8, tilt: sway(0.11) * 5.5 * ease, squash: (0.45 - dip) * 0.04 },
+        leftArm: arm(-1, 0.13),
+        rightArm: arm(1, 0.17),
+        leftFoot: [step(-1) * 3.5, step(-1) * 3.2, step(-1) * -16],
+        rightFoot: [step(1) * -3.5, step(1) * 3.2, step(1) * 16],
+        head: -sway(0.24) * 6 + dip * 2,
+        knees: 0.5,
+        face: "joy", ...(free > 0.4 && { leftHand: "open", rightHand: "open" }),
       };
     },
   },
 };
+
+/** Seconds to ease into a movement; the rest take 0.36. */
+const EASE_IN = { jump: 0.16, fall: 0, walk: 0.34, sit: 0.7, sleep: 0.8, shake: 0.2, happy: 0.2, idle: 0.45 };
 
 /** Body and feet follow intensity; these states are positions, not motions. */
 const FIXED = new Set(["sit", "sleep", "pose", "play", "fall"]);
@@ -341,6 +441,9 @@ export class PetRig {
   #blendLength = 0;
   #springs = {}; // the arm angles as drawn, chasing the ones in the pose
   #clock = 0;
+  #seed = Math.random() * 60; // so that several pets do not breathe in step
+  #seat;
+  #at = null; // where the body was drawn last, and how fast it moves
   #lag = { left: { angle: 0, value: 0 }, right: { angle: 0, value: 0 } };
   #blinkIn = 2;
   #frame = 0;
@@ -359,6 +462,8 @@ export class PetRig {
     this.#host = host;
     this.#travel = travel;
     this.#unit = rig.height / 100;
+    // A stool as high as the lower legs, or lower for pets with long ones.
+    this.#seat = rig.legs && { height: 120, drop: 58, dangle: 9, width: 235, ...rig.seat };
     this.#build();
     this.#draw(REST);
   }
@@ -386,7 +491,7 @@ export class PetRig {
     this.#still = still;
     this.#from = this.#pose;
     this.#blendTime = 0;
-    this.#blendLength = this.#move.entersFromAbove ? 0 : ["sit", "sleep"].includes(name) || this.#from.legsInFront ? 0.45 : 0.22;
+this.#blendLength = this.#move.entersFromAbove ? 0 : max(EASE_IN[name] ?? 0.36, this.#from.seat > 0.5 ? 0.55 : 0);
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
     if (still) {
@@ -438,7 +543,7 @@ export class PetRig {
     }
     let pose = this.#sample(this.#time);
     if (this.#blendTime < this.#blendLength) {
-      pose = blend(this.#from, pose, smooth(this.#blendTime / this.#blendLength));
+      pose = shift(this.#from, pose, this.#blendTime / this.#blendLength);
     }
     this.#pose = pose;
     this.#clock += dt;
@@ -449,16 +554,17 @@ export class PetRig {
 
   #sample(time) {
     const travel = this.#travel();
-    const pose = readPose(this.#move.pose(time, { travel, sitDepth: this.#rig.sitDepth }));
+    const pose = readPose(this.#move.pose(this.#name === "idle" && !this.#still ? time + this.#seed : time, { travel }));
     if (!this.#rig.legs && this.#name === "walk") Object.assign(pose, hopAlong(travel));
     if (this.#rig.arms?.elbows) {
-      // People swing their arms less, and wave beside the head, not in front of it.
+      // Human proportions: arms swing less, wave beside the head, and rest on the thighs.
       if (this.#name === "walk") {
-        for (const key of ["leftUpper", "leftLower", "rightUpper", "rightLower"]) pose[key] = mix(REST[key], pose[key], 0.42);
+        for (const key of ["leftUpper", "leftLower", "rightUpper", "rightLower"]) pose[key] = mix(REST[key], pose[key], 0.72);
       } else if (this.#name === "wave") {
+        pose.rightLower -= 20 * clamp01((pose.rightLower - 60) / 100);
+      } else if (this.#name === "sit" || this.#name === "sleep") {
+        pose.leftLower -= 22;
         pose.rightLower -= 20;
-      } else if (this.#name === "sit") { // hands on the knees
-        Object.assign(pose, { leftUpper: 52, rightUpper: 52, leftLower: pose.leftLower - 38, rightLower: pose.rightLower - 38 });
       }
     }
     if (!FIXED.has(this.#name) && this.intensity !== 1) {
@@ -490,6 +596,7 @@ export class PetRig {
     const limb = (parent, own) => makeLimb(parent, own ?? tube, image);
 
     const shadow = make("ellipse", { class: "pet-rig-shadow", cy: -4, ry: height * 0.028 }, svg);
+    const seat = legs && makeSeat(this.#seat, svg);
     const legLayer = make("g", {}, svg);
     const leg = (side) => {
       const group = make("g", {}, legLayer);
@@ -501,7 +608,7 @@ export class PetRig {
     };
     const armLayer = make("g", {}, svg);
     const arm = () => limb(make("g", {}, armLayer), arms.tube);
-    const nodes = { shadow, legLayer, armLayer, shadowSize: legs ? height * 0.27 : across * 0.36 };
+    const nodes = { shadow, seat, legLayer, armLayer, shadowSize: legs ? height * 0.27 : across * 0.36 };
     if (legs) Object.assign(nodes, { leftLeg: leg("left"), rightLeg: leg("right") });
     if (arms) Object.assign(nodes, { leftArm: arm(), rightArm: arm() });
 
@@ -569,7 +676,8 @@ export class PetRig {
     const moveX = px + pose.bodyX * unit;
     // A body without legs rocks on the edge it leans to, not through the floor.
     const edge = legs || !body.base ? 0 : sin(tilt) * (tilt > 0 ? body.base[1] : body.base[0]) * wide;
-    const moveY = py - pose.bodyY * unit - max(0, edge);
+    const seat = legs ? clamp01(pose.seat) : 0;
+    const moveY = py - pose.bodyY * unit - max(0, edge) + seat * (this.#seat?.drop ?? 0);
     nodes.body.setAttribute("transform",
       `translate(${n(moveX)} ${n(moveY)}) rotate(${n(pose.tilt)}) scale(${wide.toFixed(3)} ${tall.toFixed(3)}) translate(${-px} ${-py})`);
     const onBody = ([x, y]) => {
@@ -577,6 +685,19 @@ export class PetRig {
       const dy = (y - py) * tall;
       return [moveX + dx * cos(tilt) - dy * sin(tilt), moveY + dx * sin(tilt) + dy * cos(tilt)];
     };
+
+    // Loose arms lag behind the body, and float up while it drops.
+    const last = this.#at;
+    const now = { x: moveX / unit, y: moveY / unit, speedX: 0, speedY: 0 };
+    if (dt && last) {
+      const follow = min(1, dt * 16);
+      now.speedX = mix(last.speedX, (now.x - last.x) / dt, follow);
+      now.speedY = mix(last.speedY, (now.y - last.y) / dt, follow);
+    }
+    this.#at = now;
+    const limit = (value, most) => min(max(value, -most), most);
+    const float = limit(now.speedY * 0.09, 15);
+    const trail = limit(now.speedX * 0.4, 11);
 
     if (body.neck) {
       // The head stays more upright than the body, and follows it a little late.
@@ -587,6 +708,7 @@ export class PetRig {
     const blinking = this.#blinkIn < 0 && !this.#still && pose.face !== "joy";
     this.#show(nodes.faces, blinking ? "closed" : pose.face, "neutral");
 
+    const inFront = pose.legsInFront || seat > 0.5;
     let lowest = legs ? Infinity : pose.bodyY;
     for (const [side, sign] of [["left", -1], ["right", 1]]) {
       if (arms) {
@@ -598,8 +720,8 @@ export class PetRig {
         };
         // Slim bodies let their arms hang closer than round ones.
         const hang = (arms.relax ?? 0) * max(0, 1 - abs(pose[`${side}Upper`] - REST.leftUpper) / 60);
-        const upper = this.#spring(`${side}Upper`, pose[`${side}Upper`] - hang - sign * pose.tilt, 27, dt);
-        const lower = this.#spring(`${side}Lower`, pose[`${side}Lower`] - sign * pose.tilt, 21, dt);
+        const upper = this.#spring(`${side}Upper`, pose[`${side}Upper`] - hang - sign * pose.tilt + float - sign * trail, side === "left" ? 18 : 20, dt);
+        const lower = this.#spring(`${side}Lower`, pose[`${side}Lower`] - sign * pose.tilt + (float - sign * trail) * 1.3, side === "left" ? 14.5 : 16, dt);
         const elbow = bone(shoulder, upper, arms.upper);
         const wrist = bone(elbow, lower, arms.lower);
         // A hand pointing down rests on the ground rather than sinking into it.
@@ -631,8 +753,13 @@ export class PetRig {
       if (legs) {
         // Leg: the foot has a place, and the knee bends to make it fit.
         const leg = legs[side];
-        const hip = onBody(leg.hip);
-        let ankle = [leg.ankle[0] + pose[`${side}X`] * unit, leg.ankle[1] - pose[`${side}Y`] * unit];
+        const { turn } = pose;
+        const base = onBody([leg.hip[0] * (1 - turn * 0.5), leg.hip[1]]);
+        // Seated, the thighs point at the viewer: what shows is the lower leg
+        // hanging from the knee, in front of the seat.
+        const { height, dangle } = this.#seat;
+        const hip = [mix(base[0], leg.hip[0] * 1.12 + pose.bodyX * unit * 0.5, seat), mix(base[1], -height - 10, seat)];
+        let ankle = [leg.ankle[0] * (1 - turn * 0.75) + pose[`${side}X`] * unit, leg.ankle[1] - pose[`${side}Y`] * unit - seat * dangle];
         let dx = ankle[0] - hip[0];
         let dy = ankle[1] - hip[1];
         let reach = hypot(dx, dy) || 1;
@@ -642,21 +769,30 @@ export class PetRig {
           dy *= legs.length / reach;
           reach = legs.length;
         }
-        const bend = (sqrt(max(0, legs.length ** 2 - reach ** 2)) / 2) * pose.knees * (pose.legsInFront ? 1 : legs.knees ?? 1);
-        // Outwards, and upwards when the leg lies flat.
-        const knee = [(hip[0] + ankle[0]) / 2 + (sign * abs(dy) * bend) / reach, (hip[1] + ankle[1]) / 2 - (abs(dx) * bend) / reach];
+        const stiff = pose.legsInFront ? 1 : mix(legs.knees ?? 1, 1, turn);
+        const bend = (sqrt(max(0, legs.length ** 2 - reach ** 2)) / 2) * pose.knees * stiff * (1 - seat);
+        // Outwards, or forwards when walking; and upwards when the leg lies flat.
+        const knee = [(hip[0] + ankle[0]) / 2 + (mix(sign, 1, turn) * abs(dy) * bend) / reach,
+          (hip[1] + ankle[1]) / 2 - (mix(abs(dx), dx, turn) * bend) / reach];
         const curve = [hip, [mix(hip[0], knee[0], 0.9), mix(hip[1], knee[1], 0.9)], [mix(ankle[0], knee[0], 0.8), mix(ankle[1], knee[1], 0.8)], ankle];
         const { limb, shoe, place } = nodes[`${side}Leg`];
-        drawLimb(limb, legs.tube ?? tube, curve, this.#clock, pose.legsInFront ? 0 : 1);
-        shoe.setAttribute("transform", `translate(${n(ankle[0])} ${n(ankle[1])}) rotate(${n(pose[`${side}Turn`])})${place}`);
+        drawLimb(limb, legs.tube ?? tube, curve, this.#clock, inFront ? 0 : 1);
+        // Both feet point where the pet walks.
+        const across = side === "left" ? mix(1, -1, turn) : 1;
+        shoe.setAttribute("transform", `translate(${n(ankle[0])} ${n(ankle[1])}) rotate(${n(pose[`${side}Turn`])}) scale(${across.toFixed(2)} 1)${place}`);
         lowest = min(lowest, (leg.ankle[1] - ankle[1]) / unit);
       }
     }
 
-    if (nodes.legsInFront !== pose.legsInFront) {
-      nodes.legsInFront = pose.legsInFront;
-      if (pose.legsInFront) nodes.body.after(nodes.legLayer);
-      else nodes.shadow.after(nodes.legLayer);
+    if (nodes.legsInFront !== inFront) {
+      nodes.legsInFront = inFront;
+      if (inFront) nodes.body.after(nodes.legLayer);
+      else (nodes.seat ?? nodes.shadow).after(nodes.legLayer);
+    }
+
+    if (nodes.seat) {
+      nodes.seat.setAttribute("visibility", seat > 0.02 ? "inherit" : "hidden");
+      nodes.seat.setAttribute("transform", `scale(${mix(0.6, 1, seat).toFixed(3)} ${seat.toFixed(3)})`);
     }
 
     // The shadow stays on the ground and shrinks as the feet leave it.
@@ -665,6 +801,24 @@ export class PetRig {
     nodes.shadow.setAttribute("rx", n(nodes.shadowSize * near));
     nodes.shadow.setAttribute("opacity", near.toFixed(2));
   }
+}
+
+/** A round, padded stool standing on 0,0. Its color is the CSS color of the group. */
+function makeSeat({ height, width }, parent) {
+  const seat = make("g", { class: "pet-rig-seat", visibility: "hidden" }, parent);
+  const [w, h, lid] = [width / 2, height, width * 0.085];
+  const shape = (d, attributes) => make("path", { d, ...attributes }, seat);
+  const side = `M${-w} ${-h + lid}C${-w * 1.09} ${-h * 0.55} ${-w * 1.05} ${-h * 0.2} ${-w * 0.88} ${-lid * 0.7}Q0 ${lid * 0.75} ${w * 0.88} ${-lid * 0.7}C${w * 1.05} ${-h * 0.2} ${w * 1.09} ${-h * 0.55} ${w} ${-h + lid}Z`;
+  shape(side, { fill: "currentColor" });
+  shape(`M${w * 0.35} ${-h + lid}L${w} ${-h + lid}C${w * 1.09} ${-h * 0.55} ${w * 1.05} ${-h * 0.2} ${w * 0.88} ${-lid * 0.7}Q${w * 0.6} ${-lid * 0.1} ${w * 0.32} ${lid * 0.02}Q${w * 0.62} ${-h * 0.5} ${w * 0.35} ${-h + lid}Z`, { fill: "#000", "fill-opacity": 0.13 });
+  shape(`M${-w * 0.86} ${-h * 0.8}Q${-w * 0.98} ${-h * 0.5} ${-w * 0.84} ${-h * 0.2}`, { fill: "none", stroke: "#fff", "stroke-opacity": 0.28, "stroke-width": 9, "stroke-linecap": "round" });
+  for (const x of [-0.5, 0, 0.5]) {
+    shape(`M${w * x} ${-h + lid * 1.8}Q${w * x * 1.14} ${-h * 0.5} ${w * x * 0.92} ${-lid * 0.1}`, { fill: "none", stroke: "#000", "stroke-opacity": 0.16, "stroke-width": 2.5 });
+  }
+  make("ellipse", { cy: -h + lid + 4, rx: w * 1.01, ry: lid * 1.05, fill: "#000", "fill-opacity": 0.2 }, seat);
+  make("ellipse", { cy: -h + lid, rx: w * 1.01, ry: lid, fill: "currentColor" }, seat);
+  make("ellipse", { cy: -h + lid, rx: w * 1.01, ry: lid, fill: "#fff", "fill-opacity": 0.2 }, seat);
+  return seat;
 }
 
 // ---- Limbs --------------------------------------------------------------------------
@@ -783,7 +937,7 @@ function folds(points, from, to) {
 
 /** Two hops per walking cycle, rocking from side to side. */
 function hopAlong(travel) {
-  const phase = (travel / (STEP * 4)) * TAU;
+  const phase = (travel / HOP) * TAU;
   const height = abs(sin(phase));
   return { bodyY: height * 6, tilt: 3 + cos(phase) * 5, squash: (height - 0.55) * 0.09 };
 }
@@ -828,5 +982,5 @@ const unflatten = (p) => ({
   body: { x: p.bodyX, y: p.bodyY, tilt: p.tilt, squash: p.squash },
   leftArm: [p.leftUpper, p.leftLower, p.leftWrist], rightArm: [p.rightUpper, p.rightLower, p.rightWrist],
   leftFoot: [p.leftX, p.leftY, p.leftTurn], rightFoot: [p.rightX, p.rightY, p.rightTurn],
-  knees: p.knees, head: p.head, face: p.face, leftHand: p.leftHand, rightHand: p.rightHand, legsInFront: p.legsInFront,
+  knees: p.knees, head: p.head, seat: p.seat, turn: p.turn, face: p.face, leftHand: p.leftHand, rightHand: p.rightHand, legsInFront: p.legsInFront,
 });

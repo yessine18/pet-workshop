@@ -23,6 +23,7 @@
   --pet-shadow-color: rgb(20 24 40 / 0.28);
   --pet-zzz-color: #6d7fd6;
   --pet-heart-color: #f0567a;
+  --pet-seat-color: #4f9384;    /* the stool puppets sit on */
 
   /* Set from the manifest by PetController. */
   --pet-ground-inset: 0;
@@ -128,6 +129,10 @@
 .pet .pet-rig-shadow {
   fill: var(--pet-shadow-color);
   filter: blur(calc(var(--pet-size) * 0.02));
+}
+
+.pet .pet-rig-seat {
+  color: var(--pet-seat-color);
 }
 
 /* Transparent rather than hidden, so its alt text stays readable. */
@@ -266,7 +271,7 @@
 .pet[data-rig="legs"][data-state="sleep"]::after,
 .pet[data-rig="legs"][data-state="sleep"] .pet-effects::before,
 .pet[data-rig="legs"][data-state="sleep"] .pet-effects::after {
-  bottom: calc(var(--pet-size) * 0.66);
+  bottom: calc(var(--pet-size) * 0.76);
 }
 
 .pet[data-state="sleep"] .pet-effects::before {

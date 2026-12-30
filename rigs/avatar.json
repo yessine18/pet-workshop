@@ -1,7 +1,12 @@
 {
   "height": 557,
   "width": 330,
-  "sitDepth": 30.7,
+  "seat": {
+    "height": 112,
+    "drop": 80,
+    "dangle": 0,
+    "width": 190
+  },
   "body": {
     "x": -145.0,
     "y": -562.6,
