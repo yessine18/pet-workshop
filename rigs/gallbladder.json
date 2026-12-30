@@ -1,0 +1,117 @@
+{
+  "height": 550,
+  "width": 390,
+  "visibleHeight": 1.0,
+  "sitDepth": 23.3,
+  "body": {
+    "x": -153.9,
+    "y": -550.0,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      -164
+    ],
+    "faces": {
+      "neutral": {
+        "src": "gallbladder-body-neutral"
+      },
+      "closed": {
+        "src": "gallbladder-body-closed"
+      }
+    }
+  },
+  "tube": {
+    "root": 66,
+    "width": 20,
+    "colors": [
+      "#658e2c",
+      "#85bb3a",
+      "#b8d88d"
+    ]
+  },
+  "arms": {
+    "upper": 88,
+    "lower": 84,
+    "left": [
+      -121,
+      -318
+    ],
+    "right": [
+      119,
+      -318
+    ]
+  },
+  "hands": {
+    "open": {
+      "src": "gallbladder-hand-open",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    },
+    "fist": {
+      "src": "gallbladder-hand-fist",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 64
+    },
+    "palm": {
+      "src": "gallbladder-hand-open",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    }
+  },
+  "legs": {
+    "length": 132,
+    "left": {
+      "hip": [
+        -48,
+        -187
+      ],
+      "ankle": [
+        -53,
+        -74
+      ],
+      "shoe": {
+        "src": "gallbladder-foot-left",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    },
+    "right": {
+      "hip": [
+        48,
+        -187
+      ],
+      "ankle": [
+        53,
+        -74
+      ],
+      "shoe": {
+        "src": "gallbladder-foot-right",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Optional: AI background removal for photos with a busy backdrop (CPU only).
+# Downloads its model once (about 170 MB) on first use, then works offline.
+-r requirements.txt
+rembg[cpu]>=2.0.60

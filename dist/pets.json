@@ -1,0 +1,2568 @@
+{
+  "version": 1,
+  "pets": [
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "src": "pets/avatar.webp",
+      "width": 174,
+      "height": 221,
+      "bytes": 9428,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0543,
+      "visibleWidth": 0.6787,
+      "visibleHeight": 0.8914,
+      "variants": {},
+      "source": {
+        "file": "avatar.webp",
+        "format": "WEBP",
+        "width": 200,
+        "height": 200,
+        "bytes": 9622
+      },
+      "rig": {
+        "height": 557,
+        "width": 330,
+        "sitDepth": 30.7,
+        "body": {
+          "x": -145.0,
+          "y": -562.6,
+          "scale": 0.3625,
+          "pivot": [
+            0.0,
+            -191.4
+          ],
+          "neck": [
+            0.0,
+            -369.8
+          ],
+          "torso": {
+            "src": "pets/parts/avatar-torso.webp",
+            "x": -145.0,
+            "y": -562.6,
+            "width": 800,
+            "height": 1120
+          },
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/avatar-body-neutral.webp",
+              "width": 800,
+              "height": 608
+            },
+            "closed": {
+              "src": "pets/parts/avatar-body-closed.webp",
+              "width": 800,
+              "height": 608
+            }
+          }
+        },
+        "tube": {
+          "root": 35,
+          "top": 47,
+          "width": 35,
+          "soft": true,
+          "look": "cloth",
+          "overHand": true,
+          "accent": "#141416",
+          "colors": [
+            "#1b1b1d",
+            "#343437",
+            "#707076"
+          ]
+        },
+        "arms": {
+          "upper": 66,
+          "lower": 62,
+          "relax": 21,
+          "elbows": 0.3,
+          "left": [
+            -77.6,
+            -327.7
+          ],
+          "right": [
+            77.6,
+            -327.7
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/avatar-hand-open.webp",
+            "wrist": [
+              86.4,
+              164.8
+            ],
+            "angle": 0,
+            "scale": 0.4625,
+            "reach": 74,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/avatar-hand-fist.webp",
+            "wrist": [
+              86.4,
+              164.8
+            ],
+            "angle": 0,
+            "scale": 0.4625,
+            "reach": 62,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/avatar-hand-open.webp",
+            "wrist": [
+              86.4,
+              164.8
+            ],
+            "angle": 0,
+            "scale": 0.4625,
+            "reach": 74,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 171,
+          "knees": 0.35,
+          "tube": {
+            "root": 43,
+            "top": 51,
+            "width": 43,
+            "soft": true,
+            "look": "cloth",
+            "accent": "#151517",
+            "colors": [
+              "#19191b",
+              "#303033",
+              "#66666c"
+            ]
+          },
+          "left": {
+            "hip": [
+              -26.8,
+              -200.1
+            ],
+            "ankle": [
+              -32,
+              -37.6
+            ],
+            "shoe": {
+              "src": "pets/parts/avatar-foot-left.webp",
+              "ankle": [
+                99.2,
+                84.80000000000001
+              ],
+              "scale": 0.5,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              26.8,
+              -200.1
+            ],
+            "ankle": [
+              32,
+              -37.6
+            ],
+            "shoe": {
+              "src": "pets/parts/avatar-foot-right.webp",
+              "ankle": [
+                99.2,
+                84.80000000000001
+              ],
+              "scale": 0.5,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.5925,
+        "visibleHeight": 1,
+        "bytes": 80970
+      }
+    },
+    {
+      "id": "bladder",
+      "name": "Bladder",
+      "src": "pets/bladder.webp",
+      "width": 269,
+      "height": 354,
+      "bytes": 15916,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.6921,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/bladder-sleep.webp",
+          "width": 269,
+          "height": 354,
+          "bytes": 15370
+        }
+      },
+      "source": {
+        "file": "bladder.webp",
+        "format": "WEBP",
+        "width": 245,
+        "height": 330,
+        "bytes": 16784
+      },
+      "rig": {
+        "height": 550,
+        "width": 297,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -148.5,
+          "y": -550.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/bladder-body-neutral.webp",
+              "width": 245,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/bladder-body-closed.webp",
+              "width": 245,
+              "height": 330
+            }
+          }
+        },
+        "tube": {
+          "root": 58,
+          "width": 25,
+          "colors": [
+            "#b98a36",
+            "#f3b648",
+            "#f8d595"
+          ]
+        },
+        "legs": {
+          "length": 202,
+          "left": {
+            "hip": [
+              -48,
+              -250
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/bladder-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -250
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/bladder-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.54,
+        "bytes": 38748
+      }
+    },
+    {
+      "id": "bone",
+      "name": "Bone",
+      "src": "pets/bone.webp",
+      "width": 243,
+      "height": 354,
+      "bytes": 13922,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.6186,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/bone-sleep.webp",
+          "width": 243,
+          "height": 354,
+          "bytes": 13450
+        }
+      },
+      "source": {
+        "file": "bone.webp",
+        "format": "WEBP",
+        "width": 219,
+        "height": 330,
+        "bytes": 14578
+      },
+      "rig": {
+        "height": 550,
+        "width": 335,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -132.7,
+          "y": -550.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/bone-body-neutral.webp",
+              "width": 219,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/bone-body-closed.webp",
+              "width": 219,
+              "height": 330
+            }
+          }
+        },
+        "tube": {
+          "root": 60,
+          "width": 25,
+          "colors": [
+            "#b6a98c",
+            "#f0deb8",
+            "#f6ecd6"
+          ],
+          "look": "bones",
+          "bone": {
+            "src": "pets/parts/bone-limb.webp",
+            "scale": 0.625,
+            "top": [
+              35.2,
+              19.200000000000003
+            ],
+            "width": 70,
+            "height": 198
+          }
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -93,
+            -262
+          ],
+          "right": [
+            92,
+            -262
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/bone-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/bone-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/bone-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 125,
+          "left": {
+            "hip": [
+              -48,
+              -180
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/bone-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -180
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/bone-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.6091,
+        "bytes": 58086
+      }
+    },
+    {
+      "id": "brain",
+      "name": "Brain",
+      "src": "pets/brain.webp",
+      "width": 354,
+      "height": 320,
+      "bytes": 16396,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.8362,
+      "variants": {
+        "sleep": {
+          "src": "pets/brain-sleep.webp",
+          "width": 354,
+          "height": 320,
+          "bytes": 15706
+        }
+      },
+      "source": {
+        "file": "brain.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 296,
+        "bytes": 17318
+      },
+      "rig": {
+        "height": 509,
+        "width": 485,
+        "visibleHeight": 0.9996,
+        "sitDepth": 25.1,
+        "body": {
+          "x": -200.0,
+          "y": -508.8,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/brain-body-neutral.webp",
+              "width": 330,
+              "height": 296
+            },
+            "closed": {
+              "src": "pets/parts/brain-body-closed.webp",
+              "width": 330,
+              "height": 296
+            }
+          }
+        },
+        "tube": {
+          "root": 62,
+          "width": 24,
+          "colors": [
+            "#b37182",
+            "#eb95ab",
+            "#f4c2ce"
+          ],
+          "look": "beads"
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -168,
+            -301
+          ],
+          "right": [
+            167,
+            -301
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/brain-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/brain-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/brain-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 176,
+          "left": {
+            "hip": [
+              -48,
+              -227
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/brain-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -227
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/brain-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.9528,
+        "bytes": 56904
+      }
+    },
+    {
+      "id": "cards",
+      "name": "Cards",
+      "src": "pets/cards.webp",
+      "width": 354,
+      "height": 305,
+      "bytes": 17068,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.7938,
+      "variants": {},
+      "source": {
+        "file": "cards.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 281,
+        "bytes": 18164
+      },
+      "rig": {
+        "height": 411,
+        "width": 400,
+        "visibleHeight": 0.8287,
+        "sitDepth": 0,
+        "body": {
+          "x": -200.0,
+          "y": -340.6,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/cards-body-neutral.webp",
+              "width": 330,
+              "height": 281
+            },
+            "closed": {
+              "src": "pets/parts/cards-body-closed.webp",
+              "width": 330,
+              "height": 281
+            }
+          },
+          "base": [
+            -161,
+            -91
+          ]
+        },
+        "visibleWidth": 0.9732,
+        "bytes": 33866
+      }
+    },
+    {
+      "id": "chrono",
+      "name": "Chrono",
+      "src": "pets/chrono.webp",
+      "width": 388,
+      "height": 512,
+      "bytes": 37068,
+      "facing": "right",
+      "shadow": false,
+      "groundInset": 0.0234,
+      "visibleWidth": 0.7109,
+      "visibleHeight": 0.9531,
+      "variants": {},
+      "source": {
+        "file": "chrono.webp",
+        "format": "WEBP",
+        "width": 522,
+        "height": 700,
+        "bytes": 54572
+      },
+      "rig": {
+        "height": 610,
+        "width": 470,
+        "sitDepth": 23,
+        "tube": {
+          "root": 62,
+          "width": 25,
+          "colors": [
+            "#2b6650",
+            "#38795f",
+            "#82b09c"
+          ]
+        },
+        "body": {
+          "x": -185,
+          "y": -610,
+          "pivot": [
+            0,
+            -180
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/chrono-body-neutral.webp",
+              "width": 370,
+              "height": 440
+            },
+            "closed": {
+              "src": "pets/parts/chrono-body-closed.webp",
+              "width": 370,
+              "height": 440
+            }
+          }
+        },
+        "arms": {
+          "upper": 100,
+          "lower": 96,
+          "left": [
+            -168,
+            -372
+          ],
+          "right": [
+            168,
+            -372
+          ]
+        },
+        "legs": {
+          "length": 146,
+          "left": {
+            "hip": [
+              -58,
+              -208
+            ],
+            "ankle": [
+              -64,
+              -81
+            ],
+            "shoe": {
+              "src": "pets/parts/chrono-shoe-left.webp",
+              "ankle": [
+                65,
+                11
+              ],
+              "width": 106,
+              "height": 96
+            }
+          },
+          "right": {
+            "hip": [
+              57,
+              -208
+            ],
+            "ankle": [
+              61,
+              -81
+            ],
+            "shoe": {
+              "src": "pets/parts/chrono-shoe-right.webp",
+              "ankle": [
+                36,
+                11
+              ],
+              "width": 104,
+              "height": 96
+            }
+          }
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/glove-open.webp",
+            "wrist": [
+              86.4,
+              160
+            ],
+            "angle": 0,
+            "scale": 0.7,
+            "reach": 99,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/glove-fist.webp",
+            "wrist": [
+              86.4,
+              160
+            ],
+            "angle": 0,
+            "scale": 0.7,
+            "reach": 72,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/glove-open.webp",
+            "wrist": [
+              86.4,
+              160
+            ],
+            "angle": 0,
+            "scale": 0.7,
+            "reach": 99,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "visibleWidth": 0.7705,
+        "visibleHeight": 1,
+        "bytes": 63992
+      }
+    },
+    {
+      "id": "couch",
+      "name": "Couch",
+      "src": "pets/couch.webp",
+      "width": 354,
+      "height": 244,
+      "bytes": 12026,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.6215,
+      "variants": {
+        "sleep": {
+          "src": "pets/couch-sleep.webp",
+          "width": 354,
+          "height": 244,
+          "bytes": 11496
+        }
+      },
+      "source": {
+        "file": "couch.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 220,
+        "bytes": 12528
+      },
+      "rig": {
+        "height": 335,
+        "width": 400,
+        "visibleHeight": 0.7924,
+        "sitDepth": 0,
+        "body": {
+          "x": -200.0,
+          "y": -265.5,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/couch-body-neutral.webp",
+              "width": 330,
+              "height": 219
+            },
+            "closed": {
+              "src": "pets/parts/couch-body-closed.webp",
+              "width": 330,
+              "height": 219
+            }
+          },
+          "base": [
+            -159,
+            158
+          ]
+        },
+        "visibleWidth": 1.194,
+        "bytes": 22552
+      }
+    },
+    {
+      "id": "drop",
+      "name": "Drop",
+      "src": "pets/drop.webp",
+      "width": 288,
+      "height": 354,
+      "bytes": 15100,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.7458,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/drop-sleep.webp",
+          "width": 288,
+          "height": 354,
+          "bytes": 14284
+        }
+      },
+      "source": {
+        "file": "drop.webp",
+        "format": "WEBP",
+        "width": 264,
+        "height": 330,
+        "bytes": 15798
+      },
+      "rig": {
+        "height": 550,
+        "width": 404,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -160.0,
+          "y": -550.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/drop-body-neutral.webp",
+              "width": 264,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/drop-body-closed.webp",
+              "width": 264,
+              "height": 330
+            }
+          }
+        },
+        "tube": {
+          "root": 74,
+          "width": 21,
+          "colors": [
+            "#a41326",
+            "#d81932",
+            "#e87a88"
+          ],
+          "flow": 0.42
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -128,
+            -318
+          ],
+          "right": [
+            126,
+            -318
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/drop-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/drop-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/drop-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 131,
+          "left": {
+            "hip": [
+              -48,
+              -186
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/drop-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -186
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/drop-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.7345,
+        "bytes": 53904
+      }
+    },
+    {
+      "id": "ear",
+      "name": "Ear",
+      "src": "pets/ear.webp",
+      "width": 311,
+      "height": 354,
+      "bytes": 14282,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.8107,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/ear-sleep.webp",
+          "width": 311,
+          "height": 354,
+          "bytes": 13884
+        }
+      },
+      "source": {
+        "file": "ear.webp",
+        "format": "WEBP",
+        "width": 287,
+        "height": 330,
+        "bytes": 15226
+      },
+      "rig": {
+        "height": 470,
+        "width": 348,
+        "visibleHeight": 0.8511,
+        "sitDepth": 0,
+        "body": {
+          "x": -173.9,
+          "y": -400.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/ear-body-neutral.webp",
+              "width": 287,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/ear-body-closed.webp",
+              "width": 287,
+              "height": 330
+            }
+          },
+          "base": [
+            -68,
+            26
+          ]
+        },
+        "visibleWidth": 0.7404,
+        "bytes": 27804
+      }
+    },
+    {
+      "id": "eye",
+      "name": "Eye",
+      "src": "pets/eye.webp",
+      "width": 354,
+      "height": 348,
+      "bytes": 16444,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.9153,
+      "variants": {
+        "sleep": {
+          "src": "pets/eye-sleep.webp",
+          "width": 354,
+          "height": 348,
+          "bytes": 16176
+        }
+      },
+      "source": {
+        "file": "eye.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 324,
+        "bytes": 17352
+      },
+      "rig": {
+        "height": 464,
+        "width": 400,
+        "visibleHeight": 0.849,
+        "sitDepth": 0,
+        "body": {
+          "x": -200.0,
+          "y": -393.9,
+          "scale": 1.2158,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/eye-body-neutral.webp",
+              "width": 329,
+              "height": 324
+            },
+            "closed": {
+              "src": "pets/parts/eye-body-closed.webp",
+              "width": 329,
+              "height": 324
+            }
+          },
+          "base": [
+            -94,
+            32
+          ]
+        },
+        "visibleWidth": 0.8621,
+        "bytes": 33088
+      }
+    },
+    {
+      "id": "gallbladder",
+      "name": "Gallbladder",
+      "src": "pets/gallbladder.webp",
+      "width": 278,
+      "height": 354,
+      "bytes": 15294,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.7175,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/gallbladder-sleep.webp",
+          "width": 278,
+          "height": 354,
+          "bytes": 14712
+        }
+      },
+      "source": {
+        "file": "gallbladder.webp",
+        "format": "WEBP",
+        "width": 254,
+        "height": 330,
+        "bytes": 16078
+      },
+      "rig": {
+        "height": 550,
+        "width": 390,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -153.9,
+          "y": -550.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/gallbladder-body-neutral.webp",
+              "width": 254,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/gallbladder-body-closed.webp",
+              "width": 254,
+              "height": 330
+            }
+          }
+        },
+        "tube": {
+          "root": 66,
+          "width": 20,
+          "colors": [
+            "#658e2c",
+            "#85bb3a",
+            "#b8d88d"
+          ]
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -121,
+            -318
+          ],
+          "right": [
+            119,
+            -318
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/gallbladder-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/gallbladder-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/gallbladder-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 132,
+          "left": {
+            "hip": [
+              -48,
+              -187
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/gallbladder-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -187
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/gallbladder-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.7091,
+        "bytes": 57074
+      }
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "src": "pets/heart.webp",
+      "width": 306,
+      "height": 354,
+      "bytes": 17960,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.7966,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/heart-sleep.webp",
+          "width": 306,
+          "height": 354,
+          "bytes": 17476
+        }
+      },
+      "source": {
+        "file": "heart.webp",
+        "format": "WEBP",
+        "width": 282,
+        "height": 330,
+        "bytes": 18922
+      },
+      "rig": {
+        "height": 570,
+        "width": 440,
+        "sitDepth": 23,
+        "tube": {
+          "root": 62,
+          "width": 25,
+          "flow": 0.22,
+          "colors": [
+            "#c8373b",
+            "#e94a4b",
+            "#f58f8b"
+          ]
+        },
+        "body": {
+          "x": -179,
+          "y": -569,
+          "pivot": [
+            0,
+            -175
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/heart-body-neutral.webp",
+              "width": 349,
+              "height": 410
+            },
+            "joy": {
+              "src": "pets/parts/heart-body-joy.webp",
+              "width": 349,
+              "height": 410
+            },
+            "sad": {
+              "src": "pets/parts/heart-body-sad.webp",
+              "width": 349,
+              "height": 410
+            },
+            "closed": {
+              "src": "pets/parts/heart-body-closed.webp",
+              "width": 349,
+              "height": 410
+            }
+          }
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -146,
+            -322
+          ],
+          "right": [
+            146,
+            -322
+          ]
+        },
+        "legs": {
+          "length": 156,
+          "left": {
+            "hip": [
+              -48,
+              -212
+            ],
+            "ankle": [
+              -52,
+              -76
+            ],
+            "shoe": {
+              "src": "pets/parts/heart-shoe-left.webp",
+              "ankle": [
+                61,
+                10
+              ],
+              "width": 96,
+              "height": 92
+            }
+          },
+          "right": {
+            "hip": [
+              46,
+              -212
+            ],
+            "ankle": [
+              50,
+              -76
+            ],
+            "shoe": {
+              "src": "pets/parts/heart-shoe-right.webp",
+              "ankle": [
+                36,
+                10
+              ],
+              "width": 94,
+              "height": 92
+            }
+          }
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/glove-open.webp",
+            "wrist": [
+              86.4,
+              160
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/glove-fist.webp",
+            "wrist": [
+              86.4,
+              160
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/glove-open.webp",
+            "wrist": [
+              86.4,
+              160
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "visibleWidth": 0.7719,
+        "visibleHeight": 1,
+        "bytes": 125762
+      }
+    },
+    {
+      "id": "kidney",
+      "name": "Kidney",
+      "src": "pets/kidney.webp",
+      "width": 320,
+      "height": 354,
+      "bytes": 17878,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.8362,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/kidney-sleep.webp",
+          "width": 320,
+          "height": 354,
+          "bytes": 17466
+        }
+      },
+      "source": {
+        "file": "kidney.webp",
+        "format": "WEBP",
+        "width": 296,
+        "height": 330,
+        "bytes": 19108
+      },
+      "rig": {
+        "height": 550,
+        "width": 432,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -144.0,
+          "y": -550.0,
+          "scale": 1.2158,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/kidney-body-neutral.webp",
+              "width": 296,
+              "height": 329
+            },
+            "closed": {
+              "src": "pets/parts/kidney-body-closed.webp",
+              "width": 296,
+              "height": 329
+            }
+          }
+        },
+        "tube": {
+          "root": 62,
+          "width": 26,
+          "colors": [
+            "#a35040",
+            "#d66954",
+            "#e7a89c"
+          ],
+          "look": "twist",
+          "accent": "#3e70e8"
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -104,
+            -318
+          ],
+          "right": [
+            121,
+            -318
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/kidney-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/kidney-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/kidney-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 158,
+          "left": {
+            "hip": [
+              -48,
+              -210
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/kidney-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -181
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/kidney-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.7855,
+        "bytes": 58526
+      }
+    },
+    {
+      "id": "lungs",
+      "name": "Lungs",
+      "src": "pets/lungs.webp",
+      "width": 349,
+      "height": 354,
+      "bytes": 18674,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9181,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/lungs-sleep.webp",
+          "width": 349,
+          "height": 354,
+          "bytes": 17866
+        }
+      },
+      "source": {
+        "file": "lungs.webp",
+        "format": "WEBP",
+        "width": 325,
+        "height": 330,
+        "bytes": 19496
+      },
+      "rig": {
+        "height": 550,
+        "width": 487,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -197.0,
+          "y": -550.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/lungs-body-neutral.webp",
+              "width": 325,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/lungs-body-closed.webp",
+              "width": 325,
+              "height": 330
+            }
+          }
+        },
+        "tube": {
+          "root": 64,
+          "width": 26,
+          "colors": [
+            "#b96976",
+            "#f38a9b",
+            "#f8bbc5"
+          ],
+          "look": "rings",
+          "accent": "#ffe2da"
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -169,
+            -318
+          ],
+          "right": [
+            168,
+            -318
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/lungs-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/lungs-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/lungs-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 195,
+          "left": {
+            "hip": [
+              -48,
+              -215
+            ],
+            "ankle": [
+              -53,
+              -42
+            ],
+            "shoe": {
+              "src": "pets/parts/lungs-foot-left.webp",
+              "ankle": [
+                99.2,
+                92.80000000000001
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -215
+            ],
+            "ankle": [
+              53,
+              -42
+            ],
+            "shoe": {
+              "src": "pets/parts/lungs-foot-right.webp",
+              "ankle": [
+                99.2,
+                92.80000000000001
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.8855,
+        "bytes": 56122
+      }
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor",
+      "src": "pets/monitor.webp",
+      "width": 354,
+      "height": 354,
+      "bytes": 15572,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/monitor-sleep.webp",
+          "width": 354,
+          "height": 354,
+          "bytes": 14974
+        }
+      },
+      "source": {
+        "file": "monitor.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 330,
+        "bytes": 16504
+      },
+      "rig": {
+        "height": 470,
+        "width": 398,
+        "visibleHeight": 0.8511,
+        "sitDepth": 0,
+        "body": {
+          "x": -198.8,
+          "y": -400.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/monitor-body-neutral.webp",
+              "width": 328,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/monitor-body-closed.webp",
+              "width": 328,
+              "height": 330
+            }
+          },
+          "base": [
+            -147,
+            145
+          ]
+        },
+        "visibleWidth": 0.8468,
+        "bytes": 29768
+      }
+    },
+    {
+      "id": "stethoscope",
+      "name": "Stethoscope",
+      "src": "pets/stethoscope.webp",
+      "width": 222,
+      "height": 354,
+      "bytes": 14416,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.5593,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/stethoscope-sleep.webp",
+          "width": 222,
+          "height": 354,
+          "bytes": 14054
+        }
+      },
+      "source": {
+        "file": "stethoscope.webp",
+        "format": "WEBP",
+        "width": 198,
+        "height": 330,
+        "bytes": 14994
+      },
+      "rig": {
+        "height": 470,
+        "width": 240,
+        "visibleHeight": 0.8511,
+        "sitDepth": 0,
+        "body": {
+          "x": -120.0,
+          "y": -400.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/stethoscope-body-neutral.webp",
+              "width": 198,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/stethoscope-body-closed.webp",
+              "width": 198,
+              "height": 330
+            }
+          },
+          "base": [
+            -57,
+            56
+          ]
+        },
+        "visibleWidth": 0.5106,
+        "bytes": 28544
+      }
+    },
+    {
+      "id": "stomach",
+      "name": "Stomach",
+      "src": "pets/stomach.webp",
+      "width": 317,
+      "height": 354,
+      "bytes": 15678,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.8277,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/stomach-sleep.webp",
+          "width": 317,
+          "height": 354,
+          "bytes": 15218
+        }
+      },
+      "source": {
+        "file": "stomach.webp",
+        "format": "WEBP",
+        "width": 293,
+        "height": 330,
+        "bytes": 16752
+      },
+      "rig": {
+        "height": 550,
+        "width": 412,
+        "visibleHeight": 1.0,
+        "sitDepth": 23.3,
+        "body": {
+          "x": -206.0,
+          "y": -550.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/stomach-body-neutral.webp",
+              "width": 293,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/stomach-body-closed.webp",
+              "width": 293,
+              "height": 330
+            }
+          }
+        },
+        "tube": {
+          "root": 66,
+          "width": 27,
+          "colors": [
+            "#b9724d",
+            "#f49566",
+            "#f9c2a6"
+          ],
+          "flow": 0.3
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -77,
+            -318
+          ],
+          "right": [
+            132,
+            -318
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/stomach-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/stomach-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/stomach-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 143,
+          "left": {
+            "hip": [
+              -48,
+              -178
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/stomach-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -197
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/stomach-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.7491,
+        "bytes": 52200
+      }
+    },
+    {
+      "id": "teddy",
+      "name": "Teddy",
+      "src": "pets/teddy.webp",
+      "width": 354,
+      "height": 334,
+      "bytes": 20576,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.8757,
+      "variants": {
+        "sleep": {
+          "src": "pets/teddy-sleep.webp",
+          "width": 354,
+          "height": 334,
+          "bytes": 19626
+        }
+      },
+      "source": {
+        "file": "teddy.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 310,
+        "bytes": 21738
+      },
+      "rig": {
+        "height": 528,
+        "width": 490,
+        "visibleHeight": 1.0001,
+        "sitDepth": 24.2,
+        "body": {
+          "x": -200.0,
+          "y": -528.0,
+          "scale": 1.2195,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/teddy-body-neutral.webp",
+              "width": 328,
+              "height": 310
+            },
+            "closed": {
+              "src": "pets/parts/teddy-body-closed.webp",
+              "width": 328,
+              "height": 310
+            }
+          }
+        },
+        "tube": {
+          "root": 72,
+          "width": 42,
+          "colors": [
+            "#8d5b37",
+            "#b97848",
+            "#d7b195"
+          ]
+        },
+        "arms": {
+          "upper": 88,
+          "lower": 84,
+          "left": [
+            -171,
+            -309
+          ],
+          "right": [
+            169,
+            -309
+          ]
+        },
+        "hands": {
+          "open": {
+            "src": "pets/parts/teddy-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          },
+          "fist": {
+            "src": "pets/parts/teddy-hand-fist.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 64,
+            "width": 173,
+            "height": 195
+          },
+          "palm": {
+            "src": "pets/parts/teddy-hand-open.webp",
+            "wrist": [
+              86.4,
+              160.0
+            ],
+            "angle": 0,
+            "scale": 0.625,
+            "reach": 88,
+            "width": 173,
+            "height": 195
+          }
+        },
+        "legs": {
+          "length": 128,
+          "left": {
+            "hip": [
+              -48,
+              -183
+            ],
+            "ankle": [
+              -53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/teddy-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              48,
+              -183
+            ],
+            "ankle": [
+              53,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/teddy-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.928,
+        "bytes": 56744
+      }
+    },
+    {
+      "id": "thyroid",
+      "name": "Thyroid",
+      "src": "pets/thyroid.webp",
+      "width": 328,
+      "height": 354,
+      "bytes": 17310,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.8588,
+      "visibleHeight": 0.9322,
+      "variants": {
+        "sleep": {
+          "src": "pets/thyroid-sleep.webp",
+          "width": 328,
+          "height": 354,
+          "bytes": 16536
+        }
+      },
+      "source": {
+        "file": "thyroid.webp",
+        "format": "WEBP",
+        "width": 304,
+        "height": 330,
+        "bytes": 18478
+      },
+      "rig": {
+        "height": 470,
+        "width": 368,
+        "visibleHeight": 0.8511,
+        "sitDepth": 0,
+        "body": {
+          "x": -184.2,
+          "y": -400.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/thyroid-body-neutral.webp",
+              "width": 304,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/thyroid-body-closed.webp",
+              "width": 304,
+              "height": 330
+            }
+          },
+          "base": [
+            -50,
+            48
+          ]
+        },
+        "visibleWidth": 0.783,
+        "bytes": 33924
+      }
+    },
+    {
+      "id": "uterus",
+      "name": "Uterus",
+      "src": "pets/uterus.webp",
+      "width": 354,
+      "height": 251,
+      "bytes": 14806,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.6412,
+      "variants": {
+        "sleep": {
+          "src": "pets/uterus-sleep.webp",
+          "width": 354,
+          "height": 251,
+          "bytes": 14558
+        }
+      },
+      "source": {
+        "file": "uterus.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 227,
+        "bytes": 15698
+      },
+      "rig": {
+        "height": 425,
+        "width": 400,
+        "visibleHeight": 1.0004,
+        "sitDepth": 30.1,
+        "body": {
+          "x": -200.0,
+          "y": -425.2,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            -164
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/uterus-body-neutral.webp",
+              "width": 330,
+              "height": 227
+            },
+            "closed": {
+              "src": "pets/parts/uterus-body-closed.webp",
+              "width": 330,
+              "height": 227
+            }
+          }
+        },
+        "tube": {
+          "root": 56,
+          "width": 21,
+          "colors": [
+            "#b95b74",
+            "#f37799",
+            "#f8b0c4"
+          ]
+        },
+        "legs": {
+          "length": 171,
+          "left": {
+            "hip": [
+              -38,
+              -222
+            ],
+            "ankle": [
+              -43,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/uterus-foot-left.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          },
+          "right": {
+            "hip": [
+              38,
+              -222
+            ],
+            "ankle": [
+              43,
+              -74
+            ],
+            "shoe": {
+              "src": "pets/parts/uterus-foot-right.webp",
+              "ankle": [
+                99.2,
+                41.6
+              ],
+              "scale": 0.625,
+              "over": true,
+              "width": 198,
+              "height": 170
+            }
+          }
+        },
+        "visibleWidth": 0.9412,
+        "bytes": 37420
+      }
+    },
+    {
+      "id": "virus",
+      "name": "Virus",
+      "src": "pets/virus.webp",
+      "width": 354,
+      "height": 351,
+      "bytes": 25812,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.9322,
+      "visibleHeight": 0.9237,
+      "variants": {
+        "sleep": {
+          "src": "pets/virus-sleep.webp",
+          "width": 354,
+          "height": 351,
+          "bytes": 25322
+        }
+      },
+      "source": {
+        "file": "virus.webp",
+        "format": "WEBP",
+        "width": 330,
+        "height": 327,
+        "bytes": 27142
+      },
+      "rig": {
+        "height": 468,
+        "width": 400,
+        "visibleHeight": 0.8495,
+        "sitDepth": 0,
+        "body": {
+          "x": -200.0,
+          "y": -397.6,
+          "scale": 1.2158,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/virus-body-neutral.webp",
+              "width": 329,
+              "height": 327
+            },
+            "closed": {
+              "src": "pets/parts/virus-body-closed.webp",
+              "width": 329,
+              "height": 327
+            }
+          },
+          "base": [
+            -50,
+            42
+          ]
+        },
+        "visibleWidth": 0.8547,
+        "bytes": 51132
+      }
+    },
+    {
+      "id": "whiteboard",
+      "name": "Whiteboard",
+      "src": "pets/whiteboard.webp",
+      "width": 329,
+      "height": 354,
+      "bytes": 18046,
+      "facing": "right",
+      "shadow": true,
+      "groundInset": 0.0339,
+      "visibleWidth": 0.8616,
+      "visibleHeight": 0.9322,
+      "variants": {},
+      "source": {
+        "file": "whiteboard.webp",
+        "format": "WEBP",
+        "width": 305,
+        "height": 330,
+        "bytes": 18610
+      },
+      "rig": {
+        "height": 470,
+        "width": 370,
+        "visibleHeight": 0.8511,
+        "sitDepth": 0,
+        "body": {
+          "x": -184.8,
+          "y": -400.0,
+          "scale": 1.2121,
+          "pivot": [
+            0,
+            0
+          ],
+          "faces": {
+            "neutral": {
+              "src": "pets/parts/whiteboard-body-neutral.webp",
+              "width": 305,
+              "height": 330
+            },
+            "closed": {
+              "src": "pets/parts/whiteboard-body-closed.webp",
+              "width": 305,
+              "height": 330
+            }
+          },
+          "base": [
+            -133,
+            -111
+          ]
+        },
+        "visibleWidth": 0.7872,
+        "bytes": 34574
+      }
+    }
+  ]
+}

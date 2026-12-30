@@ -1,0 +1,24 @@
+{
+  "height": 610,
+  "width": 470,
+  "sitDepth": 23,
+  "tube": { "root": 62, "width": 25, "colors": ["#2b6650", "#38795f", "#82b09c"] },
+  "body": {
+    "x": -185, "y": -610, "pivot": [0, -180],
+    "faces": {
+      "neutral": { "src": "chrono-body-neutral" },
+      "closed": { "src": "chrono-body-closed" }
+    }
+  },
+  "arms": { "upper": 100, "lower": 96, "left": [-168, -372], "right": [168, -372] },
+  "legs": {
+    "length": 146,
+    "left": { "hip": [-58, -208], "ankle": [-64, -81], "shoe": { "src": "chrono-shoe-left", "ankle": [65, 11] } },
+    "right": { "hip": [57, -208], "ankle": [61, -81], "shoe": { "src": "chrono-shoe-right", "ankle": [36, 11] } }
+  },
+  "hands": {
+    "open": { "src": "glove-open", "wrist": [86.4, 160], "angle": 0, "scale": 0.700, "reach": 99 },
+    "fist": { "src": "glove-fist", "wrist": [86.4, 160], "angle": 0, "scale": 0.700, "reach": 72 },
+    "palm": { "src": "glove-open", "wrist": [86.4, 160], "angle": 0, "scale": 0.700, "reach": 99 }
+  }
+}

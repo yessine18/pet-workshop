@@ -1,0 +1,73 @@
+{
+  "height": 425,
+  "width": 400,
+  "visibleHeight": 1.0004,
+  "sitDepth": 30.1,
+  "body": {
+    "x": -200.0,
+    "y": -425.2,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      -164
+    ],
+    "faces": {
+      "neutral": {
+        "src": "uterus-body-neutral"
+      },
+      "closed": {
+        "src": "uterus-body-closed"
+      }
+    }
+  },
+  "tube": {
+    "root": 56,
+    "width": 21,
+    "colors": [
+      "#b95b74",
+      "#f37799",
+      "#f8b0c4"
+    ]
+  },
+  "legs": {
+    "length": 171,
+    "left": {
+      "hip": [
+        -38,
+        -222
+      ],
+      "ankle": [
+        -43,
+        -74
+      ],
+      "shoe": {
+        "src": "uterus-foot-left",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    },
+    "right": {
+      "hip": [
+        38,
+        -222
+      ],
+      "ankle": [
+        43,
+        -74
+      ],
+      "shoe": {
+        "src": "uterus-foot-right",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    }
+  }
+}

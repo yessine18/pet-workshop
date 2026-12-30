@@ -1,0 +1,27 @@
+{
+  "height": 470,
+  "width": 240,
+  "visibleHeight": 0.8511,
+  "sitDepth": 0,
+  "body": {
+    "x": -120.0,
+    "y": -400.0,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      0
+    ],
+    "faces": {
+      "neutral": {
+        "src": "stethoscope-body-neutral"
+      },
+      "closed": {
+        "src": "stethoscope-body-closed"
+      }
+    },
+    "base": [
+      -57,
+      56
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Every puppet movement frame by frame, for judging by eye.
+     Open /tests/filmstrip.html?pet=heart&moves=walk,wave through scripts/serve.py.
+     ?pet=all&moves=wave&at=0.4 compares every puppet at one moment instead;
+     &only=brain,drop picks some. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Filmstrip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/pet-animations.css">
+<style>
+  body { margin: 8px; background: #eef3f0; font: 13px system-ui, sans-serif; }
+  .strip { display: flex; align-items: end; gap: 6px; border-bottom: 1px solid #b9c8bf; height: 176px; margin-bottom: 10px; }
+  .strip b { width: 44px; }
+  .cell { width: 128px; height: 120px; }
+  .all .strip { flex-wrap: wrap; height: auto; row-gap: 60px; padding-top: 50px; }
+  .big .cell { width: 250px; height: 230px; } .big .strip { height: 300px; } .big { width: 2400px }
+</style>
+<body>
+<script type="module">
+  // Time is driven by hand, so each cell stops at an exact moment.
+  const queue = new Map();
+  let id = 0;
+  window.requestAnimationFrame = (callback) => (queue.set(++id, callback), id);
+  window.cancelAnimationFrame = (handle) => queue.delete(handle);
+  let now = 1000;
+  function run(seconds) {
+    for (let i = 0; i < Math.round(seconds * 60); i++) {
+      now += 1000 / 60;
+      const due = [...queue.values()];
+      queue.clear();
+      for (const callback of due) callback(now);
+    }
+  }
+
+  const { PetController, loadPets } = await import("../dist/pet-controller.js");
+  const query = new URLSearchParams(location.search);
+  const pets = await loadPets("../dist/pets.json");
+  const all = query.get("pet") === "all"; // one row per movement, one cell per pet
+  const entry = pets.find((pet) => pet.id === (query.get("pet") ?? "heart"));
+  const cells = all ? pets.filter((pet) => pet.rig && (query.get("only")?.split(",").includes(pet.id) ?? true)) : Array(9).fill(entry);
+  document.body.classList.toggle("all", all);
+  const lengths = { idle: 3.2, walk: 0.75, jump: 1.1, fall: 1.35, shake: 1, happy: 1.9, sleep: 4, sit: 3, wave: 2.4, shrug: 2, dance: 3.8 };
+  const size = Number(query.get("size") ?? 120);
+  document.body.classList.toggle("big", !all && size > 150);
+  if (all) document.head.insertAdjacentHTML("beforeend", `<style>.all .cell { width: ${size * 1.12}px; height: ${size}px }</style>`);
+  const moves = (query.get("moves") ?? Object.keys(lengths).join()).split(",");
+  for (const move of moves) {
+    const strip = document.createElement("div");
+    strip.className = "strip";
+    strip.innerHTML = `<b>${move}</b>`;
+    document.body.append(strip);
+    for (let i = 0; i < cells.length; i++) {
+      const cell = document.createElement("div");
+      cell.className = "cell pet-stage";
+      cell.append(document.createElement("div"));
+      strip.append(cell);
+      // Walk along an endless strip, then draw the pet in its cell.
+      const wide = move === "walk" ? document.createElement("div") : null;
+      if (wide) Object.defineProperty(wide, "clientWidth", { value: 2000 });
+      const pet = new PetController(cell.firstChild, { pet: cells[i], size, container: wide ?? cell });
+      await pet.ready;
+      if (move !== "idle") pet.setState(move);
+      run(0.3 * (move === "walk") + lengths[move] * (all ? Number(query.get("at") ?? 0.4) : (i + 0.5) / 9));
+      if (wide) cell.firstChild.style.transform = "none";
+      queue.clear();
+    }
+  }
+  document.title = "ready";
+</script>
+</body>
+</html>

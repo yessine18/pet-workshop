@@ -1,0 +1,144 @@
+{
+  "height": 557,
+  "width": 330,
+  "sitDepth": 30.7,
+  "body": {
+    "x": -145.0,
+    "y": -562.6,
+    "scale": 0.3625,
+    "pivot": [
+      0.0,
+      -191.4
+    ],
+    "neck": [
+      0.0,
+      -369.8
+    ],
+    "torso": {
+      "src": "avatar-torso",
+      "x": -145.0,
+      "y": -562.6
+    },
+    "faces": {
+      "neutral": {
+        "src": "avatar-body-neutral"
+      },
+      "closed": {
+        "src": "avatar-body-closed"
+      }
+    }
+  },
+  "tube": {
+    "root": 35,
+    "top": 47,
+    "width": 35,
+    "soft": true,
+    "look": "cloth",
+    "overHand": true,
+    "accent": "#141416",
+    "colors": [
+      "#1b1b1d",
+      "#343437",
+      "#707076"
+    ]
+  },
+  "arms": {
+    "upper": 66,
+    "lower": 62,
+    "relax": 21,
+    "elbows": 0.3,
+    "left": [
+      -77.6,
+      -327.7
+    ],
+    "right": [
+      77.6,
+      -327.7
+    ]
+  },
+  "hands": {
+    "open": {
+      "src": "avatar-hand-open",
+      "wrist": [
+        86.4,
+        164.8
+      ],
+      "angle": 0,
+      "scale": 0.4625,
+      "reach": 74
+    },
+    "fist": {
+      "src": "avatar-hand-fist",
+      "wrist": [
+        86.4,
+        164.8
+      ],
+      "angle": 0,
+      "scale": 0.4625,
+      "reach": 62
+    },
+    "palm": {
+      "src": "avatar-hand-open",
+      "wrist": [
+        86.4,
+        164.8
+      ],
+      "angle": 0,
+      "scale": 0.4625,
+      "reach": 74
+    }
+  },
+  "legs": {
+    "length": 171,
+    "knees": 0.35,
+    "tube": {
+      "root": 43,
+      "top": 51,
+      "width": 43,
+      "soft": true,
+      "look": "cloth",
+      "accent": "#151517",
+      "colors": [
+        "#19191b",
+        "#303033",
+        "#66666c"
+      ]
+    },
+    "left": {
+      "hip": [
+        -26.8,
+        -200.1
+      ],
+      "ankle": [
+        -32,
+        -37.6
+      ],
+      "shoe": {
+        "src": "avatar-foot-left",
+        "ankle": [
+          99.2,
+          84.80000000000001
+        ],
+        "scale": 0.5
+      }
+    },
+    "right": {
+      "hip": [
+        26.8,
+        -200.1
+      ],
+      "ankle": [
+        32,
+        -37.6
+      ],
+      "shoe": {
+        "src": "avatar-foot-right",
+        "ankle": [
+          99.2,
+          84.80000000000001
+        ],
+        "scale": 0.5
+      }
+    }
+  }
+}

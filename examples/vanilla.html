@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Plain HTML. Serve over HTTP: node/py server, not file://. Paths assume the workshop folder. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet example</title>
+  <link rel="stylesheet" href="../dist/pet-animations.css">
+  <style>
+    /* A strip along the bottom of the window that lets clicks through. */
+    .pet-strip { position: fixed; inset: auto 0 0; height: 160px; pointer-events: none; }
+    .pet-strip .pet { pointer-events: auto; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Your page</h1>
+  <p>Click the pet.</p>
+  <div class="pet-stage pet-strip"><div class="pet" id="pet"></div></div>
+
+  <script type="module">
+    import { PetController, loadPets } from "../dist/pet-controller.js";
+
+    const pets = await loadPets("../dist/pets.json");
+    const pet = new PetController(document.querySelector("#pet"), {
+      pet: pets.find(({ id }) => id === "chrono") ?? pets[0],
+      size: 130,
+      autonomous: true,
+    });
+    pet.element.addEventListener("click", () => (pet.state === "sleep" ? pet.wake() : pet.hasRig ? pet.wave() : pet.happy()));
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "height": 468,
+  "width": 400,
+  "visibleHeight": 0.8495,
+  "sitDepth": 0,
+  "body": {
+    "x": -200.0,
+    "y": -397.6,
+    "scale": 1.2158,
+    "pivot": [
+      0,
+      0
+    ],
+    "faces": {
+      "neutral": {
+        "src": "virus-body-neutral"
+      },
+      "closed": {
+        "src": "virus-body-closed"
+      }
+    },
+    "base": [
+      -50,
+      42
+    ]
+  }
+}

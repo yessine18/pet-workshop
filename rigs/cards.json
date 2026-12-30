@@ -1,0 +1,27 @@
+{
+  "height": 411,
+  "width": 400,
+  "visibleHeight": 0.8287,
+  "sitDepth": 0,
+  "body": {
+    "x": -200.0,
+    "y": -340.6,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      0
+    ],
+    "faces": {
+      "neutral": {
+        "src": "cards-body-neutral"
+      },
+      "closed": {
+        "src": "cards-body-closed"
+      }
+    },
+    "base": [
+      -161,
+      -91
+    ]
+  }
+}

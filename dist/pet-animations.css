@@ -1,0 +1,537 @@
+/*
+ * Pet animation engine. Framework-independent; every rule is scoped to .pet
+ * (or the optional .pet-stage helper).
+ *
+ * Each kind of movement owns its own property, so none can overwrite another:
+ *
+ *   .pet          transform  horizontal position (written by PetController)
+ *   .pet-motion   translate  vertical motion     (animated)
+ *   .pet-motion   scale      left/right flip     (transition)
+ *   .pet-sprite   transform  squash, stretch, tilt (animated)
+ *   .pet::before             ground shadow       (animated)
+ *   .pet-effects             Zzz and hearts      (animated)
+ */
+
+.pet {
+  /* Configuration: override on .pet or on any ancestor-specific selector. */
+  --pet-size: 160px;
+  --pet-intensity: 1;          /* 0 = still, 1 = normal, 2 = exaggerated */
+  --pet-duration: 1;           /* multiplies every duration; 2 = half speed */
+  --pet-turn-duration: 200ms;
+  --pet-jump-height: 0.62;     /* fraction of --pet-size */
+  --pet-fall-height: 1.3;      /* fraction of --pet-size */
+  --pet-shadow-color: rgb(20 24 40 / 0.28);
+  --pet-zzz-color: #6d7fd6;
+  --pet-heart-color: #f0567a;
+
+  /* Set from the manifest by PetController. */
+  --pet-ground-inset: 0;
+  --pet-visible-width: 1;
+  --pet-visible-height: 1;
+
+  /* Set by PetController so steps keep up with the movement speed. */
+  --pet-walk-rate: 1;
+
+  --pet-flip: 1;
+  --pet-lift: calc(var(--pet-size) * var(--pet-intensity) * -1);
+
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: var(--pet-size);
+  height: var(--pet-size);
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Optional helper: a strip the pet walks along, standing on its bottom edge. */
+.pet-stage {
+  position: relative;
+}
+
+.pet-stage > .pet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* ---- Layers ------------------------------------------------------------- */
+
+.pet > .pet-motion,
+.pet > .pet-effects {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.pet > .pet-motion {
+  z-index: 1;
+  scale: var(--pet-flip) 1;
+  transition: scale var(--pet-turn-duration) ease-in-out;
+}
+
+.pet > .pet-effects {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pet .pet-sprite {
+  position: absolute;
+  /* Sink the transparent bottom padding below ground so the feet touch it. */
+  top: calc(var(--pet-ground-inset) * var(--pet-size));
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: 50% calc((1 - var(--pet-ground-inset)) * 100%);
+  -webkit-user-drag: none;
+}
+
+.pet::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  bottom: calc(var(--pet-size) * -0.035);
+  left: calc(50% - var(--pet-size) * var(--pet-visible-width) * 0.36);
+  width: calc(var(--pet-size) * var(--pet-visible-width) * 0.72);
+  height: calc(var(--pet-size) * 0.07);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--pet-shadow-color), transparent);
+  pointer-events: none;
+}
+
+.pet[data-shadow="off"]::before {
+  display: none;
+}
+
+/* A puppet draws itself: PetRig moves its parts instead of the CSS states. */
+.pet .pet-rig {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+
+.pet .pet-rig-shadow {
+  fill: var(--pet-shadow-color);
+  filter: blur(calc(var(--pet-size) * 0.02));
+}
+
+/* Transparent rather than hidden, so its alt text stays readable. */
+.pet[data-rig] .pet-sprite {
+  opacity: 0;
+}
+
+.pet[data-rig]::before {
+  display: none;
+}
+
+.pet[data-rig] .pet-motion,
+.pet[data-rig] .pet-sprite {
+  animation: none !important;
+  will-change: auto;
+}
+
+/* ---- Direction ----------------------------------------------------------
+ * data-facing is the way the artwork itself looks: right (default), left, or
+ * front for artwork that must never be mirrored, such as text.
+ */
+
+.pet[data-direction="left"],
+.pet[data-facing="left"] {
+  --pet-flip: -1;
+}
+
+.pet[data-facing="left"][data-direction="left"],
+.pet[data-facing="front"][data-direction] {
+  --pet-flip: 1;
+}
+
+/* ---- States ------------------------------------------------------------- */
+
+.pet[data-state="idle"] .pet-sprite {
+  animation: pet-idle calc(3.2s * var(--pet-duration)) ease-in-out infinite;
+}
+
+.pet[data-state="walk"] {
+  --pet-step: calc(0.64s * var(--pet-duration) / var(--pet-walk-rate));
+}
+
+.pet[data-state="walk"] .pet-sprite {
+  animation: pet-walk var(--pet-step) ease-in-out infinite;
+  will-change: transform;
+}
+
+.pet[data-state="walk"] .pet-motion {
+  animation: pet-walk-lift calc(var(--pet-step) / 2) infinite;
+  will-change: translate;
+}
+
+.pet[data-state="walk"]::before {
+  animation: pet-walk-shadow calc(var(--pet-step) / 2) infinite;
+}
+
+.pet[data-state="jump"] .pet-sprite {
+  animation: pet-jump calc(0.95s * var(--pet-duration)) both;
+  will-change: transform;
+}
+
+.pet[data-state="jump"] .pet-motion {
+  animation: pet-jump-lift calc(0.95s * var(--pet-duration)) both;
+  will-change: translate;
+}
+
+.pet[data-state="jump"]::before {
+  animation: pet-jump-shadow calc(0.95s * var(--pet-duration)) both;
+}
+
+.pet[data-state="shake"] .pet-sprite {
+  animation: pet-shake calc(0.75s * var(--pet-duration)) ease-in-out both;
+  will-change: transform;
+}
+
+.pet[data-state="sleep"] .pet-sprite {
+  animation: pet-sleep calc(4.6s * var(--pet-duration)) ease-in-out infinite;
+}
+
+.pet[data-state="happy"] .pet-sprite {
+  animation: pet-happy calc(1.5s * var(--pet-duration)) ease-in-out both;
+  will-change: transform;
+}
+
+.pet[data-state="happy"] .pet-motion {
+  animation: pet-happy-lift calc(1.5s * var(--pet-duration)) both;
+  will-change: translate;
+}
+
+.pet[data-state="happy"]::before {
+  animation: pet-happy-shadow calc(1.5s * var(--pet-duration)) both;
+}
+
+.pet[data-state="fall"] .pet-sprite {
+  animation: pet-fall calc(1.15s * var(--pet-duration)) both;
+  will-change: transform;
+}
+
+.pet[data-state="fall"] .pet-motion {
+  animation: pet-fall-lift calc(1.15s * var(--pet-duration)) both;
+  will-change: translate;
+}
+
+.pet[data-state="fall"]::before {
+  animation: pet-fall-shadow calc(1.15s * var(--pet-duration)) both;
+}
+
+/* ---- Effects -------------------------------------------------------------
+ * Three floating glyphs, all pseudo-elements, so no extra DOM is needed.
+ */
+
+.pet[data-state="sleep"]::after,
+.pet[data-state="sleep"] .pet-effects::before,
+.pet[data-state="sleep"] .pet-effects::after,
+.pet[data-state="happy"]::after,
+.pet[data-state="happy"] .pet-effects::before,
+.pet[data-state="happy"] .pet-effects::after {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--pet-size) * var(--pet-visible-height) * 0.86);
+  left: calc(50% + var(--pet-size) * var(--pet-visible-width) * 0.3);
+  font: 700 calc(var(--pet-size) * 0.15) / 1 ui-rounded, system-ui, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pet[data-state="sleep"]::after,
+.pet[data-state="sleep"] .pet-effects::before,
+.pet[data-state="sleep"] .pet-effects::after {
+  content: "Z";
+  color: var(--pet-zzz-color);
+  animation: pet-zzz calc(3.6s * var(--pet-duration)) linear infinite;
+}
+
+/* A puppet with legs sleeps sitting down, so its head is lower. */
+.pet[data-rig="legs"][data-state="sleep"]::after,
+.pet[data-rig="legs"][data-state="sleep"] .pet-effects::before,
+.pet[data-rig="legs"][data-state="sleep"] .pet-effects::after {
+  bottom: calc(var(--pet-size) * 0.66);
+}
+
+.pet[data-state="sleep"] .pet-effects::before {
+  animation-delay: calc(1.2s * var(--pet-duration));
+}
+
+.pet[data-state="sleep"] .pet-effects::after {
+  animation-delay: calc(2.4s * var(--pet-duration));
+}
+
+.pet[data-state="happy"]::after,
+.pet[data-state="happy"] .pet-effects::before,
+.pet[data-state="happy"] .pet-effects::after {
+  content: "\2665\FE0E";
+  color: var(--pet-heart-color);
+  animation: pet-heart calc(0.9s * var(--pet-duration)) ease-out both;
+}
+
+.pet[data-state="happy"] .pet-effects::before {
+  left: calc(50% - var(--pet-size) * var(--pet-visible-width) * 0.42);
+  animation-delay: calc(0.25s * var(--pet-duration));
+}
+
+.pet[data-state="happy"] .pet-effects::after {
+  left: calc(50% - var(--pet-size) * 0.07);
+  animation-delay: calc(0.5s * var(--pet-duration));
+}
+
+/* ---- Keyframes: body ---------------------------------------------------- */
+
+@keyframes pet-idle {
+  0%, 100% { transform: rotate(0deg) scale(1, 1); }
+  50% {
+    transform:
+      rotate(calc(0.5deg * var(--pet-intensity)))
+      scale(calc(1 - 0.012 * var(--pet-intensity)), calc(1 + 0.024 * var(--pet-intensity)));
+  }
+}
+
+/* One cycle is two steps: lean onto one side, then the other. */
+@keyframes pet-walk {
+  0%, 100% {
+    transform:
+      rotate(calc(-2.5deg * var(--pet-intensity)))
+      scale(calc(1 + 0.03 * var(--pet-intensity)), calc(1 - 0.04 * var(--pet-intensity)));
+  }
+  25%, 75% {
+    transform:
+      rotate(calc(1.5deg * var(--pet-intensity)))
+      scale(calc(1 - 0.02 * var(--pet-intensity)), calc(1 + 0.03 * var(--pet-intensity)));
+  }
+  50% {
+    transform:
+      rotate(calc(5deg * var(--pet-intensity)))
+      scale(calc(1 + 0.03 * var(--pet-intensity)), calc(1 - 0.04 * var(--pet-intensity)));
+  }
+}
+
+@keyframes pet-jump {
+  0% { transform: none; animation-timing-function: ease-out; }
+  /* Anticipation: crouch and lean back. */
+  17% {
+    transform:
+      rotate(calc(-2deg * var(--pet-intensity)))
+      scale(calc(1 + 0.1 * var(--pet-intensity)), calc(1 - 0.16 * var(--pet-intensity)));
+    animation-timing-function: ease-in;
+  }
+  /* Takeoff: stretch. */
+  27% {
+    transform:
+      rotate(calc(3deg * var(--pet-intensity)))
+      scale(calc(1 - 0.08 * var(--pet-intensity)), calc(1 + 0.12 * var(--pet-intensity)));
+    animation-timing-function: ease-out;
+  }
+  47% {
+    transform: rotate(calc(4deg * var(--pet-intensity))) scale(1, 1);
+    animation-timing-function: ease-in;
+  }
+  70% {
+    transform:
+      rotate(calc(-1deg * var(--pet-intensity)))
+      scale(calc(1 - 0.05 * var(--pet-intensity)), calc(1 + 0.07 * var(--pet-intensity)));
+    animation-timing-function: ease-out;
+  }
+  /* Landing, then follow-through. */
+  78% {
+    transform: scale(calc(1 + 0.13 * var(--pet-intensity)), calc(1 - 0.18 * var(--pet-intensity)));
+    animation-timing-function: ease-in-out;
+  }
+  90% {
+    transform: scale(calc(1 - 0.03 * var(--pet-intensity)), calc(1 + 0.04 * var(--pet-intensity)));
+    animation-timing-function: ease-in-out;
+  }
+  100% { transform: none; }
+}
+
+@keyframes pet-shake {
+  0%, 100% { transform: none; }
+  12% { transform: rotate(calc(4deg * var(--pet-intensity))) scale(calc(1 + 0.03 * var(--pet-intensity)), calc(1 - 0.04 * var(--pet-intensity))); }
+  25% { transform: rotate(calc(-9deg * var(--pet-intensity))); }
+  38% { transform: rotate(calc(9deg * var(--pet-intensity))); }
+  51% { transform: rotate(calc(-7deg * var(--pet-intensity))); }
+  64% { transform: rotate(calc(5deg * var(--pet-intensity))); }
+  77% { transform: rotate(calc(-3deg * var(--pet-intensity))); }
+  89% { transform: rotate(calc(1.2deg * var(--pet-intensity))); }
+}
+
+@keyframes pet-sleep {
+  0%, 100% {
+    transform:
+      rotate(calc(2deg * var(--pet-intensity)))
+      scale(calc(1 + 0.025 * var(--pet-intensity)), calc(1 - 0.05 * var(--pet-intensity)));
+  }
+  45% {
+    transform:
+      rotate(calc(3deg * var(--pet-intensity)))
+      scale(1, calc(1 - 0.005 * var(--pet-intensity)));
+  }
+}
+
+@keyframes pet-happy {
+  0%, 100% { transform: none; }
+  10%, 48% { transform: scale(calc(1 + 0.08 * var(--pet-intensity)), calc(1 - 0.12 * var(--pet-intensity))); }
+  26% { transform: rotate(calc(-8deg * var(--pet-intensity))) scale(calc(1 - 0.04 * var(--pet-intensity)), calc(1 + 0.07 * var(--pet-intensity))); }
+  64% { transform: rotate(calc(8deg * var(--pet-intensity))) scale(calc(1 - 0.04 * var(--pet-intensity)), calc(1 + 0.07 * var(--pet-intensity))); }
+  84% { transform: scale(calc(1 + 0.08 * var(--pet-intensity)), calc(1 - 0.1 * var(--pet-intensity))); }
+  92% { transform: scale(calc(1 - 0.02 * var(--pet-intensity)), calc(1 + 0.03 * var(--pet-intensity))); }
+}
+
+@keyframes pet-fall {
+  0% {
+    opacity: 0;
+    transform:
+      rotate(calc(-7deg * var(--pet-intensity)))
+      scale(calc(1 - 0.04 * var(--pet-intensity)), calc(1 + 0.06 * var(--pet-intensity)));
+  }
+  10% { opacity: 1; }
+  42% {
+    transform:
+      rotate(calc(3deg * var(--pet-intensity)))
+      scale(calc(1 - 0.06 * var(--pet-intensity)), calc(1 + 0.09 * var(--pet-intensity)));
+    animation-timing-function: ease-out;
+  }
+  49% { transform: scale(calc(1 + 0.16 * var(--pet-intensity)), calc(1 - 0.22 * var(--pet-intensity))); }
+  61% { transform: scale(calc(1 - 0.04 * var(--pet-intensity)), calc(1 + 0.06 * var(--pet-intensity))); }
+  75% { transform: scale(calc(1 + 0.05 * var(--pet-intensity)), calc(1 - 0.06 * var(--pet-intensity))); }
+  88% { transform: scale(calc(1 - 0.01 * var(--pet-intensity)), calc(1 + 0.015 * var(--pet-intensity))); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---- Keyframes: vertical motion ------------------------------------------
+ * Rising decelerates and falling accelerates, like gravity.
+ */
+
+@keyframes pet-walk-lift {
+  0%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  50% { translate: 0 calc(var(--pet-lift) * 0.045); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+}
+
+@keyframes pet-jump-lift {
+  0%, 20% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  47% { translate: 0 calc(var(--pet-lift) * var(--pet-jump-height)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  73%, 100% { translate: 0 0; }
+}
+
+@keyframes pet-happy-lift {
+  0%, 12% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  28% { translate: 0 calc(var(--pet-lift) * 0.24); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  44%, 50% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  66% { translate: 0 calc(var(--pet-lift) * 0.24); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  81%, 100% { translate: 0 0; }
+}
+
+/* The drop height ignores intensity: it is a distance, not an exaggeration. */
+@keyframes pet-fall-lift {
+  0% { translate: 0 calc(var(--pet-size) * var(--pet-fall-height) * -1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  44% { translate: 0 0; }
+  50% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  61% { translate: 0 calc(var(--pet-lift) * 0.07); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  72%, 100% { translate: 0 0; }
+}
+
+/* ---- Keyframes: shadow --------------------------------------------------- */
+
+@keyframes pet-walk-shadow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.92); }
+}
+
+@keyframes pet-jump-shadow {
+  0%, 20%, 73%, 100% { transform: scale(1); opacity: 1; }
+  47% { transform: scale(0.6); opacity: 0.45; }
+}
+
+@keyframes pet-happy-shadow {
+  0%, 12%, 44%, 50%, 81%, 100% { transform: scale(1); opacity: 1; }
+  28%, 66% { transform: scale(0.8); opacity: 0.7; }
+}
+
+@keyframes pet-fall-shadow {
+  0% { transform: scale(0.4); opacity: 0; }
+  44%, 100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Keyframes: effects -------------------------------------------------- */
+
+@keyframes pet-zzz {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-8deg) scale(0.4); }
+  20% { opacity: 0.95; }
+  70% { opacity: 0.7; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--pet-size) * 0.18), calc(var(--pet-size) * -0.42)) rotate(14deg) scale(1.15);
+  }
+}
+
+@keyframes pet-heart {
+  0% { opacity: 0; transform: translateY(0) scale(0.3); }
+  30% { opacity: 1; transform: translateY(calc(var(--pet-size) * -0.08)) scale(1.1); }
+  100% { opacity: 0; transform: translateY(calc(var(--pet-size) * -0.3)) scale(0.9); }
+}
+
+/* ---- Paused (document hidden, or pet.pause()) ---------------------------- */
+
+.pet[data-paused]::before,
+.pet[data-paused]::after,
+.pet[data-paused] .pet-motion,
+.pet[data-paused] .pet-sprite,
+.pet[data-paused] .pet-effects::before,
+.pet[data-paused] .pet-effects::after {
+  animation-play-state: paused !important;
+}
+
+/* ---- Reduced motion ------------------------------------------------------
+ * Follows the system setting. PetController can force it either way with
+ * data-motion="reduced" or data-motion="full". The two blocks must match.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  .pet:not([data-motion="full"])::before,
+  .pet:not([data-motion="full"])::after,
+  .pet:not([data-motion="full"]) .pet-motion,
+  .pet:not([data-motion="full"]) .pet-sprite,
+  .pet:not([data-motion="full"]) .pet-effects::before,
+  .pet:not([data-motion="full"]) .pet-effects::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pet:not([data-motion="full"])[data-state]::after {
+    opacity: 0.85;
+  }
+}
+
+.pet[data-motion="reduced"]::before,
+.pet[data-motion="reduced"]::after,
+.pet[data-motion="reduced"] .pet-motion,
+.pet[data-motion="reduced"] .pet-sprite,
+.pet[data-motion="reduced"] .pet-effects::before,
+.pet[data-motion="reduced"] .pet-effects::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* A single still Z or heart keeps the state readable without movement. */
+.pet[data-motion="reduced"][data-state]::after {
+  opacity: 0.85;
+}

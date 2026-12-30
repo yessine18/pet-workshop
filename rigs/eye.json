@@ -1,0 +1,27 @@
+{
+  "height": 464,
+  "width": 400,
+  "visibleHeight": 0.849,
+  "sitDepth": 0,
+  "body": {
+    "x": -200.0,
+    "y": -393.9,
+    "scale": 1.2158,
+    "pivot": [
+      0,
+      0
+    ],
+    "faces": {
+      "neutral": {
+        "src": "eye-body-neutral"
+      },
+      "closed": {
+        "src": "eye-body-closed"
+      }
+    },
+    "base": [
+      -94,
+      32
+    ]
+  }
+}

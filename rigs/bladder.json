@@ -1,0 +1,73 @@
+{
+  "height": 550,
+  "width": 297,
+  "visibleHeight": 1.0,
+  "sitDepth": 23.3,
+  "body": {
+    "x": -148.5,
+    "y": -550.0,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      -164
+    ],
+    "faces": {
+      "neutral": {
+        "src": "bladder-body-neutral"
+      },
+      "closed": {
+        "src": "bladder-body-closed"
+      }
+    }
+  },
+  "tube": {
+    "root": 58,
+    "width": 25,
+    "colors": [
+      "#b98a36",
+      "#f3b648",
+      "#f8d595"
+    ]
+  },
+  "legs": {
+    "length": 202,
+    "left": {
+      "hip": [
+        -48,
+        -250
+      ],
+      "ankle": [
+        -53,
+        -74
+      ],
+      "shoe": {
+        "src": "bladder-foot-left",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    },
+    "right": {
+      "hip": [
+        48,
+        -250
+      ],
+      "ankle": [
+        53,
+        -74
+      ],
+      "shoe": {
+        "src": "bladder-foot-right",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    }
+  }
+}

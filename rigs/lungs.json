@@ -1,0 +1,119 @@
+{
+  "height": 550,
+  "width": 487,
+  "visibleHeight": 1.0,
+  "sitDepth": 23.3,
+  "body": {
+    "x": -197.0,
+    "y": -550.0,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      -164
+    ],
+    "faces": {
+      "neutral": {
+        "src": "lungs-body-neutral"
+      },
+      "closed": {
+        "src": "lungs-body-closed"
+      }
+    }
+  },
+  "tube": {
+    "root": 64,
+    "width": 26,
+    "colors": [
+      "#b96976",
+      "#f38a9b",
+      "#f8bbc5"
+    ],
+    "look": "rings",
+    "accent": "#ffe2da"
+  },
+  "arms": {
+    "upper": 88,
+    "lower": 84,
+    "left": [
+      -169,
+      -318
+    ],
+    "right": [
+      168,
+      -318
+    ]
+  },
+  "hands": {
+    "open": {
+      "src": "lungs-hand-open",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    },
+    "fist": {
+      "src": "lungs-hand-fist",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 64
+    },
+    "palm": {
+      "src": "lungs-hand-open",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    }
+  },
+  "legs": {
+    "length": 195,
+    "left": {
+      "hip": [
+        -48,
+        -215
+      ],
+      "ankle": [
+        -53,
+        -42
+      ],
+      "shoe": {
+        "src": "lungs-foot-left",
+        "ankle": [
+          99.2,
+          92.80000000000001
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    },
+    "right": {
+      "hip": [
+        48,
+        -215
+      ],
+      "ankle": [
+        53,
+        -42
+      ],
+      "shoe": {
+        "src": "lungs-foot-right",
+        "ankle": [
+          99.2,
+          92.80000000000001
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    }
+  }
+}

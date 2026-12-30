@@ -1,0 +1,119 @@
+{
+  "height": 550,
+  "width": 432,
+  "visibleHeight": 1.0,
+  "sitDepth": 23.3,
+  "body": {
+    "x": -144.0,
+    "y": -550.0,
+    "scale": 1.2158,
+    "pivot": [
+      0,
+      -164
+    ],
+    "faces": {
+      "neutral": {
+        "src": "kidney-body-neutral"
+      },
+      "closed": {
+        "src": "kidney-body-closed"
+      }
+    }
+  },
+  "tube": {
+    "root": 62,
+    "width": 26,
+    "colors": [
+      "#a35040",
+      "#d66954",
+      "#e7a89c"
+    ],
+    "look": "twist",
+    "accent": "#3e70e8"
+  },
+  "arms": {
+    "upper": 88,
+    "lower": 84,
+    "left": [
+      -104,
+      -318
+    ],
+    "right": [
+      121,
+      -318
+    ]
+  },
+  "hands": {
+    "open": {
+      "src": "kidney-hand-open",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    },
+    "fist": {
+      "src": "kidney-hand-fist",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 64
+    },
+    "palm": {
+      "src": "kidney-hand-open",
+      "wrist": [
+        86.4,
+        160.0
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    }
+  },
+  "legs": {
+    "length": 158,
+    "left": {
+      "hip": [
+        -48,
+        -210
+      ],
+      "ankle": [
+        -53,
+        -74
+      ],
+      "shoe": {
+        "src": "kidney-foot-left",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    },
+    "right": {
+      "hip": [
+        48,
+        -181
+      ],
+      "ankle": [
+        53,
+        -74
+      ],
+      "shoe": {
+        "src": "kidney-foot-right",
+        "ankle": [
+          99.2,
+          41.6
+        ],
+        "scale": 0.625,
+        "over": true
+      }
+    }
+  }
+}

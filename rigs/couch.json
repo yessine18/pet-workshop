@@ -1,0 +1,27 @@
+{
+  "height": 335,
+  "width": 400,
+  "visibleHeight": 0.7924,
+  "sitDepth": 0,
+  "body": {
+    "x": -200.0,
+    "y": -265.5,
+    "scale": 1.2121,
+    "pivot": [
+      0,
+      0
+    ],
+    "faces": {
+      "neutral": {
+        "src": "couch-body-neutral"
+      },
+      "closed": {
+        "src": "couch-body-closed"
+      }
+    },
+    "base": [
+      -159,
+      158
+    ]
+  }
+}
