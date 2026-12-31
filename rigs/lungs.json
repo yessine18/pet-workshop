@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "lungs-body-neutral"
+    "bare": {
+      "src": "lungs-bare"
+    },
+    "back": {
+      "src": "lungs-back"
+    },
+    "face": {
+      "middle": 162.0,
+      "radius": 153.5,
+      "lens": 47.0,
+      "parts": {
+        "lens-left": {
+          "src": "lungs-lens-left",
+          "x": 24,
+          "y": 137,
+          "w": 140,
+          "h": 108
+        },
+        "lid-left": {
+          "src": "lungs-lid-left",
+          "x": 24,
+          "y": 137,
+          "w": 140,
+          "h": 109
+        },
+        "brow-left": {
+          "src": "lungs-brow-left",
+          "x": 70,
+          "y": 96,
+          "w": 95,
+          "h": 56,
+          "radius": 111.6
+        },
+        "lens-right": {
+          "src": "lungs-lens-right",
+          "x": 160,
+          "y": 138,
+          "w": 151,
+          "h": 108
+        },
+        "lid-right": {
+          "src": "lungs-lid-right",
+          "x": 160,
+          "y": 137,
+          "w": 136,
+          "h": 109
+        },
+        "brow-right": {
+          "src": "lungs-brow-right",
+          "x": 171,
+          "y": 95,
+          "w": 86,
+          "h": 41,
+          "radius": 106.2
+        },
+        "nose": {
+          "src": "lungs-nose",
+          "x": 133,
+          "y": 197,
+          "w": 61,
+          "h": 51,
+          "radius": 143.1
+        },
+        "mouth": {
+          "src": "lungs-mouth",
+          "x": 128,
+          "y": 252,
+          "w": 71,
+          "h": 21,
+          "radius": 141.3
+        }
       },
-      "closed": {
-        "src": "lungs-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 124.9,
+          "y": 247.4,
+          "w": 76.1,
+          "h": 49.5,
+          "radius": 144.0
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 127.8,
+          "y": 244.3,
+          "w": 70.5,
+          "h": 45.8,
+          "radius": 143.1
+        }
       }
     }
   },
@@ -92,7 +175,15 @@
           92.80000000000001
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "lungs-heel-left",
+          "ankle": [
+            99.2,
+            92.80000000000001
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -111,7 +202,15 @@
           92.80000000000001
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "lungs-heel-right",
+          "ankle": [
+            99.2,
+            92.80000000000001
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

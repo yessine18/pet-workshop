@@ -356,7 +356,8 @@ def hand(style: str, shape: str, color, accent) -> Image.Image:
 FOOT_BOX = (-62, -26, 62, 80)
 
 
-def foot(style: str, side: int, color, accent) -> Image.Image:
+def foot(style: str, side: int, color, accent, back: bool = False) -> Image.Image:
+    """`back` shows the same foot from behind."""
     c = Clay(8)
     s = side
 
@@ -398,8 +399,9 @@ def foot(style: str, side: int, color, accent) -> Image.Image:
     elif style == "slipper":  # dance shoe with crossed ribbons
         c.rod((0, 0, 0), (0, 40, 0), 12, 13, accent).egg((6 * s, 57, 8), (28, 17, 23), color)
         for y in (6, 22):
-            c.rod((-12, y, 9), (12, y + 13, 9), 3.2, color=color, melt=False)
-            c.rod((12, y, 9), (-12, y + 13, 9), 3.2, color=color, melt=False)
+            for z in (9, -9):
+                c.rod((-12, y, z), (12, y + 13, z), 3.2, color=color, melt=False)
+                c.rod((12, y, z), (-12, y + 13, z), 3.2, color=color, melt=False)
         for x in (-1, 1):
             c.egg((6 * s + x * 8, 45, 27), (8, 5.5, 4), WHITE, melt=False)
         c.ball((6 * s, 45, 30), 3.8, WHITE, melt=False)
@@ -414,17 +416,21 @@ def foot(style: str, side: int, color, accent) -> Image.Image:
         for x, end in ((-13, -24), (0, 2), (13, 27)):
             c.rod((x * 0.8, 44, 4), (end + 3 * s, 62, 14), 5.2, 5.2, color)
             c.ball((x * 0.8, 44, 5), 7.8, color).ball((end + 3 * s, 64, 15), 9, color)
+    elif style == "clog":  # round shoe over a sock, like the ones in Heart's artwork
+        c.egg((7 * s, 48, 6), (37, 26, 30), color).egg((0, 16, 0), (17, 13, 16), accent, melt=False)
     elif style == "oxford":  # leather shoe; the trouser leg falls over its top
         c = dress_shoe(s, color)
     else:
         raise ValueError(f"unknown foot style {style}")
     if style == "oxford":
         # Stand it on the ground at the side of the ankle, then turn it.
-        c.view = c.turned(yaw=36 * s, pitch=22).view
+        c.view = c.turned(yaw=36 * s + 180 * back, pitch=22).view
         c.about = np.zeros(3)
         inner = c.model
         c.model = lambda p: inner(p - [0, 55, 0])
         c.render_from = 110
+    elif back:
+        c.turned(yaw=180)
     return c.render(FOOT_BOX)
 
 

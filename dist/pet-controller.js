@@ -49,6 +49,8 @@ export const AUTONOMOUS_DEFAULTS = Object.freeze({
   idleDelay: Object.freeze([1200, 4000]),
   /** Length of a stroll, px [min, max]. */
   walkDistance: Object.freeze([60, 280]),
+  /** How far up or down the floor a stroll may lead, px [min, max]. */
+  walkHeight: Object.freeze([0, 0]),
   /** Time without a manual command before the pet falls asleep, ms. */
   sleepAfter: 45000,
   /** How long it sleeps before waking by itself, ms [min, max]. */
@@ -127,6 +129,7 @@ class PausableTimer {
   }
 }
 
+const copy = (value) => JSON.parse(JSON.stringify(value));
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 
 function finite(value, name, min = 0) {
@@ -156,8 +159,10 @@ export class PetController {
   #actionTimer = new PausableTimer();
 
   #x = 0; // left edge of the visible character, px from the container's left
-  #layout = { min: 0, max: 0, offset: 0 };
-  #walk = null; // { target, velocity, last }
+  #y = 0; // px above the ground line: further back on the floor
+  #layout = { min: 0, max: 0, maxY: 0, offset: 0 };
+  #depth; // how far back the floor goes; unset: as far as the container allows
+  #walk = null; // { target, targetY, velocity, last }
   #frame = 0;
   #speed;
   #width = 160;
@@ -167,6 +172,7 @@ export class PetController {
 
   #pet = null;
   #rig = null;
+  #view = null;
   #images = new Map();
   #petRequest = 0;
 
@@ -180,6 +186,9 @@ export class PetController {
    * @param {object} [options.pet] Entry from loadPets().
    * @param {HTMLElement} [options.container] Walking area (default: parent).
    * @param {number} [options.position] Start position in px.
+   * @param {number} [options.positionY=0] Start height above the ground line, px.
+   * @param {number} [options.depth] How far up it may walk, px (default: as far
+   *   as the container has room).
    * @param {"left"|"right"} [options.direction]
    * @param {number} [options.speed=120] Walking speed, px per second.
    * @param {number} [options.size] Display size in px.
@@ -210,6 +219,7 @@ export class PetController {
     }
     this.#reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    if (options.depth !== undefined) this.#depth = finite(options.depth, "depth");
     this.#speed = finite(options.speed ?? 120, "speed", 1);
     this.#applyWalkRate();
     if (options.size !== undefined) this.setSize(options.size);
@@ -234,11 +244,14 @@ export class PetController {
         })
       : Promise.resolve();
     this.#x = options.position ?? 0;
+    this.#y = options.positionY ?? 0;
     this.#measure();
     this.#resizeObserver = new ResizeObserver(() => this.#measure());
     this.#resizeObserver.observe(element);
     if (this.#container) this.#resizeObserver.observe(this.#container);
     this.#updateFrozen();
+    // Safari before 14 has no such event; it then keeps the setting from the start.
+    this.#reducedQuery.addEventListener?.("change", () => this.#showSprite(), { signal });
 
     if (options.autonomous) this.autonomous.start(options.autonomous === true ? {} : options.autonomous);
   }
@@ -250,7 +263,9 @@ export class PetController {
   get direction() { return this.#direction; }
   /** Left edge of the visible character, px from the container's left edge. */
   get position() { return this.#x; }
-  get bounds() { return { min: this.#layout.min, max: this.#layout.max }; }
+  /** How far up the floor it stands, px above the ground line. */
+  get positionY() { return this.#y; }
+  get bounds() { return { min: this.#layout.min, max: this.#layout.max, maxY: this.#layout.maxY }; }
   get speed() { return this.#speed; }
   get pet() { return this.#pet; }
   get paused() { return this.#frozen; }
@@ -286,17 +301,26 @@ export class PetController {
     return this.#command("manual", state);
   }
 
-  /** Walk to a position in px, limited to the container. */
-  walkTo(x) {
+  /**
+   * Walk to a position in px, limited to the container. `y` is the distance
+   * above the ground line; without it the pet stays at its height.
+   */
+  walkTo(x, y) {
     if (typeof x !== "number" || Number.isNaN(x)) throw new RangeError(`walkTo needs a number, got ${x}`);
-    return this.#command("manual", "walk", x);
+    if (y !== undefined && (typeof y !== "number" || Number.isNaN(y))) throw new RangeError(`walkTo needs a number for y, got ${y}`);
+    return this.#command("manual", "walk", { x, y });
   }
 
-  /** Walk to the edge. Without a direction: ahead, turning around at a wall. */
+  /**
+   * Walk to the edge: "left", "right", "up" or "down". Without a direction:
+   * ahead, turning around at a wall.
+   */
   walk(direction) {
     if (direction === undefined) return this.#command("manual", "walk");
+    if (direction === "up") return this.walkTo(this.#x, Infinity);
+    if (direction === "down") return this.walkTo(this.#x, 0);
     this.#assertDirection(direction);
-    return this.#command("manual", "walk", direction === "left" ? -Infinity : Infinity);
+    return this.#command("manual", "walk", { x: direction === "left" ? -Infinity : Infinity });
   }
 
   jump() { return this.#command("manual", "jump"); }
@@ -317,13 +341,13 @@ export class PetController {
   /** Take any position and hold it. Parts left out stay as when standing. */
   pose(pose) {
     readPose(pose); // throws on mistakes, before anything changes
-    return this.#command("manual", "pose", structuredClone(pose));
+    return this.#command("manual", "pose", copy(pose));
   }
 
   /** Play your own movement: [{ at: 0, ...pose }, { at: 0.5, ...pose }]. */
   play(frames) {
     readFrames(frames);
-    return this.#command("manual", "play", structuredClone(frames));
+    return this.#command("manual", "play", copy(frames));
   }
 
   wake() {
@@ -345,21 +369,35 @@ export class PetController {
     this.#face(direction);
   }
 
+  /**
+   * See the pet from an angle: "front", "side", "back", or degrees from 0 to
+   * 180. "auto" lets it decide. It always turns to where it walks.
+   */
+  setView(view) {
+    const degrees = { front: 0, side: 72, back: 180, auto: null }[view] ?? (view === "auto" ? null : view);
+    if (degrees !== null && !(typeof degrees === "number" && Math.abs(degrees) <= 180)) {
+      throw new RangeError(`View must be "front", "side", "back", "auto" or degrees, got ${view}`);
+    }
+    if (this.#destroyed) return;
+    this.#view = degrees;
+    this.#rig?.setView(degrees);
+  }
+
   /** Move instantly, without walking. Ends a walk in progress. */
-  setPosition(x) {
-    if (typeof x !== "number" || Number.isNaN(x)) throw new RangeError(`setPosition needs a number, got ${x}`);
+  setPosition(x, y = this.#y) {
+    if (typeof x !== "number" || Number.isNaN(x) || typeof y !== "number" || Number.isNaN(y)) throw new RangeError(`setPosition needs a number, got ${x}`);
     if (this.#destroyed) return;
     this.autonomous.noteManual();
     if (this.#state === "walk") this.#enter("idle", "manual");
-    this.#place(clamp(x, this.#layout.min, this.#layout.max));
+    this.#place(clamp(x, this.#layout.min, this.#layout.max), clamp(y, 0, this.#layout.maxY));
   }
 
   /** Return to idle at once, whatever is happening, and optionally move. */
-  reset(x) {
+  reset(x, y) {
     if (this.#destroyed) return;
     this.autonomous.noteManual();
     if (this.#state !== "idle") this.#enter("idle", "manual");
-    if (x !== undefined) this.setPosition(x);
+    if (x !== undefined) this.setPosition(x, y);
   }
 
   // ---- Settings -----------------------------------------------------------
@@ -426,7 +464,8 @@ export class PetController {
     if (pet.rig) dataset.rig = pet.rig.legs ? "legs" : "body";
     else delete dataset.rig;
     if (pet.rig) {
-      this.#rig = new PetRig(this.#motion, pet.rig, () => (this.#travel / this.#width) * 100);
+      this.#rig = new PetRig(this.#motion, pet.rig, () => (this.#travel / this.#width) * 100, this.#direction === "left" ? -1 : 1);
+      if (this.#view !== null) this.#rig.setView(this.#view);
       this.#rig.intensity = this.#intensity;
       this.#rig.duration = this.#duration;
       this.#rig.setFrozen(this.#frozen);
@@ -463,6 +502,7 @@ export class PetController {
     for (const key of ["paused", "motion", "facing", "shadow"]) delete dataset[key];
     dataset.state = "idle";
     style.removeProperty("transform");
+    style.removeProperty("z-index");
     for (const name of ["size", "intensity", "duration", "walk-rate", "ground-inset", "visible-width", "visible-height"]) {
       style.removeProperty(`--pet-${name}`);
     }
@@ -574,7 +614,7 @@ export class PetController {
 
   #capturePose() {
     if (this.prefersReducedMotion) return null;
-    return { body: getComputedStyle(this.#sprite).transform, lift: getComputedStyle(this.#motion).translate };
+    return { body: getComputedStyle(this.#sprite).transform, lift: getComputedStyle(this.#motion).transform };
   }
 
   /**
@@ -592,31 +632,34 @@ export class PetController {
       this.#blends.push(animation);
     };
     if (body !== "none") start(this.#sprite, { transform: body });
-    if (lift !== "none" && parseFloat(lift.split(" ")[1] ?? "0")) start(this.#motion, { translate: lift });
+    if (lift !== "none" && new DOMMatrix(lift).f) start(this.#motion, { transform: lift });
   }
 
   // ---- Movement -----------------------------------------------------------
 
   #startWalk(source, requested) {
-    const { min, max } = this.#layout;
-    let goal = requested;
+    const { min, max, maxY } = this.#layout;
+    let goal = requested?.x;
     if (goal === undefined) {
       const ahead = this.#direction === "left" ? min : max;
       goal = Math.abs(ahead - this.#x) < 1 ? (this.#direction === "left" ? max : min) : ahead;
     }
     const target = clamp(goal, min, max);
+    const targetY = clamp(requested?.y ?? this.#y, 0, maxY);
     const distance = target - this.#x;
+    const total = Math.hypot(distance, targetY - this.#y);
     // At the wall already: still turn towards what was asked for.
-    const heading = Math.abs(distance) >= 1 ? distance : goal - this.#x;
-    const turned = heading && this.#face(heading < 0 ? "left" : "right");
+    const aside = Math.abs(distance) >= 1 ? distance : goal - this.#x;
+    const turned = Math.abs(aside) >= 1 && this.#face(aside < 0 ? "left" : "right");
 
-    if (Math.abs(distance) < 1 || this.prefersReducedMotion) {
+    if (total < 1 || this.prefersReducedMotion) {
       if (this.#state !== "idle") this.#enter("idle", source);
-      this.#place(target);
+      this.#place(target, targetY);
       return Promise.resolve(true);
     }
+    if (this.#rig) this.#rig.heading = (Math.atan2(targetY - this.#y, Math.abs(distance)) * 180) / Math.PI;
     const velocity = this.#enter("walk", source);
-    this.#walk = { target, velocity: turned ? 0 : velocity, last: 0 };
+    this.#walk = { target, targetY, velocity: turned ? 0 : velocity, last: 0 };
     this.#requestFrame();
     return new Promise((resolve) => { this.#action = { resolve }; });
   }
@@ -631,7 +674,8 @@ export class PetController {
     // The cap stops a leap after a stall or a pause.
     const dt = walk.last ? Math.min((now - walk.last) / 1000, 0.05) : 0;
     walk.last = now;
-    const remaining = Math.abs(walk.target - this.#x);
+    const [dx, dy] = [walk.target - this.#x, walk.targetY - this.#y];
+    const remaining = Math.hypot(dx, dy);
     const acceleration = this.#speed * 3.4;
     walk.velocity = Math.min(
       this.#speed,
@@ -640,20 +684,23 @@ export class PetController {
     );
     const travel = walk.velocity * dt;
     // Walking backwards, away from where it faces, reverses the steps.
-    const forwards = (walk.target > this.#x) === (this.#direction === "right");
+    const forwards = Math.abs(dx) < 0.01 || (dx > 0) === (this.#direction === "right");
     this.#travel += forwards ? travel : -travel;
     if (remaining - travel < 0.5) {
-      this.#place(walk.target);
+      this.#place(walk.target, walk.targetY);
       this.#finish(this.#token);
       return;
     }
-    this.#place(this.#x + Math.sign(walk.target - this.#x) * travel);
+    this.#place(this.#x + (dx / remaining) * travel, this.#y + (dy / remaining) * travel);
     this.#requestFrame();
   }
 
-  #place(x) {
+  #place(x, y = this.#y) {
     this.#x = x;
-    this.#element.style.transform = `translate3d(${(x - this.#layout.offset).toFixed(2)}px, 0, 0)`;
+    // Who stands closer to the viewer is drawn over who stands further back.
+    if (y !== this.#y || y) this.#element.style.zIndex = String(Math.max(0, Math.round(this.#layout.maxY - y)));
+    this.#y = y;
+    this.#element.style.transform = `translate3d(${(x - this.#layout.offset).toFixed(2)}px, ${(-y).toFixed(2)}px, 0)`;
   }
 
   /** Read layout once per resize, so walking never has to. */
@@ -670,10 +717,14 @@ export class PetController {
     this.#layout = {
       min: 0,
       max: Math.max(0, this.#container.clientWidth - visible),
+      maxY: this.#depth ?? Math.max(0, this.#container.clientHeight - width * ((this.#pet?.rig ?? this.#pet)?.visibleHeight ?? 1)),
       offset: start + (width - visible) / 2,
     };
-    if (this.#walk) this.#walk.target = clamp(this.#walk.target, 0, this.#layout.max);
-    this.#place(clamp(this.#x, 0, this.#layout.max));
+    if (this.#walk) {
+      this.#walk.target = clamp(this.#walk.target, 0, this.#layout.max);
+      this.#walk.targetY = clamp(this.#walk.targetY, 0, this.#layout.maxY);
+    }
+    this.#place(clamp(this.#x, 0, this.#layout.max), clamp(this.#y, 0, this.#layout.maxY));
   }
 
   /** Returns whether the direction changed. */
@@ -682,6 +733,7 @@ export class PetController {
     const changed = direction !== this.#direction;
     this.#direction = direction;
     this.#element.dataset.direction = direction;
+    this.#rig?.face(direction === "left" ? -1 : 1);
     if (changed) this.#emit("directionchange", { direction });
     return changed;
   }
@@ -716,7 +768,10 @@ export class PetController {
 
   #showSprite() {
     if (!this.#pet) return;
-    const { src } = this.#pet.variants?.[this.#state] ?? this.#pet;
+    const picture = this.#pet.variants?.[this.#state] ?? this.#pet;
+    // A moving picture cannot be paused, so its first frame takes its place.
+    const moving = picture.animated && !this.#rig && !this.#frozen && !this.prefersReducedMotion;
+    const { src } = moving ? picture.animated : picture;
     if (this.#sprite.src !== new URL(src, document.baseURI).href) this.#sprite.src = src;
   }
 
@@ -728,6 +783,7 @@ export class PetController {
     this.#actionTimer.setFrozen(frozen);
     this.autonomous.setFrozen(frozen);
     this.#rig?.setFrozen(frozen);
+    this.#showSprite();
     for (const blend of this.#blends) {
       if (frozen && blend.playState === "running") blend.pause();
       else if (!frozen && blend.playState === "paused") blend.play();
@@ -780,7 +836,7 @@ class Autonomy {
       if (!(name in AUTONOMOUS_DEFAULTS.weights)) throw new RangeError(`Unknown autonomous action "${name}"`);
       finite(weight, `weights.${name}`);
     }
-    for (const name of ["idleDelay", "walkDistance", "sleepDuration"]) {
+    for (const name of ["idleDelay", "walkDistance", "walkHeight", "sleepDuration"]) {
       const range = next[name];
       if (!Array.isArray(range) || range.length !== 2 || !(range[0] >= 0 && range[0] <= range[1])) {
         throw new RangeError(`${name} must be [min, max]`);
@@ -870,7 +926,9 @@ class Autonomy {
         const distance = this.#between(this.#settings.walkDistance);
         const sign = random() < 0.5 ? -1 : 1;
         const target = pet.position + sign * distance;
-        await run("walk", target < min || target > max ? pet.position - sign * distance : target);
+        const climb = this.#between(this.#settings.walkHeight) * (random() < 0.5 ? -1 : 1);
+        const y = climb && (pet.positionY + climb < 0 || pet.positionY + climb > pet.bounds.maxY) ? pet.positionY - climb : pet.positionY + climb;
+        await run("walk", { x: target < min || target > max ? pet.position - sign * distance : target, y });
         break;
       }
       case "shake": await run("shake"); break;

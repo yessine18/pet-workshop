@@ -10,14 +10,98 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "uterus-body-neutral"
+    "bare": {
+      "src": "uterus-bare"
+    },
+    "back": {
+      "src": "uterus-back"
+    },
+    "face": {
+      "middle": 164.5,
+      "radius": 163.5,
+      "lens": 32.5,
+      "parts": {
+        "lens-left": {
+          "src": "uterus-lens-left",
+          "x": 68,
+          "y": 51,
+          "w": 98,
+          "h": 75
+        },
+        "lid-left": {
+          "src": "uterus-lid-left",
+          "x": 68,
+          "y": 51,
+          "w": 98,
+          "h": 75
+        },
+        "brow-left": {
+          "src": "uterus-brow-left",
+          "x": 104,
+          "y": 20,
+          "w": 56,
+          "h": 29,
+          "radius": 137.2
+        },
+        "lens-right": {
+          "src": "uterus-lens-right",
+          "x": 162,
+          "y": 51,
+          "w": 100,
+          "h": 75
+        },
+        "lid-right": {
+          "src": "uterus-lid-right",
+          "x": 162,
+          "y": 51,
+          "w": 100,
+          "h": 75
+        },
+        "brow-right": {
+          "src": "uterus-brow-right",
+          "x": 170,
+          "y": 19,
+          "w": 58,
+          "h": 32,
+          "radius": 138.2
+        },
+        "nose": {
+          "src": "uterus-nose",
+          "x": 142,
+          "y": 93,
+          "w": 43,
+          "h": 36,
+          "radius": 137.2
+        },
+        "mouth": {
+          "src": "uterus-mouth",
+          "x": 136,
+          "y": 130,
+          "w": 56,
+          "h": 18,
+          "radius": 49.1
+        }
       },
-      "closed": {
-        "src": "uterus-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 137.7,
+          "y": 127.5,
+          "w": 52.6,
+          "h": 34.2,
+          "radius": 43.6
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 139.6,
+          "y": 125.4,
+          "w": 48.8,
+          "h": 31.7,
+          "radius": 46.4
+        }
       }
-    }
+    },
+    "flat": 0.7
   },
   "tube": {
     "root": 56,
@@ -46,7 +130,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "uterus-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -65,7 +157,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "uterus-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

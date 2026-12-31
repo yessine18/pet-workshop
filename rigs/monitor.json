@@ -10,17 +10,93 @@
       0,
       0
     ],
-    "faces": {
-      "neutral": {
-        "src": "monitor-body-neutral"
-      },
-      "closed": {
-        "src": "monitor-body-closed"
-      }
-    },
     "base": [
       -147,
       145
-    ]
+    ],
+    "bare": {
+      "src": "monitor-bare"
+    },
+    "back": {
+      "src": "monitor-back"
+    },
+    "face": {
+      "middle": 163.5,
+      "radius": 162.5,
+      "lens": 42.5,
+      "parts": {
+        "lens-left": {
+          "src": "monitor-lens-left",
+          "x": 25,
+          "y": 114,
+          "w": 141,
+          "h": 98
+        },
+        "lid-left": {
+          "src": "monitor-lid-left",
+          "x": 25,
+          "y": 116,
+          "w": 141,
+          "h": 89
+        },
+        "brow-left": {
+          "src": "monitor-brow-left",
+          "x": 79,
+          "y": 77,
+          "w": 76,
+          "h": 36,
+          "radius": 147.2
+        },
+        "lens-right": {
+          "src": "monitor-lens-right",
+          "x": 162,
+          "y": 114,
+          "w": 139,
+          "h": 97
+        },
+        "lid-right": {
+          "src": "monitor-lid-right",
+          "x": 162,
+          "y": 113,
+          "w": 139,
+          "h": 98
+        },
+        "brow-right": {
+          "src": "monitor-brow-right",
+          "x": 174,
+          "y": 77,
+          "w": 77,
+          "h": 36,
+          "radius": 147.2
+        },
+        "nose": {
+          "src": "monitor-nose",
+          "x": 135,
+          "y": 167,
+          "w": 55,
+          "h": 49,
+          "radius": 145.3
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 127.6,
+          "y": 223.0,
+          "w": 68.9,
+          "h": 44.8,
+          "radius": 144.5
+        },
+        "sad": {
+          "src": "mouth-sad-light",
+          "x": 130.1,
+          "y": 245.6,
+          "w": 63.8,
+          "h": 41.4,
+          "radius": 144.5
+        }
+      }
+    },
+    "flat": 0.42
   }
 }

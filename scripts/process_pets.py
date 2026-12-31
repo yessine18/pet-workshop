@@ -18,12 +18,12 @@ from pathlib import Path
 
 try:
     import numpy as np
-    from PIL import Image, ImageCms, ImageFilter, ImageOps
+    from PIL import Image, ImageCms, ImageFilter, ImageOps, ImageSequence
 except ImportError as exc:  # pragma: no cover
     sys.exit(f"Missing dependency: {exc.name}. Run: python -m pip install -r requirements.txt")
 
 ROOT = Path(__file__).resolve().parent.parent
-SUPPORTED = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP"}
+SUPPORTED = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG", ".webp": "WEBP", ".gif": "GIF"}
 CONFIG_NAME = "pets.config.json"
 MANIFEST_VERSION = 1
 
@@ -45,6 +45,9 @@ class Source:
     original_size: tuple[int, int]
     bytes: int
     notes: list[str] = field(default_factory=list)
+    frames: list[Image.Image] = field(default_factory=list)  # of an animated image
+    durations: list[int] = field(default_factory=list)  # ms per frame
+    shadow_removed: bool = False
 
 
 # --------------------------------------------------------------------------- #
@@ -92,6 +95,12 @@ def load(path: Path) -> Source:
             frames = getattr(handle, "n_frames", 1)
             handle.load()
             image = to_srgb(ImageOps.exif_transpose(handle))
+            moving, durations = [], []
+            if frames > 1:
+                for frame in ImageSequence.Iterator(handle):
+                    moving.append(to_srgb(frame.copy()))
+                    durations.append(int(frame.info.get("duration", 0)) or 100)
+                image = moving[0]
     except PetError:
         raise
     except Exception as exc:  # Pillow raises many types for corrupt files
@@ -103,7 +112,8 @@ def load(path: Path) -> Source:
     if SUPPORTED[path.suffix.lower()] != actual:
         source.notes.append(f"extension is {path.suffix} but the content is {actual}")
     if frames > 1:
-        source.notes.append(f"animated image, using the first of {frames} frames")
+        source.frames, source.durations = moving, durations
+        source.notes.append(f"animated: {frames} frames, {sum(durations) / 1000:.1f} s")
     return source
 
 
@@ -182,6 +192,41 @@ def remove_flat_background(image: Image.Image, tolerance: float) -> Image.Image:
     return Image.fromarray(np.dstack([rgb, alpha * 255]).round().astype(np.uint8), "RGBA")
 
 
+def remove_shadow(image: Image.Image, backdrop: tuple | None = None) -> Image.Image | None:
+    """Take out a soft shadow painted on the ground, or return None if there is none.
+
+    In a transparent image that is a see-through, dark, colorless area at the
+    bottom; in one with a plain backdrop, a darker shade of that backdrop.
+    """
+    pixels = np.asarray(image).astype(np.float32)
+    rgb, alpha = pixels[..., :3], pixels[..., 3]
+    x0, y0, x1, y1 = content_box(image)
+    low = np.arange(image.height)[:, None] > y1 - (y1 - y0) * 0.3
+    light, spread = rgb.max(axis=2), rgb.max(axis=2) - rgb.min(axis=2)
+    if backdrop is None:
+        soft = low & (alpha > 0) & (alpha < 225) & (light < 150) & (spread < 60)
+    else:
+        color = np.array(backdrop, np.float32)
+        share = (rgb @ color) / float(color @ color)
+        match = np.abs(rgb - share[..., None] * color).max(axis=2) < 10
+        soft = low & (alpha > 0) & match & (share > 0.55) & (share < 1.02)
+        soft = flood(soft, dilate(alpha == 0, 2))  # it touches the open background
+    # Antialiased edges are thin; a shadow has a core that survives erosion.
+    core = ~dilate(~soft, 3)
+    if core.sum() < 0.002 * (alpha > 0).sum():
+        return None
+    columns, rows = np.flatnonzero(core.any(axis=0)), np.flatnonzero(core.any(axis=1))
+    if columns[-1] - columns[0] < 1.6 * (rows[-1] - rows[0]):
+        return None  # upright, so part of the character
+    shadow = flood(soft, core)
+    result = pixels.copy()
+    result[shadow, 3] = 0
+    # Faint leftovers around it, and specks it left behind.
+    rest = low & (alpha < 60) & dilate(shadow, 4)
+    result[rest, 3] = 0
+    return Image.fromarray(result.astype(np.uint8), "RGBA")
+
+
 def remove_with_rembg(image: Image.Image) -> Image.Image:
     try:
         from rembg import remove
@@ -193,8 +238,28 @@ def remove_with_rembg(image: Image.Image) -> Image.Image:
     return remove(image).convert("RGBA")
 
 
-def cut_out(source: Source, args: argparse.Namespace) -> Image.Image:
-    image = source.image
+def cut_out(source: Source, args: argparse.Namespace) -> list[Image.Image]:
+    """Every frame of a picture (usually one) without its background and painted shadow."""
+    results = []
+    for image in source.frames or [source.image]:
+        opaque = args.background == "remove" or args.background == "auto" and not has_transparency(image)
+        backdrop = None
+        if opaque and args.bg_method != "rembg":
+            rgb = np.asarray(image.convert("RGB"))
+            backdrop = tuple(np.median(np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]]), axis=0))
+        result = remove_background(source, image, args)
+        if args.shadows == "remove" and args.background != "keep":
+            cleaned = remove_shadow(result, backdrop)
+            if cleaned is not None:
+                result, source.shadow_removed = cleaned, True
+        results.append(result)
+    if source.shadow_removed:
+        source.notes.append("painted shadow removed; the pet gets a live one")
+    source.notes = list(dict.fromkeys(source.notes))
+    return results
+
+
+def remove_background(source: Source, image: Image.Image, args: argparse.Namespace) -> Image.Image:
     if args.background == "keep":
         return image
     if args.background == "auto" and has_transparency(image):
@@ -279,6 +344,13 @@ def encode(image: Image.Image, args: argparse.Namespace) -> bytes:
     return buffer.getvalue()
 
 
+def encode_animation(frames: list[Image.Image], durations: list[int], args: argparse.Namespace) -> bytes:
+    buffer = io.BytesIO()
+    options = {"lossless": True} if args.lossless else {"quality": args.quality, "alpha_quality": 100}
+    frames[0].save(buffer, "WEBP", save_all=True, append_images=frames[1:], duration=durations, loop=0, method=4, **options)
+    return buffer.getvalue()
+
+
 def write_atomic(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
@@ -349,13 +421,19 @@ def process_pet(base: Source, variants: dict[str, Source], settings: dict,
     """Export one pet. Returns its manifest entry and its log lines."""
     log = []
     members = [base, *variants.values()]
-    framed = frame_group([cut_out(member, args) for member in members], args)
+    cuts = [cut_out(member, args) for member in members]
+    pool = iter(frame_group([image for frames in cuts for image in frames], args))
+    framed = [[next(pool) for _ in frames] for frames in cuts]
     exported = []
-    for member, image in zip(members, framed):
+    for member, (image, *more) in zip(members, framed):
         data = encode(image, args)
         relative = f"pets/{member.id}.webp"
         write_atomic(args.output / relative, data)
         exported.append({"src": relative, "width": image.width, "height": image.height, "bytes": len(data)})
+        if more:  # the still image above stands in while the pet is paused
+            moving = encode_animation([image, *more], member.durations, args)
+            exported[-1]["animated"] = {"src": f"pets/animated/{member.id}.webp", "bytes": len(moving), "frames": len(more) + 1}
+            write_atomic(args.output / exported[-1]["animated"]["src"], moving)
 
         change = (len(data) - member.bytes) / member.bytes * 100
         w, h = member.original_size
@@ -363,7 +441,8 @@ def process_pet(base: Source, variants: dict[str, Source], settings: dict,
                    f"   {kb(member.bytes)} -> {kb(len(data))} ({change:+.0f}%)")
         log.extend(f"          {note}" for note in member.notes)
 
-    longest = max(framed[0].size)
+    first = framed[0][0]
+    longest = max(first.size)
     pad = args.padding
     entry = {
         "id": base.id,
@@ -374,8 +453,8 @@ def process_pet(base: Source, variants: dict[str, Source], settings: dict,
         # Fractions of the longest side. The controller uses them to put feet
         # on the ground and visible edges (not padding) against the walls.
         "groundInset": round(pad / longest, 4),
-        "visibleWidth": round((framed[0].width - 2 * pad) / longest, 4),
-        "visibleHeight": round((framed[0].height - 2 * pad) / longest, 4),
+        "visibleWidth": round((first.width - 2 * pad) / longest, 4),
+        "visibleHeight": round((first.height - 2 * pad) / longest, 4),
         "variants": dict(zip(variants, exported[1:])),
         "source": {"file": base.path.name, "format": base.format,
                    "width": base.original_size[0], "height": base.original_size[1], "bytes": base.bytes},
@@ -443,6 +522,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="flat: plain backdrops, no extra install. rembg: any backdrop (default: auto)")
     parser.add_argument("--bg-tolerance", type=float, default=32,
                         help="color distance still counted as background, for flat (default: 32)")
+    parser.add_argument("--shadows", choices=("remove", "keep"), default="remove",
+                        help="what to do with a ground shadow painted into the artwork (default: remove)")
     parser.add_argument("--prune", action="store_true",
                         help="drop pets whose original is gone from raw/, and exported files no pet uses")
     args = parser.parse_args(argv)

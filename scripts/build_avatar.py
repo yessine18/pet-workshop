@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give the avatar a full body: python scripts/build_avatar.py, then process_pets.py.
+"""Give the avatar a full body: python scripts/build_avatar.py, then split_faces.py and process_pets.py.
 
 The portrait in raw/avatar.webp ends at the chest. Head, collar, tie and lapels
 are kept as drawn. The rest of the jacket is painted on from the colors of the
@@ -216,16 +216,52 @@ def torso(portrait: Image.Image) -> Image.Image:
     return result
 
 
+def torso_back(front: Image.Image) -> Image.Image:
+    """The jacket from behind: plain cloth, a center seam, a vent and the collar."""
+    alpha = front.getchannel("A")
+    y, x = np.mgrid[:front.height, :front.width] / FINE
+    around = np.clip((x - MIDDLE) / 50, -1, 1)
+    form = 1.12 - 0.42 * np.abs(around) ** 2.4 - 0.12 * np.clip((y - 230) / 34, 0, 1) - 0.1 * around
+    form += 0.09 * np.exp(-(((np.abs(x - MIDDLE) - 24) / 10) ** 2 + ((y - 172) / 20) ** 2))  # shoulder blades
+    pixels = np.dstack([np.clip(tone * form, 0, 255) for tone in (46, 46, 49)] + [np.full(form.shape, 255.0)])
+    paint = Paint(Image.fromarray(pixels.astype(np.uint8), "RGBA"))
+    deep, lit = (18, 18, 21), (92, 92, 99)
+    paint.line([(100, 141), (100.4, 190), (100, 236)], deep, 0.7, 0.7, 0.2)
+    paint.line([(101, 141), (101.4, 190), (101, 236)], lit, 0.6, 0.3, 0.3)
+    paint.line([(100, 234), (100.6, 250), (101.5, 266)], deep, 1.4, 0.95, 0.2)
+    for points in ([(72, 182), (74, 204), (72, 236)], [(128, 182), (126, 204), (128, 236)]):
+        paint.line(points, deep, 0.6, 0.5, 0.25)
+    for points in ([(94, 226), (82, 223), (68, 217)], [(106, 226), (118, 223), (132, 217)]):
+        paint.line(points, deep, 1.6, 0.35, 1.1)
+    # The collar stands around the neck and covers its lower end.
+    collar = [*smooth([(75, 122), (87, 119.5), (100, 118.8), (113, 119.5), (125, 122)]),
+              *smooth([(131, 137), (117, 143), (100, 145), (83, 143), (69, 137)])]
+    paint.shape([(px, py + 1.6) for px, py in collar], deep, 0.7, 1.2)
+    paint.shape(collar, (52, 52, 56))
+    paint.line(collar[len(collar) // 2:], deep, 0.7, 0.8, 0.15)
+    paint.line([(77, 122.6), (100, 119.6), (123, 122.6)], (232, 232, 234), 1.5, 0.95, 0.1)  # a sliver of shirt
+    cover = Image.new("L", front.size, 0)
+    ImageDraw.Draw(cover).polygon(fine(collar), fill=255)
+    middle = Image.new("L", front.size, 0)  # closes the neck opening and the front cutaway
+    ImageDraw.Draw(middle).polygon(fine([(80, 132), (120, 132), (120, 262.6), (80, 262.6)]), fill=255)
+    result = paint.image
+    result.putalpha(ImageChops.lighter(ImageChops.lighter(alpha, middle), cover).filter(ImageFilter.GaussianBlur(0.7)))
+    return result
+
+
 def main() -> None:
     save = lambda name, image: image.save(PARTS / f"avatar-{name}.png", optimize=True)
     awake = load(False)
     save("body-neutral", head(awake))
     save("body-closed", head(load(True)))
-    save("torso", torso(awake))
+    front = torso(awake)
+    save("torso", front)
+    save("torso-back", torso_back(front))
     for shape in ("open", "fist"):
         save(f"hand-{shape}", sculpt.hand("human", shape, SKIN, SUIT))
     for name, side in (("left", -1), ("right", 1)):
         save(f"foot-{name}", sculpt.foot("oxford", side, LEATHER, SUIT))
+        save(f"heel-{name}", sculpt.foot("oxford", side, LEATHER, SUIT, back=True))
 
     at = lambda x, y: [round((x - MIDDLE) * UNIT, 1), round((y - FLOOR) * UNIT, 1)]
     hand_size, foot_size = 0.74, 0.8
@@ -247,7 +283,9 @@ def main() -> None:
         legs[name] = {
             "hip": at(MIDDLE + side * 18.5, 250), "ankle": [side * 32, ankle],
             "shoe": {"src": f"avatar-foot-{name}", "ankle": [-fx * sculpt.PIXELS, (hem - fy) * sculpt.PIXELS],
-                     "scale": round(foot_size / sculpt.PIXELS, 4)},
+                     "scale": round(foot_size / sculpt.PIXELS, 4),
+                     "back": {"src": f"avatar-heel-{name}", "ankle": [-fx * sculpt.PIXELS, (hem - fy) * sculpt.PIXELS],
+                              "scale": round(foot_size / sculpt.PIXELS, 4)}},
         }
     height = round((FLOOR - TOP) * UNIT)
     x, y = at(0, 0)
@@ -258,7 +296,7 @@ def main() -> None:
         "seat": {"height": 112, "drop": 80, "dangle": 0, "width": 190},
         "body": {
             "x": x, "y": y, "scale": UNIT / FINE, "pivot": at(MIDDLE, 256), "neck": at(*NECK),
-            "torso": {"src": "avatar-torso", "x": x, "y": y},
+            "torso": {"src": "avatar-torso", "x": x, "y": y, "back": {"src": "avatar-torso-back"}},
             "faces": {"neutral": {"src": "avatar-body-neutral"}, "closed": {"src": "avatar-body-closed"}},
         },
         "tube": sleeve,

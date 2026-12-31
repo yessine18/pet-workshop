@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "brain-body-neutral"
+    "bare": {
+      "src": "brain-bare"
+    },
+    "back": {
+      "src": "brain-back"
+    },
+    "face": {
+      "middle": 164.5,
+      "radius": 164.3,
+      "lens": 49.0,
+      "parts": {
+        "lens-left": {
+          "src": "brain-lens-left",
+          "x": 5,
+          "y": 89,
+          "w": 161,
+          "h": 113
+        },
+        "lid-left": {
+          "src": "brain-lid-left",
+          "x": 5,
+          "y": 90,
+          "w": 161,
+          "h": 112
+        },
+        "brow-left": {
+          "src": "brain-brow-left",
+          "x": 70,
+          "y": 46,
+          "w": 86,
+          "h": 43,
+          "radius": 139.1
+        },
+        "lens-right": {
+          "src": "brain-lens-right",
+          "x": 162,
+          "y": 90,
+          "w": 162,
+          "h": 113
+        },
+        "lid-right": {
+          "src": "brain-lid-right",
+          "x": 162,
+          "y": 90,
+          "w": 162,
+          "h": 112
+        },
+        "brow-right": {
+          "src": "brain-brow-right",
+          "x": 176,
+          "y": 31,
+          "w": 83,
+          "h": 43,
+          "radius": 132.8
+        },
+        "nose": {
+          "src": "brain-nose",
+          "x": 136,
+          "y": 152,
+          "w": 63,
+          "h": 54,
+          "radius": 130.1
+        },
+        "mouth": {
+          "src": "brain-mouth",
+          "x": 132,
+          "y": 203,
+          "w": 70,
+          "h": 23,
+          "radius": 102.2
+        }
       },
-      "closed": {
-        "src": "brain-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 128.3,
+          "y": 194.7,
+          "w": 79.4,
+          "h": 51.6,
+          "radius": 93.2
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 131.2,
+          "y": 191.4,
+          "w": 73.5,
+          "h": 47.8,
+          "radius": 98.5
+        }
       }
     }
   },
@@ -91,7 +174,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "brain-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -110,7 +201,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "brain-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

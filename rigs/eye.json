@@ -10,17 +10,54 @@
       0,
       0
     ],
-    "faces": {
-      "neutral": {
-        "src": "eye-body-neutral"
-      },
-      "closed": {
-        "src": "eye-body-closed"
-      }
-    },
     "base": [
       -94,
       32
-    ]
+    ],
+    "bare": {
+      "src": "eye-bare"
+    },
+    "face": {
+      "middle": 137,
+      "radius": 137,
+      "lens": 100,
+      "fixed": true,
+      "parts": {
+        "brow-left": {
+          "src": "eye-brow",
+          "x": 39,
+          "y": 0,
+          "w": 203,
+          "h": 71
+        },
+        "lid-left": {
+          "src": "eye-lid",
+          "x": 0,
+          "y": 19,
+          "w": 329,
+          "h": 305
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "eye-joy",
+          "x": 29,
+          "y": 230,
+          "w": 217,
+          "h": 76
+        },
+        "sad": {
+          "src": "eye-tear",
+          "x": 184,
+          "y": 240,
+          "w": 24,
+          "h": 56
+        }
+      }
+    },
+    "back": {
+      "src": "eye-back"
+    },
+    "flat": 0.62
   }
 }

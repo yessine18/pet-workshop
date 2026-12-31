@@ -10,17 +10,101 @@
       0,
       0
     ],
-    "faces": {
-      "neutral": {
-        "src": "thyroid-body-neutral"
-      },
-      "closed": {
-        "src": "thyroid-body-closed"
-      }
-    },
     "base": [
       -50,
       48
-    ]
+    ],
+    "bare": {
+      "src": "thyroid-bare"
+    },
+    "back": {
+      "src": "thyroid-back"
+    },
+    "face": {
+      "middle": 151.5,
+      "radius": 145.5,
+      "lens": 43.0,
+      "parts": {
+        "lens-left": {
+          "src": "thyroid-lens-left",
+          "x": 29,
+          "y": 114,
+          "w": 124,
+          "h": 99
+        },
+        "lid-left": {
+          "src": "thyroid-lid-left",
+          "x": 29,
+          "y": 115,
+          "w": 124,
+          "h": 99
+        },
+        "brow-left": {
+          "src": "thyroid-brow-left",
+          "x": 56,
+          "y": 74,
+          "w": 85,
+          "h": 39,
+          "radius": 134.6
+        },
+        "lens-right": {
+          "src": "thyroid-lens-right",
+          "x": 149,
+          "y": 113,
+          "w": 126,
+          "h": 101
+        },
+        "lid-right": {
+          "src": "thyroid-lid-right",
+          "x": 149,
+          "y": 113,
+          "w": 126,
+          "h": 101
+        },
+        "brow-right": {
+          "src": "thyroid-brow-right",
+          "x": 163,
+          "y": 74,
+          "w": 85,
+          "h": 39,
+          "radius": 134.6
+        },
+        "nose": {
+          "src": "thyroid-nose",
+          "x": 124,
+          "y": 169,
+          "w": 55,
+          "h": 48,
+          "radius": 121.0
+        },
+        "mouth": {
+          "src": "thyroid-mouth",
+          "x": 120,
+          "y": 215,
+          "w": 64,
+          "h": 30,
+          "radius": 103.0
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 116.2,
+          "y": 218.8,
+          "w": 69.7,
+          "h": 45.3,
+          "radius": 94.0
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 118.8,
+          "y": 215.9,
+          "w": 64.5,
+          "h": 41.9,
+          "radius": 97.7
+        }
+      }
+    },
+    "flat": 0.6
   }
 }

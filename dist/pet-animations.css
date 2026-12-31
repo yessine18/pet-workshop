@@ -5,12 +5,19 @@
  * Each kind of movement owns its own property, so none can overwrite another:
  *
  *   .pet          transform  horizontal position (written by PetController)
- *   .pet-motion   translate  vertical motion     (animated)
- *   .pet-motion   scale      left/right flip     (transition)
+ *   .pet-motion   transform  vertical motion     (animated)
+ *   --pet-flip               left/right flip, part of every .pet-motion transform (transition)
  *   .pet-sprite   transform  squash, stretch, tilt (animated)
  *   .pet::before             ground shadow       (animated)
  *   .pet-effects             Zzz and hearts      (animated)
  */
+
+/* Lets a turn animate. Browsers without @property turn at once instead. */
+@property --pet-flip {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 
 .pet {
   /* Configuration: override on .pet or on any ancestor-specific selector. */
@@ -34,6 +41,7 @@
   --pet-walk-rate: 1;
 
   --pet-flip: 1;
+  transition: --pet-flip var(--pet-turn-duration) ease-in-out;
   --pet-lift: calc(var(--pet-size) * var(--pet-intensity) * -1);
 
   position: relative;
@@ -62,15 +70,17 @@
 .pet > .pet-motion,
 .pet > .pet-effects {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   margin: 0;
   padding: 0;
 }
 
 .pet > .pet-motion {
   z-index: 1;
-  scale: var(--pet-flip) 1;
-  transition: scale var(--pet-turn-duration) ease-in-out;
+  transform: scaleX(var(--pet-flip));
 }
 
 .pet > .pet-effects {
@@ -118,7 +128,10 @@
 /* A puppet draws itself: PetRig moves its parts instead of the CSS states. */
 .pet .pet-rig {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -142,6 +155,11 @@
 
 .pet[data-rig]::before {
   display: none;
+}
+
+/* It also turns by itself, so its artwork is never mirrored. */
+.pet[data-rig] .pet-motion {
+  transform: none;
 }
 
 .pet[data-rig] .pet-motion,
@@ -182,7 +200,7 @@
 
 .pet[data-state="walk"] .pet-motion {
   animation: pet-walk-lift calc(var(--pet-step) / 2) infinite;
-  will-change: translate;
+  will-change: transform;
 }
 
 .pet[data-state="walk"]::before {
@@ -196,7 +214,7 @@
 
 .pet[data-state="jump"] .pet-motion {
   animation: pet-jump-lift calc(0.95s * var(--pet-duration)) both;
-  will-change: translate;
+  will-change: transform;
 }
 
 .pet[data-state="jump"]::before {
@@ -219,7 +237,7 @@
 
 .pet[data-state="happy"] .pet-motion {
   animation: pet-happy-lift calc(1.5s * var(--pet-duration)) both;
-  will-change: translate;
+  will-change: transform;
 }
 
 .pet[data-state="happy"]::before {
@@ -233,7 +251,7 @@
 
 .pet[data-state="fall"] .pet-motion {
   animation: pet-fall-lift calc(1.15s * var(--pet-duration)) both;
-  will-change: translate;
+  will-change: transform;
 }
 
 .pet[data-state="fall"]::before {
@@ -427,31 +445,31 @@
  */
 
 @keyframes pet-walk-lift {
-  0%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  50% { translate: 0 calc(var(--pet-lift) * 0.045); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  0%, 100% { transform: scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  50% { transform: translateY(calc(var(--pet-lift) * 0.045)) scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
 }
 
 @keyframes pet-jump-lift {
-  0%, 20% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  47% { translate: 0 calc(var(--pet-lift) * var(--pet-jump-height)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-  73%, 100% { translate: 0 0; }
+  0%, 20% { transform: scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  47% { transform: translateY(calc(var(--pet-lift) * var(--pet-jump-height))) scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  73%, 100% { transform: scaleX(var(--pet-flip)); }
 }
 
 @keyframes pet-happy-lift {
-  0%, 12% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  28% { translate: 0 calc(var(--pet-lift) * 0.24); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-  44%, 50% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  66% { translate: 0 calc(var(--pet-lift) * 0.24); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-  81%, 100% { translate: 0 0; }
+  0%, 12% { transform: scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  28% { transform: translateY(calc(var(--pet-lift) * 0.24)) scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  44%, 50% { transform: scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  66% { transform: translateY(calc(var(--pet-lift) * 0.24)) scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  81%, 100% { transform: scaleX(var(--pet-flip)); }
 }
 
 /* The drop height ignores intensity: it is a distance, not an exaggeration. */
 @keyframes pet-fall-lift {
-  0% { translate: 0 calc(var(--pet-size) * var(--pet-fall-height) * -1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
-  44% { translate: 0 0; }
-  50% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  61% { translate: 0 calc(var(--pet-lift) * 0.07); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
-  72%, 100% { translate: 0 0; }
+  0% { transform: translateY(calc(var(--pet-size) * var(--pet-fall-height) * -1)) scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+  44% { transform: scaleX(var(--pet-flip)); }
+  50% { transform: scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  61% { transform: translateY(calc(var(--pet-lift) * 0.07)) scaleX(var(--pet-flip)); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+  72%, 100% { transform: scaleX(var(--pet-flip)); }
 }
 
 /* ---- Keyframes: shadow --------------------------------------------------- */
@@ -511,6 +529,7 @@
  */
 
 @media (prefers-reduced-motion: reduce) {
+  .pet:not([data-motion="full"]),
   .pet:not([data-motion="full"])::before,
   .pet:not([data-motion="full"])::after,
   .pet:not([data-motion="full"]) .pet-motion,
@@ -526,6 +545,7 @@
   }
 }
 
+.pet[data-motion="reduced"],
 .pet[data-motion="reduced"]::before,
 .pet[data-motion="reduced"]::after,
 .pet[data-motion="reduced"] .pet-motion,

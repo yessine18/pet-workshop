@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "teddy-body-neutral"
+    "bare": {
+      "src": "teddy-bare"
+    },
+    "back": {
+      "src": "teddy-back"
+    },
+    "face": {
+      "middle": 163.5,
+      "radius": 164.3,
+      "lens": 54.0,
+      "parts": {
+        "lens-left": {
+          "src": "teddy-lens-left",
+          "x": 5,
+          "y": 95,
+          "w": 161,
+          "h": 125
+        },
+        "lid-left": {
+          "src": "teddy-lid-left",
+          "x": 5,
+          "y": 95,
+          "w": 161,
+          "h": 125
+        },
+        "brow-left": {
+          "src": "teddy-brow-left",
+          "x": 62,
+          "y": 44,
+          "w": 92,
+          "h": 46,
+          "radius": 143.6
+        },
+        "lens-right": {
+          "src": "teddy-lens-right",
+          "x": 162,
+          "y": 95,
+          "w": 161,
+          "h": 125
+        },
+        "lid-right": {
+          "src": "teddy-lid-right",
+          "x": 162,
+          "y": 95,
+          "w": 161,
+          "h": 125
+        },
+        "brow-right": {
+          "src": "teddy-brow-right",
+          "x": 175,
+          "y": 44,
+          "w": 92,
+          "h": 46,
+          "radius": 143.6
+        },
+        "nose": {
+          "src": "teddy-nose",
+          "x": 129,
+          "y": 187,
+          "w": 68,
+          "h": 59,
+          "radius": 127.4
+        },
+        "mouth": {
+          "src": "teddy-mouth",
+          "x": 127,
+          "y": 268,
+          "w": 75,
+          "h": 20,
+          "radius": 84.2
+        }
       },
-      "closed": {
-        "src": "teddy-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 121.3,
+          "y": 253.9,
+          "w": 87.5,
+          "h": 56.9,
+          "radius": 72.5
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 124.5,
+          "y": 250.3,
+          "w": 81.0,
+          "h": 52.6,
+          "radius": 82.4
+        }
       }
     }
   },
@@ -90,7 +173,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "teddy-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -109,7 +200,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "teddy-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

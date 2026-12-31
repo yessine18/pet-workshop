@@ -10,17 +10,101 @@
       0,
       0
     ],
-    "faces": {
-      "neutral": {
-        "src": "cards-body-neutral"
-      },
-      "closed": {
-        "src": "cards-body-closed"
-      }
-    },
     "base": [
       -161,
       -91
-    ]
+    ],
+    "bare": {
+      "src": "cards-bare"
+    },
+    "back": {
+      "src": "cards-back"
+    },
+    "face": {
+      "middle": 168.0,
+      "radius": 155.5,
+      "lens": 42.5,
+      "parts": {
+        "lens-left": {
+          "src": "cards-lens-left",
+          "x": 52,
+          "y": 105,
+          "w": 134,
+          "h": 103
+        },
+        "lid-left": {
+          "src": "cards-lid-left",
+          "x": 52,
+          "y": 105,
+          "w": 134,
+          "h": 104
+        },
+        "brow-left": {
+          "src": "cards-brow-left",
+          "x": 92,
+          "y": 66,
+          "w": 84,
+          "h": 41,
+          "radius": 140.4
+        },
+        "lens-right": {
+          "src": "cards-lens-right",
+          "x": 182,
+          "y": 104,
+          "w": 137,
+          "h": 96
+        },
+        "lid-right": {
+          "src": "cards-lid-right",
+          "x": 182,
+          "y": 104,
+          "w": 137,
+          "h": 96
+        },
+        "brow-right": {
+          "src": "cards-brow-right",
+          "x": 188,
+          "y": 63,
+          "w": 80,
+          "h": 37,
+          "radius": 141.3
+        },
+        "nose": {
+          "src": "cards-nose",
+          "x": 156,
+          "y": 161,
+          "w": 55,
+          "h": 49,
+          "radius": 134.1
+        },
+        "mouth": {
+          "src": "cards-mouth",
+          "x": 141,
+          "y": 203,
+          "w": 72,
+          "h": 28,
+          "radius": 124.2
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 146.6,
+          "y": 206.0,
+          "w": 68.9,
+          "h": 44.8,
+          "radius": 124.2
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 149.1,
+          "y": 203.2,
+          "w": 63.8,
+          "h": 41.4,
+          "radius": 124.2
+        }
+      }
+    },
+    "flat": 0.2
   }
 }

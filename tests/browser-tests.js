@@ -33,7 +33,7 @@ async function make(options = {}, width = 600) {
   return { pet, element, stage, sprite: element.querySelector(".pet-sprite"), motion: element.querySelector(".pet-motion") };
 }
 const matrix = (node) => new DOMMatrix(getComputedStyle(node).transform);
-const lift = (node) => parseFloat(getComputedStyle(node).translate.split(" ")[1] ?? "0");
+const lift = (node) => matrix(node).f;
 
 export const groups = {
   states: {
@@ -232,6 +232,36 @@ export const groups = {
       await walk;
       assert(pet.position <= pet.bounds.max && pet.bounds.max < 230, `${pet.position} of ${pet.bounds.max}`);
     },
+    async "walks up and down the floor, within its depth"() {
+      const { pet, element } = await make({ pet: puppet, speed: 400 });
+      const { maxY } = pet.bounds;
+      assert(maxY > 150 && maxY <= 200, `depth ${maxY}`);
+      equal(await pet.walkTo(120, 90), true);
+      equal([pet.position, pet.positionY].join(), "120,90");
+      equal(matrix(element).f, -90);
+      equal(await pet.walkTo(60), true);
+      equal([pet.position, pet.positionY].join(), "60,90", "keeps its height");
+      equal(await pet.walk("up"), true);
+      equal(pet.positionY, maxY);
+      const nearer = await make({ speed: 400 });
+      nearer.stage.append(element);
+      equal(await pet.walk("down"), true);
+      equal([pet.position, pet.positionY, matrix(element).f].join(), "60,0,0");
+      pet.setPosition(10, 9999);
+      equal(pet.positionY, maxY);
+      const flatFloor = await make({ depth: 0 });
+      equal(await flatFloor.pet.walkTo(50, 80), true);
+      equal(flatFloor.pet.positionY, 0);
+    },
+    async "an animated picture rests while the pet is paused"() {
+      const moving = { ...heart, animated: { src: pets.find((p) => p.id === "brain").src, frames: 2 } };
+      const { pet, sprite } = await make({ pet: moving });
+      equal(sprite.src, moving.animated.src);
+      pet.pause();
+      equal(sprite.src, moving.src);
+      pet.resume();
+      equal(sprite.src, moving.animated.src);
+    },
     async "redirecting a walk cancels the first one"() {
       const { pet } = await make({ speed: 400 });
       const first = pet.walkTo(500);
@@ -254,10 +284,10 @@ export const groups = {
       pet.setDirection("left");
       equal(await jump, true);
       await sleep(250);
-      equal(getComputedStyle(motion).scale, "-1 1");
+      equal(matrix(motion).a, -1);
       element.dataset.facing = "left";
       await sleep(250);
-      equal(parseFloat(getComputedStyle(motion).scale), 1, "left-facing art is not mirrored");
+      equal(matrix(motion).a, 1, "left-facing art is not mirrored");
     },
     async "switching pets quickly keeps the last one"() {
       const { pet, sprite } = await make();
@@ -321,7 +351,8 @@ export const groups = {
           assert(gap > -5 && gap < 4, `${entry.id}: shoe ${gap} px above ground`);
         }
         assert(pet.bounds.max > 300, `${entry.id}: room to walk ${pet.bounds.max}`);
-        equal(entry.rig.body.faces.closed !== undefined, true, `${entry.id} can close its eyes`);
+        const { face, back } = entry.rig.body;
+        assert(face.parts["lid-left"] && face.mouths.joy && face.mouths.sad && back, `${entry.id} has every expression and a back`);
         pet.destroy();
         stage.remove();
       }
@@ -365,6 +396,67 @@ export const groups = {
         order.add(Math.sign(left - right));
       }
       assert(order.has(1) && order.has(-1), `order ${[...order]}`);
+    },
+    async "turning shows the side and the back, and never mirrors the artwork"() {
+      const { pet, element, motion } = await make({ pet: puppet, size: 200 });
+      const seen = (src) => [...element.querySelectorAll(".pet-rig image")]
+        .filter((node) => node.getAttribute("href").includes(src) && node.getAttribute("display") === "inline");
+      const middle = () => { const box = seen("heart-nose")[0].getBoundingClientRect(); return box.x + box.width / 2 - element.getBoundingClientRect().x; };
+      pet.setView("side"); // standing freely, it glances around at random
+      await sleep(700);
+      const right = middle();
+      pet.setDirection("left");
+      await sleep(600);
+      assert(right - middle() > 15, `the nose moves from ${right} to ${middle()}`);
+      equal(getComputedStyle(motion).transform, "none");
+      assert(seen("heart-bare").length === 1 && seen("heart-back").length === 0, "front");
+      pet.setView("back");
+      await sleep(700);
+      assert(seen("heart-back").length === 1 && seen("heart-bare").length === 0, "back");
+      equal(seen("heart-nose").length + seen("heart-lens").length, 0, "no face behind");
+      pet.setView("auto");
+      await sleep(700);
+      equal(seen("heart-lens").length, 2, "both eyes");
+      for (const bad of ["top", 200, NaN]) {
+        let refused = false;
+        try { pet.setView(bad); } catch { refused = true; }
+        assert(refused, `refuses ${bad}`);
+      }
+    },
+    async "a chosen view survives a walk and a change of pet"() {
+      const { pet, element } = await make({ pet: puppet, size: 200, speed: 400 });
+      const showing = (id) => ["bare", "back"].filter((side) =>
+        element.querySelector(`.pet-rig image[href*="${id}-${side}"]`).getAttribute("display") === "inline").join();
+      pet.setView("back");
+      await sleep(700);
+      equal(showing("heart"), "back");
+      const arrived = pet.walkTo(pet.position + 150);
+      await sleep(250);
+      equal(showing("heart"), "bare", "walks facing ahead");
+      equal(await arrived, true);
+      await sleep(700);
+      equal(showing("heart"), "back", "after the walk");
+      await pet.setPet(pets.find((entry) => entry.id === "avatar"));
+      await sleep(700);
+      equal(showing("avatar"), "back", "after a change of pet");
+      pet.setView("front");
+      await sleep(700);
+      equal(showing("avatar"), "bare");
+    },
+    async "every pet can look happy and sad"() {
+      for (const entry of pets.filter((p) => p.rig)) {
+        const { pet, element, stage } = await make({ pet: entry });
+        const shown = () => [...element.querySelectorAll(".pet-rig image[display=inline]")].map((node) => node.getAttribute("href"));
+        const { joy, sad } = entry.rig.body.face.mouths;
+        await pet.pose({ face: "joy" });
+        await sleep(250);
+        assert(shown().includes(joy.src) && !shown().includes(sad.src), `${entry.id} smiles`);
+        await pet.pose({ face: "sad" });
+        await sleep(250);
+        assert(shown().includes(sad.src) && !shown().includes(joy.src), `${entry.id} is sad`);
+        pet.destroy();
+        stage.remove();
+      }
     },
     async "a pet without legs hops and never sinks into the ground"() {
       const { pet, element } = await make({ pet: pets.find((p) => p.id === "couch"), size: 200, speed: 150 });

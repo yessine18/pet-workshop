@@ -22,14 +22,100 @@
     "torso": {
       "src": "avatar-torso",
       "x": -145.0,
-      "y": -562.6
+      "y": -562.6,
+      "back": {
+        "src": "avatar-torso-back"
+      }
     },
-    "faces": {
-      "neutral": {
-        "src": "avatar-body-neutral"
+    "bare": {
+      "src": "avatar-bare"
+    },
+    "back": {
+      "src": "avatar-back"
+    },
+    "face": {
+      "middle": 404.0,
+      "radius": 190.0,
+      "lens": 62.0,
+      "parts": {
+        "lens-left": {
+          "src": "avatar-lens-left",
+          "x": 222,
+          "y": 247,
+          "w": 184,
+          "h": 145
+        },
+        "lid-left": {
+          "src": "avatar-lid-left",
+          "x": 222,
+          "y": 247,
+          "w": 184,
+          "h": 145
+        },
+        "brow-left": {
+          "src": "avatar-brow-left",
+          "x": 267,
+          "y": 204,
+          "w": 105,
+          "h": 58,
+          "radius": 184.5
+        },
+        "lens-right": {
+          "src": "avatar-lens-right",
+          "x": 402,
+          "y": 247,
+          "w": 185,
+          "h": 145
+        },
+        "lid-right": {
+          "src": "avatar-lid-right",
+          "x": 402,
+          "y": 247,
+          "w": 185,
+          "h": 145
+        },
+        "brow-right": {
+          "src": "avatar-brow-right",
+          "x": 427,
+          "y": 205,
+          "w": 106,
+          "h": 56,
+          "radius": 184.5
+        },
+        "nose": {
+          "src": "avatar-nose",
+          "x": 357,
+          "y": 335,
+          "w": 91,
+          "h": 81,
+          "radius": 181.8
+        },
+        "mouth": {
+          "src": "avatar-mouth",
+          "x": 323,
+          "y": 422,
+          "w": 163,
+          "h": 29,
+          "radius": 128.7
+        }
       },
-      "closed": {
-        "src": "avatar-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 356.8,
+          "y": 414.1,
+          "w": 100.4,
+          "h": 65.3,
+          "radius": 121.5
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 360.5,
+          "y": 410.0,
+          "w": 93.0,
+          "h": 60.5,
+          "radius": 126.0
+        }
       }
     }
   },
@@ -124,7 +210,15 @@
           99.2,
           84.80000000000001
         ],
-        "scale": 0.5
+        "scale": 0.5,
+        "back": {
+          "src": "avatar-heel-left",
+          "ankle": [
+            99.2,
+            84.80000000000001
+          ],
+          "scale": 0.5
+        }
       }
     },
     "right": {
@@ -142,7 +236,15 @@
           99.2,
           84.80000000000001
         ],
-        "scale": 0.5
+        "scale": 0.5,
+        "back": {
+          "src": "avatar-heel-right",
+          "ankle": [
+            99.2,
+            84.80000000000001
+          ],
+          "scale": 0.5
+        }
       }
     }
   }

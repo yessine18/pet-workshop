@@ -46,19 +46,127 @@
             "src": "pets/parts/avatar-torso.webp",
             "x": -145.0,
             "y": -562.6,
+            "back": {
+              "src": "pets/parts/avatar-torso-back.webp",
+              "width": 800,
+              "height": 1120
+            },
             "width": 800,
             "height": 1120
           },
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/avatar-body-neutral.webp",
-              "width": 800,
-              "height": 608
+          "bare": {
+            "src": "pets/parts/avatar-bare.webp",
+            "width": 800,
+            "height": 608
+          },
+          "back": {
+            "src": "pets/parts/avatar-back.webp",
+            "width": 800,
+            "height": 608
+          },
+          "face": {
+            "middle": 404.0,
+            "radius": 190.0,
+            "lens": 62.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/avatar-lens-left.webp",
+                "x": 222,
+                "y": 247,
+                "w": 184,
+                "h": 145,
+                "width": 184,
+                "height": 145
+              },
+              "lid-left": {
+                "src": "pets/parts/avatar-lid-left.webp",
+                "x": 222,
+                "y": 247,
+                "w": 184,
+                "h": 145,
+                "width": 184,
+                "height": 145
+              },
+              "brow-left": {
+                "src": "pets/parts/avatar-brow-left.webp",
+                "x": 267,
+                "y": 204,
+                "w": 105,
+                "h": 58,
+                "radius": 184.5,
+                "width": 105,
+                "height": 58
+              },
+              "lens-right": {
+                "src": "pets/parts/avatar-lens-right.webp",
+                "x": 402,
+                "y": 247,
+                "w": 185,
+                "h": 145,
+                "width": 185,
+                "height": 145
+              },
+              "lid-right": {
+                "src": "pets/parts/avatar-lid-right.webp",
+                "x": 402,
+                "y": 247,
+                "w": 185,
+                "h": 145,
+                "width": 185,
+                "height": 145
+              },
+              "brow-right": {
+                "src": "pets/parts/avatar-brow-right.webp",
+                "x": 427,
+                "y": 205,
+                "w": 106,
+                "h": 56,
+                "radius": 184.5,
+                "width": 106,
+                "height": 56
+              },
+              "nose": {
+                "src": "pets/parts/avatar-nose.webp",
+                "x": 357,
+                "y": 335,
+                "w": 91,
+                "h": 81,
+                "radius": 181.8,
+                "width": 91,
+                "height": 81
+              },
+              "mouth": {
+                "src": "pets/parts/avatar-mouth.webp",
+                "x": 323,
+                "y": 422,
+                "w": 163,
+                "h": 29,
+                "radius": 128.7,
+                "width": 163,
+                "height": 29
+              }
             },
-            "closed": {
-              "src": "pets/parts/avatar-body-closed.webp",
-              "width": 800,
-              "height": 608
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 356.8,
+                "y": 414.1,
+                "w": 100.4,
+                "h": 65.3,
+                "radius": 121.5,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 360.5,
+                "y": 410.0,
+                "w": 93.0,
+                "h": 60.5,
+                "radius": 126.0,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -160,6 +268,16 @@
                 84.80000000000001
               ],
               "scale": 0.5,
+              "back": {
+                "src": "pets/parts/avatar-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  84.80000000000001
+                ],
+                "scale": 0.5,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -180,6 +298,16 @@
                 84.80000000000001
               ],
               "scale": 0.5,
+              "back": {
+                "src": "pets/parts/avatar-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  84.80000000000001
+                ],
+                "scale": 0.5,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -187,7 +315,7 @@
         },
         "visibleWidth": 0.5925,
         "visibleHeight": 1,
-        "bytes": 80970
+        "bytes": 121026
       }
     },
     {
@@ -229,16 +357,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/bladder-body-neutral.webp",
-              "width": 245,
-              "height": 330
+          "bare": {
+            "src": "pets/parts/bladder-bare.webp",
+            "width": 245,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/bladder-back.webp",
+            "width": 245,
+            "height": 330
+          },
+          "face": {
+            "middle": 122.0,
+            "radius": 126.7,
+            "lens": 41.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/bladder-lens-left.webp",
+                "x": 0,
+                "y": 117,
+                "w": 124,
+                "h": 95,
+                "width": 124,
+                "height": 95
+              },
+              "lid-left": {
+                "src": "pets/parts/bladder-lid-left.webp",
+                "x": 0,
+                "y": 116,
+                "w": 124,
+                "h": 96,
+                "width": 124,
+                "height": 96
+              },
+              "brow-left": {
+                "src": "pets/parts/bladder-brow-left.webp",
+                "x": 42,
+                "y": 71,
+                "w": 74,
+                "h": 50,
+                "radius": 89.1,
+                "width": 74,
+                "height": 50
+              },
+              "lens-right": {
+                "src": "pets/parts/bladder-lens-right.webp",
+                "x": 120,
+                "y": 117,
+                "w": 125,
+                "h": 95,
+                "width": 125,
+                "height": 95
+              },
+              "lid-right": {
+                "src": "pets/parts/bladder-lid-right.webp",
+                "x": 120,
+                "y": 117,
+                "w": 125,
+                "h": 95,
+                "width": 125,
+                "height": 95
+              },
+              "brow-right": {
+                "src": "pets/parts/bladder-brow-right.webp",
+                "x": 129,
+                "y": 71,
+                "w": 74,
+                "h": 49,
+                "radius": 89.1,
+                "width": 74,
+                "height": 49
+              },
+              "nose": {
+                "src": "pets/parts/bladder-nose.webp",
+                "x": 95,
+                "y": 168,
+                "w": 53,
+                "h": 46,
+                "radius": 99.0,
+                "width": 53,
+                "height": 46
+              },
+              "mouth": {
+                "src": "pets/parts/bladder-mouth.webp",
+                "x": 96,
+                "y": 221,
+                "w": 51,
+                "h": 17,
+                "radius": 70.2,
+                "width": 51,
+                "height": 17
+              }
             },
-            "closed": {
-              "src": "pets/parts/bladder-body-closed.webp",
-              "width": 245,
-              "height": 330
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 88.8,
+                "y": 216.5,
+                "w": 66.4,
+                "h": 43.2,
+                "radius": 56.7,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 91.2,
+                "y": 213.8,
+                "w": 61.5,
+                "h": 40.0,
+                "radius": 63.0,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -270,6 +501,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/bladder-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -291,13 +532,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/bladder-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.54,
-        "bytes": 38748
+        "bytes": 64372
       }
     },
     {
@@ -339,16 +590,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/bone-body-neutral.webp",
-              "width": 219,
-              "height": 330
+          "bare": {
+            "src": "pets/parts/bone-bare.webp",
+            "width": 219,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/bone-back.webp",
+            "width": 219,
+            "height": 330
+          },
+          "face": {
+            "middle": 108.5,
+            "radius": 112.8,
+            "lens": 36.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/bone-lens-left.webp",
+                "x": 1,
+                "y": 118,
+                "w": 110,
+                "h": 84,
+                "width": 110,
+                "height": 84
+              },
+              "lid-left": {
+                "src": "pets/parts/bone-lid-left.webp",
+                "x": 1,
+                "y": 118,
+                "w": 110,
+                "h": 84,
+                "width": 110,
+                "height": 84
+              },
+              "brow-left": {
+                "src": "pets/parts/bone-brow-left.webp",
+                "x": 38,
+                "y": 85,
+                "w": 65,
+                "h": 30,
+                "radius": 73.3,
+                "width": 65,
+                "height": 30
+              },
+              "lens-right": {
+                "src": "pets/parts/bone-lens-right.webp",
+                "x": 107,
+                "y": 118,
+                "w": 111,
+                "h": 83,
+                "width": 111,
+                "height": 83
+              },
+              "lid-right": {
+                "src": "pets/parts/bone-lid-right.webp",
+                "x": 107,
+                "y": 118,
+                "w": 111,
+                "h": 83,
+                "width": 111,
+                "height": 83
+              },
+              "brow-right": {
+                "src": "pets/parts/bone-brow-right.webp",
+                "x": 116,
+                "y": 84,
+                "w": 64,
+                "h": 31,
+                "radius": 74.4,
+                "width": 64,
+                "height": 31
+              },
+              "nose": {
+                "src": "pets/parts/bone-nose.webp",
+                "x": 86,
+                "y": 165,
+                "w": 47,
+                "h": 40,
+                "radius": 51.8,
+                "width": 47,
+                "height": 40
+              },
+              "mouth": {
+                "src": "pets/parts/bone-mouth.webp",
+                "x": 84,
+                "y": 208,
+                "w": 53,
+                "h": 20,
+                "radius": 56.2,
+                "width": 53,
+                "height": 20
+              }
             },
-            "closed": {
-              "src": "pets/parts/bone-body-closed.webp",
-              "width": 219,
-              "height": 330
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 81.8,
+                "y": 208.3,
+                "w": 58.3,
+                "h": 37.9,
+                "radius": 68.0,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 84.0,
+                "y": 205.9,
+                "w": 54.0,
+                "h": 35.1,
+                "radius": 60.8,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -441,6 +795,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/bone-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -462,13 +826,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/bone-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.6091,
-        "bytes": 58086
+        "bytes": 83672
       }
     },
     {
@@ -510,16 +884,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/brain-body-neutral.webp",
-              "width": 330,
-              "height": 296
+          "bare": {
+            "src": "pets/parts/brain-bare.webp",
+            "width": 330,
+            "height": 296
+          },
+          "back": {
+            "src": "pets/parts/brain-back.webp",
+            "width": 330,
+            "height": 296
+          },
+          "face": {
+            "middle": 164.5,
+            "radius": 164.3,
+            "lens": 49.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/brain-lens-left.webp",
+                "x": 5,
+                "y": 89,
+                "w": 161,
+                "h": 113,
+                "width": 161,
+                "height": 113
+              },
+              "lid-left": {
+                "src": "pets/parts/brain-lid-left.webp",
+                "x": 5,
+                "y": 90,
+                "w": 161,
+                "h": 112,
+                "width": 161,
+                "height": 112
+              },
+              "brow-left": {
+                "src": "pets/parts/brain-brow-left.webp",
+                "x": 70,
+                "y": 46,
+                "w": 86,
+                "h": 43,
+                "radius": 139.1,
+                "width": 86,
+                "height": 43
+              },
+              "lens-right": {
+                "src": "pets/parts/brain-lens-right.webp",
+                "x": 162,
+                "y": 90,
+                "w": 162,
+                "h": 113,
+                "width": 162,
+                "height": 113
+              },
+              "lid-right": {
+                "src": "pets/parts/brain-lid-right.webp",
+                "x": 162,
+                "y": 90,
+                "w": 162,
+                "h": 112,
+                "width": 162,
+                "height": 112
+              },
+              "brow-right": {
+                "src": "pets/parts/brain-brow-right.webp",
+                "x": 176,
+                "y": 31,
+                "w": 83,
+                "h": 43,
+                "radius": 132.8,
+                "width": 83,
+                "height": 43
+              },
+              "nose": {
+                "src": "pets/parts/brain-nose.webp",
+                "x": 136,
+                "y": 152,
+                "w": 63,
+                "h": 54,
+                "radius": 130.1,
+                "width": 63,
+                "height": 54
+              },
+              "mouth": {
+                "src": "pets/parts/brain-mouth.webp",
+                "x": 132,
+                "y": 203,
+                "w": 70,
+                "h": 23,
+                "radius": 102.2,
+                "width": 70,
+                "height": 23
+              }
             },
-            "closed": {
-              "src": "pets/parts/brain-body-closed.webp",
-              "width": 330,
-              "height": 296
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 128.3,
+                "y": 194.7,
+                "w": 79.4,
+                "h": 51.6,
+                "radius": 93.2,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 131.2,
+                "y": 191.4,
+                "w": 73.5,
+                "h": 47.8,
+                "radius": 98.5,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -602,6 +1079,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/brain-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -623,13 +1110,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/brain-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.9528,
-        "bytes": 56904
+        "bytes": 82984
       }
     },
     {
@@ -664,38 +1161,142 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/cards-body-neutral.webp",
-              "width": 330,
-              "height": 281
-            },
-            "closed": {
-              "src": "pets/parts/cards-body-closed.webp",
-              "width": 330,
-              "height": 281
-            }
-          },
           "base": [
             -161,
             -91
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/cards-bare.webp",
+            "width": 330,
+            "height": 281
+          },
+          "back": {
+            "src": "pets/parts/cards-back.webp",
+            "width": 330,
+            "height": 281
+          },
+          "face": {
+            "middle": 168.0,
+            "radius": 155.5,
+            "lens": 42.5,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/cards-lens-left.webp",
+                "x": 52,
+                "y": 105,
+                "w": 134,
+                "h": 103,
+                "width": 134,
+                "height": 103
+              },
+              "lid-left": {
+                "src": "pets/parts/cards-lid-left.webp",
+                "x": 52,
+                "y": 105,
+                "w": 134,
+                "h": 104,
+                "width": 134,
+                "height": 104
+              },
+              "brow-left": {
+                "src": "pets/parts/cards-brow-left.webp",
+                "x": 92,
+                "y": 66,
+                "w": 84,
+                "h": 41,
+                "radius": 140.4,
+                "width": 84,
+                "height": 41
+              },
+              "lens-right": {
+                "src": "pets/parts/cards-lens-right.webp",
+                "x": 182,
+                "y": 104,
+                "w": 137,
+                "h": 96,
+                "width": 137,
+                "height": 96
+              },
+              "lid-right": {
+                "src": "pets/parts/cards-lid-right.webp",
+                "x": 182,
+                "y": 104,
+                "w": 137,
+                "h": 96,
+                "width": 137,
+                "height": 96
+              },
+              "brow-right": {
+                "src": "pets/parts/cards-brow-right.webp",
+                "x": 188,
+                "y": 63,
+                "w": 80,
+                "h": 37,
+                "radius": 141.3,
+                "width": 80,
+                "height": 37
+              },
+              "nose": {
+                "src": "pets/parts/cards-nose.webp",
+                "x": 156,
+                "y": 161,
+                "w": 55,
+                "h": 49,
+                "radius": 134.1,
+                "width": 55,
+                "height": 49
+              },
+              "mouth": {
+                "src": "pets/parts/cards-mouth.webp",
+                "x": 141,
+                "y": 203,
+                "w": 72,
+                "h": 28,
+                "radius": 124.2,
+                "width": 72,
+                "height": 28
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 146.6,
+                "y": 206.0,
+                "w": 68.9,
+                "h": 44.8,
+                "radius": 124.2,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 149.1,
+                "y": 203.2,
+                "w": 63.8,
+                "h": 41.4,
+                "radius": 124.2,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.2
         },
         "visibleWidth": 0.9732,
-        "bytes": 33866
+        "bytes": 52370
       }
     },
     {
       "id": "chrono",
       "name": "Chrono",
       "src": "pets/chrono.webp",
-      "width": 388,
+      "width": 410,
       "height": 512,
-      "bytes": 37068,
+      "bytes": 33718,
       "facing": "right",
-      "shadow": false,
+      "shadow": true,
       "groundInset": 0.0234,
-      "visibleWidth": 0.7109,
+      "visibleWidth": 0.7539,
       "visibleHeight": 0.9531,
       "variants": {},
       "source": {
@@ -724,18 +1325,122 @@
             0,
             -180
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/chrono-body-neutral.webp",
-              "width": 370,
-              "height": 440
+          "bare": {
+            "src": "pets/parts/chrono-bare.webp",
+            "width": 370,
+            "height": 440
+          },
+          "back": {
+            "src": "pets/parts/chrono-back.webp",
+            "width": 370,
+            "height": 440
+          },
+          "face": {
+            "middle": 184.0,
+            "radius": 180.0,
+            "lens": 49.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/chrono-lens-left.webp",
+                "x": 54,
+                "y": 173,
+                "w": 132,
+                "h": 115,
+                "width": 132,
+                "height": 115
+              },
+              "lid-left": {
+                "src": "pets/parts/chrono-lid-left.webp",
+                "x": 54,
+                "y": 173,
+                "w": 132,
+                "h": 115,
+                "width": 132,
+                "height": 115
+              },
+              "brow-left": {
+                "src": "pets/parts/chrono-brow-left.webp",
+                "x": 90,
+                "y": 132,
+                "w": 87,
+                "h": 48,
+                "radius": 138.6,
+                "width": 87,
+                "height": 48
+              },
+              "lens-right": {
+                "src": "pets/parts/chrono-lens-right.webp",
+                "x": 182,
+                "y": 174,
+                "w": 136,
+                "h": 114,
+                "width": 136,
+                "height": 114
+              },
+              "lid-right": {
+                "src": "pets/parts/chrono-lid-right.webp",
+                "x": 182,
+                "y": 174,
+                "w": 136,
+                "h": 114,
+                "width": 136,
+                "height": 114
+              },
+              "brow-right": {
+                "src": "pets/parts/chrono-brow-right.webp",
+                "x": 194,
+                "y": 133,
+                "w": 89,
+                "h": 47,
+                "radius": 139.5,
+                "width": 89,
+                "height": 47
+              },
+              "nose": {
+                "src": "pets/parts/chrono-nose.webp",
+                "x": 113,
+                "y": 237,
+                "w": 138,
+                "h": 84,
+                "radius": 161.1,
+                "width": 138,
+                "height": 84
+              },
+              "mouth": {
+                "src": "pets/parts/chrono-mouth.webp",
+                "x": 165,
+                "y": 334,
+                "w": 41,
+                "h": 17,
+                "radius": 142.2,
+                "width": 41,
+                "height": 17
+              }
             },
-            "closed": {
-              "src": "pets/parts/chrono-body-closed.webp",
-              "width": 370,
-              "height": 440
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 146.3,
+                "y": 325.7,
+                "w": 79.4,
+                "h": 51.6,
+                "radius": 135.9,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 149.2,
+                "y": 322.4,
+                "w": 73.5,
+                "h": 47.8,
+                "radius": 138.6,
+                "width": 200,
+                "height": 130
+              }
             }
-          }
+          },
+          "flat": 0.34
         },
         "arms": {
           "upper": 100,
@@ -766,6 +1471,16 @@
                 65,
                 11
               ],
+              "back": {
+                "src": "pets/parts/chrono-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  36.57142857142858
+                ],
+                "scale": 0.6562,
+                "width": 198,
+                "height": 170
+              },
               "width": 106,
               "height": 96
             }
@@ -785,6 +1500,16 @@
                 36,
                 11
               ],
+              "back": {
+                "src": "pets/parts/chrono-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  36.57142857142858
+                ],
+                "scale": 0.6562,
+                "width": 198,
+                "height": 170
+              },
               "width": 104,
               "height": 96
             }
@@ -830,7 +1555,7 @@
         },
         "visibleWidth": 0.7705,
         "visibleHeight": 1,
-        "bytes": 63992
+        "bytes": 86204
       }
     },
     {
@@ -872,25 +1597,119 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/couch-body-neutral.webp",
-              "width": 330,
-              "height": 219
-            },
-            "closed": {
-              "src": "pets/parts/couch-body-closed.webp",
-              "width": 330,
-              "height": 219
-            }
-          },
           "base": [
             -159,
             158
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/couch-bare.webp",
+            "width": 330,
+            "height": 219
+          },
+          "back": {
+            "src": "pets/parts/couch-back.webp",
+            "width": 330,
+            "height": 219
+          },
+          "face": {
+            "middle": 164.5,
+            "radius": 139.5,
+            "lens": 33.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/couch-lens-left.webp",
+                "x": 74,
+                "y": 30,
+                "w": 93,
+                "h": 78,
+                "width": 93,
+                "height": 78
+              },
+              "lid-left": {
+                "src": "pets/parts/couch-lid-left.webp",
+                "x": 74,
+                "y": 30,
+                "w": 93,
+                "h": 78,
+                "width": 93,
+                "height": 78
+              },
+              "brow-left": {
+                "src": "pets/parts/couch-brow-left.webp",
+                "x": 97,
+                "y": 0,
+                "w": 61,
+                "h": 27,
+                "radius": 107.5,
+                "width": 61,
+                "height": 27
+              },
+              "lens-right": {
+                "src": "pets/parts/couch-lens-right.webp",
+                "x": 163,
+                "y": 28,
+                "w": 117,
+                "h": 77,
+                "width": 117,
+                "height": 77
+              },
+              "lid-right": {
+                "src": "pets/parts/couch-lid-right.webp",
+                "x": 163,
+                "y": 29,
+                "w": 94,
+                "h": 76,
+                "width": 94,
+                "height": 76
+              },
+              "brow-right": {
+                "src": "pets/parts/couch-brow-right.webp",
+                "x": 172,
+                "y": 0,
+                "w": 61,
+                "h": 27,
+                "radius": 107.5,
+                "width": 61,
+                "height": 27
+              },
+              "nose": {
+                "src": "pets/parts/couch-nose.webp",
+                "x": 145,
+                "y": 71,
+                "w": 43,
+                "h": 37,
+                "radius": 144.5,
+                "width": 43,
+                "height": 37
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 139.3,
+                "y": 101.3,
+                "w": 53.5,
+                "h": 34.7,
+                "radius": 145.3,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 141.2,
+                "y": 99.1,
+                "w": 49.5,
+                "h": 32.2,
+                "radius": 146.2,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.6
         },
         "visibleWidth": 1.194,
-        "bytes": 22552
+        "bytes": 35884
       }
     },
     {
@@ -932,16 +1751,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/drop-body-neutral.webp",
-              "width": 264,
-              "height": 330
+          "bare": {
+            "src": "pets/parts/drop-bare.webp",
+            "width": 264,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/drop-back.webp",
+            "width": 264,
+            "height": 330
+          },
+          "face": {
+            "middle": 131.5,
+            "radius": 136.5,
+            "lens": 45.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/drop-lens-left.webp",
+                "x": 0,
+                "y": 145,
+                "w": 134,
+                "h": 106,
+                "width": 134,
+                "height": 106
+              },
+              "lid-left": {
+                "src": "pets/parts/drop-lid-left.webp",
+                "x": 0,
+                "y": 145,
+                "w": 134,
+                "h": 105,
+                "width": 134,
+                "height": 105
+              },
+              "brow-left": {
+                "src": "pets/parts/drop-brow-left.webp",
+                "x": 42,
+                "y": 89,
+                "w": 99,
+                "h": 78,
+                "radius": 93.1,
+                "width": 99,
+                "height": 78
+              },
+              "lens-right": {
+                "src": "pets/parts/drop-lens-right.webp",
+                "x": 130,
+                "y": 145,
+                "w": 134,
+                "h": 106,
+                "width": 134,
+                "height": 106
+              },
+              "lid-right": {
+                "src": "pets/parts/drop-lid-right.webp",
+                "x": 130,
+                "y": 145,
+                "w": 134,
+                "h": 106,
+                "width": 134,
+                "height": 106
+              },
+              "brow-right": {
+                "src": "pets/parts/drop-brow-right.webp",
+                "x": 123,
+                "y": 88,
+                "w": 102,
+                "h": 79,
+                "radius": 97.2,
+                "width": 102,
+                "height": 79
+              },
+              "nose": {
+                "src": "pets/parts/drop-nose.webp",
+                "x": 104,
+                "y": 204,
+                "w": 57,
+                "h": 50,
+                "radius": 106.7,
+                "width": 57,
+                "height": 50
+              },
+              "mouth": {
+                "src": "pets/parts/drop-mouth.webp",
+                "x": 96,
+                "y": 256,
+                "w": 72,
+                "h": 24,
+                "radius": 94.0,
+                "width": 72,
+                "height": 24
+              }
             },
-            "closed": {
-              "src": "pets/parts/drop-body-closed.webp",
-              "width": 264,
-              "height": 330
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 95.6,
+                "y": 254.1,
+                "w": 72.9,
+                "h": 47.4,
+                "radius": 86.9,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 98.2,
+                "y": 251.1,
+                "w": 67.5,
+                "h": 43.9,
+                "radius": 89.5,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -1024,6 +1946,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/drop-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -1045,13 +1977,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/drop-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.7345,
-        "bytes": 53904
+        "bytes": 83428
       }
     },
     {
@@ -1093,25 +2035,129 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/ear-body-neutral.webp",
-              "width": 287,
-              "height": 330
-            },
-            "closed": {
-              "src": "pets/parts/ear-body-closed.webp",
-              "width": 287,
-              "height": 330
-            }
-          },
           "base": [
             -68,
             26
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/ear-bare.webp",
+            "width": 287,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/ear-back.webp",
+            "width": 287,
+            "height": 330
+          },
+          "face": {
+            "middle": 143.0,
+            "radius": 139.0,
+            "lens": 40.5,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/ear-lens-left.webp",
+                "x": 32,
+                "y": 119,
+                "w": 108,
+                "h": 96,
+                "width": 108,
+                "height": 96
+              },
+              "lid-left": {
+                "src": "pets/parts/ear-lid-left.webp",
+                "x": 32,
+                "y": 119,
+                "w": 108,
+                "h": 96,
+                "width": 108,
+                "height": 96
+              },
+              "brow-left": {
+                "src": "pets/parts/ear-brow-left.webp",
+                "x": 59,
+                "y": 84,
+                "w": 73,
+                "h": 36,
+                "radius": 122.4,
+                "width": 73,
+                "height": 36
+              },
+              "lens-right": {
+                "src": "pets/parts/ear-lens-right.webp",
+                "x": 136,
+                "y": 121,
+                "w": 112,
+                "h": 94,
+                "width": 112,
+                "height": 94
+              },
+              "lid-right": {
+                "src": "pets/parts/ear-lid-right.webp",
+                "x": 136,
+                "y": 119,
+                "w": 112,
+                "h": 96,
+                "width": 112,
+                "height": 96
+              },
+              "brow-right": {
+                "src": "pets/parts/ear-brow-right.webp",
+                "x": 148,
+                "y": 84,
+                "w": 72,
+                "h": 37,
+                "radius": 123.3,
+                "width": 72,
+                "height": 37
+              },
+              "nose": {
+                "src": "pets/parts/ear-nose.webp",
+                "x": 114,
+                "y": 174,
+                "w": 53,
+                "h": 44,
+                "radius": 114.3,
+                "width": 53,
+                "height": 44
+              },
+              "mouth": {
+                "src": "pets/parts/ear-mouth.webp",
+                "x": 106,
+                "y": 224,
+                "w": 62,
+                "h": 21,
+                "radius": 81.9,
+                "width": 62,
+                "height": 21
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 106.2,
+                "y": 222.7,
+                "w": 65.6,
+                "h": 42.6,
+                "radius": 82.8,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 108.6,
+                "y": 220.0,
+                "w": 60.8,
+                "h": 39.5,
+                "radius": 82.8,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.55
         },
         "visibleWidth": 0.7404,
-        "bytes": 27804
+        "bytes": 44464
       }
     },
     {
@@ -1153,25 +2199,70 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/eye-body-neutral.webp",
-              "width": 329,
-              "height": 324
-            },
-            "closed": {
-              "src": "pets/parts/eye-body-closed.webp",
-              "width": 329,
-              "height": 324
-            }
-          },
           "base": [
             -94,
             32
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/eye-bare.webp",
+            "width": 329,
+            "height": 324
+          },
+          "face": {
+            "middle": 137,
+            "radius": 137,
+            "lens": 100,
+            "fixed": true,
+            "parts": {
+              "brow-left": {
+                "src": "pets/parts/eye-brow.webp",
+                "x": 39,
+                "y": 0,
+                "w": 203,
+                "h": 71,
+                "width": 203,
+                "height": 71
+              },
+              "lid-left": {
+                "src": "pets/parts/eye-lid.webp",
+                "x": 0,
+                "y": 19,
+                "w": 329,
+                "h": 305,
+                "width": 329,
+                "height": 305
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/eye-joy.webp",
+                "x": 29,
+                "y": 230,
+                "w": 217,
+                "h": 76,
+                "width": 217,
+                "height": 76
+              },
+              "sad": {
+                "src": "pets/parts/eye-tear.webp",
+                "x": 184,
+                "y": 240,
+                "w": 24,
+                "h": 56,
+                "width": 24,
+                "height": 56
+              }
+            }
+          },
+          "back": {
+            "src": "pets/parts/eye-back.webp",
+            "width": 329,
+            "height": 324
+          },
+          "flat": 0.62
         },
         "visibleWidth": 0.8621,
-        "bytes": 33088
+        "bytes": 41582
       }
     },
     {
@@ -1213,16 +2304,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/gallbladder-body-neutral.webp",
-              "width": 254,
-              "height": 330
+          "bare": {
+            "src": "pets/parts/gallbladder-bare.webp",
+            "width": 254,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/gallbladder-back.webp",
+            "width": 254,
+            "height": 330
+          },
+          "face": {
+            "middle": 126.5,
+            "radius": 131.3,
+            "lens": 44.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/gallbladder-lens-left.webp",
+                "x": 0,
+                "y": 151,
+                "w": 128,
+                "h": 102,
+                "width": 128,
+                "height": 102
+              },
+              "lid-left": {
+                "src": "pets/parts/gallbladder-lid-left.webp",
+                "x": 0,
+                "y": 151,
+                "w": 128,
+                "h": 102,
+                "width": 128,
+                "height": 102
+              },
+              "brow-left": {
+                "src": "pets/parts/gallbladder-brow-left.webp",
+                "x": 47,
+                "y": 111,
+                "w": 73,
+                "h": 37,
+                "radius": 88.7,
+                "width": 73,
+                "height": 37
+              },
+              "lens-right": {
+                "src": "pets/parts/gallbladder-lens-right.webp",
+                "x": 124,
+                "y": 150,
+                "w": 130,
+                "h": 102,
+                "width": 130,
+                "height": 102
+              },
+              "lid-right": {
+                "src": "pets/parts/gallbladder-lid-right.webp",
+                "x": 124,
+                "y": 150,
+                "w": 130,
+                "h": 102,
+                "width": 130,
+                "height": 102
+              },
+              "brow-right": {
+                "src": "pets/parts/gallbladder-brow-right.webp",
+                "x": 134,
+                "y": 111,
+                "w": 74,
+                "h": 37,
+                "radius": 88.7,
+                "width": 74,
+                "height": 37
+              },
+              "nose": {
+                "src": "pets/parts/gallbladder-nose.webp",
+                "x": 97,
+                "y": 208,
+                "w": 57,
+                "h": 48,
+                "radius": 100.4,
+                "width": 57,
+                "height": 48
+              },
+              "mouth": {
+                "src": "pets/parts/gallbladder-mouth.webp",
+                "x": 97,
+                "y": 256,
+                "w": 62,
+                "h": 24,
+                "radius": 89.5,
+                "width": 62,
+                "height": 24
+              }
             },
-            "closed": {
-              "src": "pets/parts/gallbladder-body-closed.webp",
-              "width": 254,
-              "height": 330
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 93.4,
+                "y": 254.4,
+                "w": 71.3,
+                "h": 46.3,
+                "radius": 82.4,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 96.0,
+                "y": 251.5,
+                "w": 66.0,
+                "h": 42.9,
+                "radius": 85.0,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -1304,6 +2498,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/gallbladder-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -1325,13 +2529,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/gallbladder-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.7091,
-        "bytes": 57074
+        "bytes": 84930
       }
     },
     {
@@ -1339,19 +2553,19 @@
       "name": "Heart",
       "src": "pets/heart.webp",
       "width": 306,
-      "height": 354,
-      "bytes": 17960,
+      "height": 340,
+      "bytes": 17448,
       "facing": "right",
       "shadow": true,
-      "groundInset": 0.0339,
-      "visibleWidth": 0.7966,
-      "visibleHeight": 0.9322,
+      "groundInset": 0.0353,
+      "visibleWidth": 0.8294,
+      "visibleHeight": 0.9294,
       "variants": {
         "sleep": {
           "src": "pets/heart-sleep.webp",
           "width": 306,
-          "height": 354,
-          "bytes": 17476
+          "height": 340,
+          "bytes": 16714
         }
       },
       "source": {
@@ -1359,7 +2573,7 @@
         "format": "WEBP",
         "width": 282,
         "height": 330,
-        "bytes": 18922
+        "bytes": 78068
       },
       "rig": {
         "height": 570,
@@ -1381,26 +2595,119 @@
             0,
             -175
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/heart-body-neutral.webp",
-              "width": 349,
-              "height": 410
+          "bare": {
+            "src": "pets/parts/heart-bare.webp",
+            "width": 349,
+            "height": 410
+          },
+          "back": {
+            "src": "pets/parts/heart-back.webp",
+            "width": 349,
+            "height": 410
+          },
+          "face": {
+            "middle": 173.5,
+            "radius": 176.6,
+            "lens": 56.5,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/heart-lens-left.webp",
+                "x": 7,
+                "y": 158,
+                "w": 175,
+                "h": 132,
+                "width": 175,
+                "height": 132
+              },
+              "lid-left": {
+                "src": "pets/parts/heart-lid-left.webp",
+                "x": 6,
+                "y": 154,
+                "w": 176,
+                "h": 133,
+                "width": 176,
+                "height": 133
+              },
+              "brow-left": {
+                "src": "pets/parts/heart-brow-left.webp",
+                "x": 66,
+                "y": 100,
+                "w": 100,
+                "h": 45,
+                "radius": 148.1,
+                "width": 100,
+                "height": 45
+              },
+              "lens-right": {
+                "src": "pets/parts/heart-lens-right.webp",
+                "x": 178,
+                "y": 159,
+                "w": 167,
+                "h": 130,
+                "width": 167,
+                "height": 130
+              },
+              "lid-right": {
+                "src": "pets/parts/heart-lid-right.webp",
+                "x": 178,
+                "y": 159,
+                "w": 167,
+                "h": 131,
+                "width": 167,
+                "height": 131
+              },
+              "brow-right": {
+                "src": "pets/parts/heart-brow-right.webp",
+                "x": 190,
+                "y": 102,
+                "w": 104,
+                "h": 81,
+                "radius": 154.3,
+                "width": 104,
+                "height": 81
+              },
+              "nose": {
+                "src": "pets/parts/heart-nose.webp",
+                "x": 143,
+                "y": 233,
+                "w": 71,
+                "h": 62,
+                "radius": 127.4,
+                "width": 71,
+                "height": 62
+              },
+              "mouth": {
+                "src": "pets/parts/heart-mouth.webp",
+                "x": 139,
+                "y": 289,
+                "w": 87,
+                "h": 38,
+                "radius": 101.2,
+                "width": 87,
+                "height": 38
+              }
             },
-            "joy": {
-              "src": "pets/parts/heart-body-joy.webp",
-              "width": 349,
-              "height": 410
-            },
-            "sad": {
-              "src": "pets/parts/heart-body-sad.webp",
-              "width": 349,
-              "height": 410
-            },
-            "closed": {
-              "src": "pets/parts/heart-body-closed.webp",
-              "width": 349,
-              "height": 410
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 136.2,
+                "y": 288.0,
+                "w": 91.5,
+                "h": 59.5,
+                "radius": 89.5,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 139.6,
+                "y": 284.3,
+                "w": 84.8,
+                "h": 55.1,
+                "radius": 95.9,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -1433,6 +2740,16 @@
                 61,
                 10
               ],
+              "back": {
+                "src": "pets/parts/heart-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  38.400000000000006
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 96,
               "height": 92
             }
@@ -1452,6 +2769,16 @@
                 36,
                 10
               ],
+              "back": {
+                "src": "pets/parts/heart-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  38.400000000000006
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 94,
               "height": 92
             }
@@ -1497,7 +2824,7 @@
         },
         "visibleWidth": 0.7719,
         "visibleHeight": 1,
-        "bytes": 125762
+        "bytes": 97228
       }
     },
     {
@@ -1539,16 +2866,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/kidney-body-neutral.webp",
-              "width": 296,
-              "height": 329
+          "bare": {
+            "src": "pets/parts/kidney-bare.webp",
+            "width": 296,
+            "height": 329
+          },
+          "back": {
+            "src": "pets/parts/kidney-back.webp",
+            "width": 296,
+            "height": 329
+          },
+          "face": {
+            "middle": 133.0,
+            "radius": 138.0,
+            "lens": 42.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/kidney-lens-left.webp",
+                "x": 0,
+                "y": 110,
+                "w": 122,
+                "h": 97,
+                "width": 122,
+                "height": 97
+              },
+              "lid-left": {
+                "src": "pets/parts/kidney-lid-left.webp",
+                "x": 0,
+                "y": 106,
+                "w": 122,
+                "h": 99,
+                "width": 122,
+                "height": 99
+              },
+              "brow-left": {
+                "src": "pets/parts/kidney-brow-left.webp",
+                "x": 43,
+                "y": 72,
+                "w": 73,
+                "h": 39,
+                "radius": 94.5,
+                "width": 73,
+                "height": 39
+              },
+              "lens-right": {
+                "src": "pets/parts/kidney-lens-right.webp",
+                "x": 118,
+                "y": 109,
+                "w": 141,
+                "h": 98,
+                "width": 141,
+                "height": 98
+              },
+              "lid-right": {
+                "src": "pets/parts/kidney-lid-right.webp",
+                "x": 118,
+                "y": 109,
+                "w": 142,
+                "h": 98,
+                "width": 142,
+                "height": 98
+              },
+              "brow-right": {
+                "src": "pets/parts/kidney-brow-right.webp",
+                "x": 127,
+                "y": 72,
+                "w": 74,
+                "h": 58,
+                "radius": 97.2,
+                "width": 74,
+                "height": 58
+              },
+              "nose": {
+                "src": "pets/parts/kidney-nose.webp",
+                "x": 96,
+                "y": 163,
+                "w": 53,
+                "h": 46,
+                "radius": 88.2,
+                "width": 53,
+                "height": 46
+              },
+              "mouth": {
+                "src": "pets/parts/kidney-mouth.webp",
+                "x": 93,
+                "y": 204,
+                "w": 63,
+                "h": 34,
+                "radius": 96.3,
+                "width": 63,
+                "height": 34
+              }
             },
-            "closed": {
-              "src": "pets/parts/kidney-body-closed.webp",
-              "width": 296,
-              "height": 329
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 89.0,
+                "y": 208.1,
+                "w": 68.0,
+                "h": 44.2,
+                "radius": 93.6,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 91.5,
+                "y": 205.4,
+                "w": 63.0,
+                "h": 41.0,
+                "radius": 94.5,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -1632,6 +3062,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/kidney-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -1653,13 +3093,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/kidney-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.7855,
-        "bytes": 58526
+        "bytes": 85978
       }
     },
     {
@@ -1701,16 +3151,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/lungs-body-neutral.webp",
-              "width": 325,
-              "height": 330
+          "bare": {
+            "src": "pets/parts/lungs-bare.webp",
+            "width": 325,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/lungs-back.webp",
+            "width": 325,
+            "height": 330
+          },
+          "face": {
+            "middle": 162.0,
+            "radius": 153.5,
+            "lens": 47.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/lungs-lens-left.webp",
+                "x": 24,
+                "y": 137,
+                "w": 140,
+                "h": 108,
+                "width": 140,
+                "height": 108
+              },
+              "lid-left": {
+                "src": "pets/parts/lungs-lid-left.webp",
+                "x": 24,
+                "y": 137,
+                "w": 140,
+                "h": 109,
+                "width": 140,
+                "height": 109
+              },
+              "brow-left": {
+                "src": "pets/parts/lungs-brow-left.webp",
+                "x": 70,
+                "y": 96,
+                "w": 95,
+                "h": 56,
+                "radius": 111.6,
+                "width": 95,
+                "height": 56
+              },
+              "lens-right": {
+                "src": "pets/parts/lungs-lens-right.webp",
+                "x": 160,
+                "y": 138,
+                "w": 151,
+                "h": 108,
+                "width": 151,
+                "height": 108
+              },
+              "lid-right": {
+                "src": "pets/parts/lungs-lid-right.webp",
+                "x": 160,
+                "y": 137,
+                "w": 136,
+                "h": 109,
+                "width": 136,
+                "height": 109
+              },
+              "brow-right": {
+                "src": "pets/parts/lungs-brow-right.webp",
+                "x": 171,
+                "y": 95,
+                "w": 86,
+                "h": 41,
+                "radius": 106.2,
+                "width": 86,
+                "height": 41
+              },
+              "nose": {
+                "src": "pets/parts/lungs-nose.webp",
+                "x": 133,
+                "y": 197,
+                "w": 61,
+                "h": 51,
+                "radius": 143.1,
+                "width": 61,
+                "height": 51
+              },
+              "mouth": {
+                "src": "pets/parts/lungs-mouth.webp",
+                "x": 128,
+                "y": 252,
+                "w": 71,
+                "h": 21,
+                "radius": 141.3,
+                "width": 71,
+                "height": 21
+              }
             },
-            "closed": {
-              "src": "pets/parts/lungs-body-closed.webp",
-              "width": 325,
-              "height": 330
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 124.9,
+                "y": 247.4,
+                "w": 76.1,
+                "h": 49.5,
+                "radius": 144.0,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 127.8,
+                "y": 244.3,
+                "w": 70.5,
+                "h": 45.8,
+                "radius": 143.1,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -1794,6 +3347,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/lungs-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  92.80000000000001
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -1815,13 +3378,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/lungs-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  92.80000000000001
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.8855,
-        "bytes": 56122
+        "bytes": 81208
       }
     },
     {
@@ -1863,25 +3436,119 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/monitor-body-neutral.webp",
-              "width": 328,
-              "height": 330
-            },
-            "closed": {
-              "src": "pets/parts/monitor-body-closed.webp",
-              "width": 328,
-              "height": 330
-            }
-          },
           "base": [
             -147,
             145
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/monitor-bare.webp",
+            "width": 328,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/monitor-back.webp",
+            "width": 328,
+            "height": 330
+          },
+          "face": {
+            "middle": 163.5,
+            "radius": 162.5,
+            "lens": 42.5,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/monitor-lens-left.webp",
+                "x": 25,
+                "y": 114,
+                "w": 141,
+                "h": 98,
+                "width": 141,
+                "height": 98
+              },
+              "lid-left": {
+                "src": "pets/parts/monitor-lid-left.webp",
+                "x": 25,
+                "y": 116,
+                "w": 141,
+                "h": 89,
+                "width": 141,
+                "height": 89
+              },
+              "brow-left": {
+                "src": "pets/parts/monitor-brow-left.webp",
+                "x": 79,
+                "y": 77,
+                "w": 76,
+                "h": 36,
+                "radius": 147.2,
+                "width": 76,
+                "height": 36
+              },
+              "lens-right": {
+                "src": "pets/parts/monitor-lens-right.webp",
+                "x": 162,
+                "y": 114,
+                "w": 139,
+                "h": 97,
+                "width": 139,
+                "height": 97
+              },
+              "lid-right": {
+                "src": "pets/parts/monitor-lid-right.webp",
+                "x": 162,
+                "y": 113,
+                "w": 139,
+                "h": 98,
+                "width": 139,
+                "height": 98
+              },
+              "brow-right": {
+                "src": "pets/parts/monitor-brow-right.webp",
+                "x": 174,
+                "y": 77,
+                "w": 77,
+                "h": 36,
+                "radius": 147.2,
+                "width": 77,
+                "height": 36
+              },
+              "nose": {
+                "src": "pets/parts/monitor-nose.webp",
+                "x": 135,
+                "y": 167,
+                "w": 55,
+                "h": 49,
+                "radius": 145.3,
+                "width": 55,
+                "height": 49
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 127.6,
+                "y": 223.0,
+                "w": 68.9,
+                "h": 44.8,
+                "radius": 144.5,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad-light.webp",
+                "x": 130.1,
+                "y": 245.6,
+                "w": 63.8,
+                "h": 41.4,
+                "radius": 144.5,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.42
         },
         "visibleWidth": 0.8468,
-        "bytes": 29768
+        "bytes": 48938
       }
     },
     {
@@ -1923,25 +3590,129 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/stethoscope-body-neutral.webp",
-              "width": 198,
-              "height": 330
-            },
-            "closed": {
-              "src": "pets/parts/stethoscope-body-closed.webp",
-              "width": 198,
-              "height": 330
-            }
-          },
           "base": [
             -57,
             56
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/stethoscope-bare.webp",
+            "width": 198,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/stethoscope-back.webp",
+            "width": 198,
+            "height": 330
+          },
+          "face": {
+            "middle": 98.5,
+            "radius": 97.5,
+            "lens": 28.5,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/stethoscope-lens-left.webp",
+                "x": 22,
+                "y": 192,
+                "w": 78,
+                "h": 66,
+                "width": 78,
+                "height": 66
+              },
+              "lid-left": {
+                "src": "pets/parts/stethoscope-lid-left.webp",
+                "x": 22,
+                "y": 192,
+                "w": 78,
+                "h": 68,
+                "width": 78,
+                "height": 68
+              },
+              "brow-left": {
+                "src": "pets/parts/stethoscope-brow-left.webp",
+                "x": 40,
+                "y": 168,
+                "w": 56,
+                "h": 27,
+                "radius": 77.0,
+                "width": 56,
+                "height": 27
+              },
+              "lens-right": {
+                "src": "pets/parts/stethoscope-lens-right.webp",
+                "x": 96,
+                "y": 189,
+                "w": 81,
+                "h": 70,
+                "width": 81,
+                "height": 70
+              },
+              "lid-right": {
+                "src": "pets/parts/stethoscope-lid-right.webp",
+                "x": 96,
+                "y": 189,
+                "w": 81,
+                "h": 70,
+                "width": 81,
+                "height": 70
+              },
+              "brow-right": {
+                "src": "pets/parts/stethoscope-brow-right.webp",
+                "x": 103,
+                "y": 167,
+                "w": 55,
+                "h": 28,
+                "radius": 76.0,
+                "width": 55,
+                "height": 28
+              },
+              "nose": {
+                "src": "pets/parts/stethoscope-nose.webp",
+                "x": 81,
+                "y": 229,
+                "w": 39,
+                "h": 33,
+                "radius": 86.9,
+                "width": 39,
+                "height": 33
+              },
+              "mouth": {
+                "src": "pets/parts/stethoscope-mouth.webp",
+                "x": 72,
+                "y": 261,
+                "w": 51,
+                "h": 18,
+                "radius": 80.5,
+                "width": 51,
+                "height": 18
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 75.9,
+                "y": 259.9,
+                "w": 46.2,
+                "h": 30.0,
+                "radius": 77.9,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 77.6,
+                "y": 258.0,
+                "w": 42.8,
+                "h": 27.8,
+                "radius": 78.8,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.3
         },
         "visibleWidth": 0.5106,
-        "bytes": 28544
+        "bytes": 42350
       }
     },
     {
@@ -1983,16 +3754,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/stomach-body-neutral.webp",
-              "width": 293,
-              "height": 330
+          "bare": {
+            "src": "pets/parts/stomach-bare.webp",
+            "width": 293,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/stomach-back.webp",
+            "width": 293,
+            "height": 330
+          },
+          "face": {
+            "middle": 180.0,
+            "radius": 128.8,
+            "lens": 40.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/stomach-lens-left.webp",
+                "x": 55,
+                "y": 120,
+                "w": 121,
+                "h": 93,
+                "width": 121,
+                "height": 93
+              },
+              "lid-left": {
+                "src": "pets/parts/stomach-lid-left.webp",
+                "x": 55,
+                "y": 120,
+                "w": 121,
+                "h": 93,
+                "width": 121,
+                "height": 93
+              },
+              "brow-left": {
+                "src": "pets/parts/stomach-brow-left.webp",
+                "x": 101,
+                "y": 83,
+                "w": 67,
+                "h": 36,
+                "radius": 82.2,
+                "width": 67,
+                "height": 36
+              },
+              "lens-right": {
+                "src": "pets/parts/stomach-lens-right.webp",
+                "x": 172,
+                "y": 120,
+                "w": 119,
+                "h": 93,
+                "width": 119,
+                "height": 93
+              },
+              "lid-right": {
+                "src": "pets/parts/stomach-lid-right.webp",
+                "x": 172,
+                "y": 120,
+                "w": 119,
+                "h": 93,
+                "width": 119,
+                "height": 93
+              },
+              "brow-right": {
+                "src": "pets/parts/stomach-brow-right.webp",
+                "x": 180,
+                "y": 84,
+                "w": 69,
+                "h": 35,
+                "radius": 71.8,
+                "width": 69,
+                "height": 35
+              },
+              "nose": {
+                "src": "pets/parts/stomach-nose.webp",
+                "x": 149,
+                "y": 173,
+                "w": 51,
+                "h": 43,
+                "radius": 99.9,
+                "width": 51,
+                "height": 43
+              },
+              "mouth": {
+                "src": "pets/parts/stomach-mouth.webp",
+                "x": 144,
+                "y": 220,
+                "w": 60,
+                "h": 20,
+                "radius": 91.8,
+                "width": 60,
+                "height": 20
+              }
             },
-            "closed": {
-              "src": "pets/parts/stomach-body-closed.webp",
-              "width": 293,
-              "height": 330
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 142.6,
+                "y": 216.9,
+                "w": 64.8,
+                "h": 42.1,
+                "radius": 88.2,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 145.0,
+                "y": 214.2,
+                "w": 60.0,
+                "h": 39.0,
+                "radius": 90.0,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -2075,6 +3949,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/stomach-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -2096,13 +3980,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/stomach-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.7491,
-        "bytes": 52200
+        "bytes": 76902
       }
     },
     {
@@ -2144,16 +4038,119 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/teddy-body-neutral.webp",
-              "width": 328,
-              "height": 310
+          "bare": {
+            "src": "pets/parts/teddy-bare.webp",
+            "width": 328,
+            "height": 310
+          },
+          "back": {
+            "src": "pets/parts/teddy-back.webp",
+            "width": 328,
+            "height": 310
+          },
+          "face": {
+            "middle": 163.5,
+            "radius": 164.3,
+            "lens": 54.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/teddy-lens-left.webp",
+                "x": 5,
+                "y": 95,
+                "w": 161,
+                "h": 125,
+                "width": 161,
+                "height": 125
+              },
+              "lid-left": {
+                "src": "pets/parts/teddy-lid-left.webp",
+                "x": 5,
+                "y": 95,
+                "w": 161,
+                "h": 125,
+                "width": 161,
+                "height": 125
+              },
+              "brow-left": {
+                "src": "pets/parts/teddy-brow-left.webp",
+                "x": 62,
+                "y": 44,
+                "w": 92,
+                "h": 46,
+                "radius": 143.6,
+                "width": 92,
+                "height": 46
+              },
+              "lens-right": {
+                "src": "pets/parts/teddy-lens-right.webp",
+                "x": 162,
+                "y": 95,
+                "w": 161,
+                "h": 125,
+                "width": 161,
+                "height": 125
+              },
+              "lid-right": {
+                "src": "pets/parts/teddy-lid-right.webp",
+                "x": 162,
+                "y": 95,
+                "w": 161,
+                "h": 125,
+                "width": 161,
+                "height": 125
+              },
+              "brow-right": {
+                "src": "pets/parts/teddy-brow-right.webp",
+                "x": 175,
+                "y": 44,
+                "w": 92,
+                "h": 46,
+                "radius": 143.6,
+                "width": 92,
+                "height": 46
+              },
+              "nose": {
+                "src": "pets/parts/teddy-nose.webp",
+                "x": 129,
+                "y": 187,
+                "w": 68,
+                "h": 59,
+                "radius": 127.4,
+                "width": 68,
+                "height": 59
+              },
+              "mouth": {
+                "src": "pets/parts/teddy-mouth.webp",
+                "x": 127,
+                "y": 268,
+                "w": 75,
+                "h": 20,
+                "radius": 84.2,
+                "width": 75,
+                "height": 20
+              }
             },
-            "closed": {
-              "src": "pets/parts/teddy-body-closed.webp",
-              "width": 328,
-              "height": 310
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 121.3,
+                "y": 253.9,
+                "w": 87.5,
+                "h": 56.9,
+                "radius": 72.5,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 124.5,
+                "y": 250.3,
+                "w": 81.0,
+                "h": 52.6,
+                "radius": 82.4,
+                "width": 200,
+                "height": 130
+              }
             }
           }
         },
@@ -2235,6 +4232,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/teddy-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -2256,13 +4263,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/teddy-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.928,
-        "bytes": 56744
+        "bytes": 79280
       }
     },
     {
@@ -2304,25 +4321,129 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/thyroid-body-neutral.webp",
-              "width": 304,
-              "height": 330
-            },
-            "closed": {
-              "src": "pets/parts/thyroid-body-closed.webp",
-              "width": 304,
-              "height": 330
-            }
-          },
           "base": [
             -50,
             48
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/thyroid-bare.webp",
+            "width": 304,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/thyroid-back.webp",
+            "width": 304,
+            "height": 330
+          },
+          "face": {
+            "middle": 151.5,
+            "radius": 145.5,
+            "lens": 43.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/thyroid-lens-left.webp",
+                "x": 29,
+                "y": 114,
+                "w": 124,
+                "h": 99,
+                "width": 124,
+                "height": 99
+              },
+              "lid-left": {
+                "src": "pets/parts/thyroid-lid-left.webp",
+                "x": 29,
+                "y": 115,
+                "w": 124,
+                "h": 99,
+                "width": 124,
+                "height": 99
+              },
+              "brow-left": {
+                "src": "pets/parts/thyroid-brow-left.webp",
+                "x": 56,
+                "y": 74,
+                "w": 85,
+                "h": 39,
+                "radius": 134.6,
+                "width": 85,
+                "height": 39
+              },
+              "lens-right": {
+                "src": "pets/parts/thyroid-lens-right.webp",
+                "x": 149,
+                "y": 113,
+                "w": 126,
+                "h": 101,
+                "width": 126,
+                "height": 101
+              },
+              "lid-right": {
+                "src": "pets/parts/thyroid-lid-right.webp",
+                "x": 149,
+                "y": 113,
+                "w": 126,
+                "h": 101,
+                "width": 126,
+                "height": 101
+              },
+              "brow-right": {
+                "src": "pets/parts/thyroid-brow-right.webp",
+                "x": 163,
+                "y": 74,
+                "w": 85,
+                "h": 39,
+                "radius": 134.6,
+                "width": 85,
+                "height": 39
+              },
+              "nose": {
+                "src": "pets/parts/thyroid-nose.webp",
+                "x": 124,
+                "y": 169,
+                "w": 55,
+                "h": 48,
+                "radius": 121.0,
+                "width": 55,
+                "height": 48
+              },
+              "mouth": {
+                "src": "pets/parts/thyroid-mouth.webp",
+                "x": 120,
+                "y": 215,
+                "w": 64,
+                "h": 30,
+                "radius": 103.0,
+                "width": 64,
+                "height": 30
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 116.2,
+                "y": 218.8,
+                "w": 69.7,
+                "h": 45.3,
+                "radius": 94.0,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 118.8,
+                "y": 215.9,
+                "w": 64.5,
+                "h": 41.9,
+                "radius": 97.7,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.6
         },
         "visibleWidth": 0.783,
-        "bytes": 33924
+        "bytes": 52950
       }
     },
     {
@@ -2364,18 +4485,122 @@
             0,
             -164
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/uterus-body-neutral.webp",
-              "width": 330,
-              "height": 227
+          "bare": {
+            "src": "pets/parts/uterus-bare.webp",
+            "width": 330,
+            "height": 227
+          },
+          "back": {
+            "src": "pets/parts/uterus-back.webp",
+            "width": 330,
+            "height": 227
+          },
+          "face": {
+            "middle": 164.5,
+            "radius": 163.5,
+            "lens": 32.5,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/uterus-lens-left.webp",
+                "x": 68,
+                "y": 51,
+                "w": 98,
+                "h": 75,
+                "width": 98,
+                "height": 75
+              },
+              "lid-left": {
+                "src": "pets/parts/uterus-lid-left.webp",
+                "x": 68,
+                "y": 51,
+                "w": 98,
+                "h": 75,
+                "width": 98,
+                "height": 75
+              },
+              "brow-left": {
+                "src": "pets/parts/uterus-brow-left.webp",
+                "x": 104,
+                "y": 20,
+                "w": 56,
+                "h": 29,
+                "radius": 137.2,
+                "width": 56,
+                "height": 29
+              },
+              "lens-right": {
+                "src": "pets/parts/uterus-lens-right.webp",
+                "x": 162,
+                "y": 51,
+                "w": 100,
+                "h": 75,
+                "width": 100,
+                "height": 75
+              },
+              "lid-right": {
+                "src": "pets/parts/uterus-lid-right.webp",
+                "x": 162,
+                "y": 51,
+                "w": 100,
+                "h": 75,
+                "width": 100,
+                "height": 75
+              },
+              "brow-right": {
+                "src": "pets/parts/uterus-brow-right.webp",
+                "x": 170,
+                "y": 19,
+                "w": 58,
+                "h": 32,
+                "radius": 138.2,
+                "width": 58,
+                "height": 32
+              },
+              "nose": {
+                "src": "pets/parts/uterus-nose.webp",
+                "x": 142,
+                "y": 93,
+                "w": 43,
+                "h": 36,
+                "radius": 137.2,
+                "width": 43,
+                "height": 36
+              },
+              "mouth": {
+                "src": "pets/parts/uterus-mouth.webp",
+                "x": 136,
+                "y": 130,
+                "w": 56,
+                "h": 18,
+                "radius": 49.1,
+                "width": 56,
+                "height": 18
+              }
             },
-            "closed": {
-              "src": "pets/parts/uterus-body-closed.webp",
-              "width": 330,
-              "height": 227
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 137.7,
+                "y": 127.5,
+                "w": 52.6,
+                "h": 34.2,
+                "radius": 43.6,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 139.6,
+                "y": 125.4,
+                "w": 48.8,
+                "h": 31.7,
+                "radius": 46.4,
+                "width": 200,
+                "height": 130
+              }
             }
-          }
+          },
+          "flat": 0.7
         },
         "tube": {
           "root": 56,
@@ -2405,6 +4630,16 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/uterus-heel-left.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
@@ -2426,13 +4661,23 @@
               ],
               "scale": 0.625,
               "over": true,
+              "back": {
+                "src": "pets/parts/uterus-heel-right.webp",
+                "ankle": [
+                  99.2,
+                  41.6
+                ],
+                "scale": 0.625,
+                "width": 198,
+                "height": 170
+              },
               "width": 198,
               "height": 170
             }
           }
         },
         "visibleWidth": 0.9412,
-        "bytes": 37420
+        "bytes": 60546
       }
     },
     {
@@ -2474,25 +4719,128 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/virus-body-neutral.webp",
-              "width": 329,
-              "height": 327
-            },
-            "closed": {
-              "src": "pets/parts/virus-body-closed.webp",
-              "width": 329,
-              "height": 327
-            }
-          },
           "base": [
             -50,
             42
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/virus-bare.webp",
+            "width": 329,
+            "height": 327
+          },
+          "back": {
+            "src": "pets/parts/virus-back.webp",
+            "width": 329,
+            "height": 327
+          },
+          "face": {
+            "middle": 163.0,
+            "radius": 152.4,
+            "lens": 46.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/virus-lens-left.webp",
+                "x": 15,
+                "y": 107,
+                "w": 149,
+                "h": 107,
+                "width": 149,
+                "height": 107
+              },
+              "lid-left": {
+                "src": "pets/parts/virus-lid-left.webp",
+                "x": 15,
+                "y": 107,
+                "w": 149,
+                "h": 106,
+                "width": 149,
+                "height": 106
+              },
+              "brow-left": {
+                "src": "pets/parts/virus-brow-left.webp",
+                "x": 81,
+                "y": 65,
+                "w": 73,
+                "h": 38,
+                "radius": 85.3,
+                "width": 73,
+                "height": 38
+              },
+              "lens-right": {
+                "src": "pets/parts/virus-lens-right.webp",
+                "x": 160,
+                "y": 107,
+                "w": 142,
+                "h": 107,
+                "width": 142,
+                "height": 107
+              },
+              "lid-right": {
+                "src": "pets/parts/virus-lid-right.webp",
+                "x": 160,
+                "y": 108,
+                "w": 142,
+                "h": 106,
+                "width": 142,
+                "height": 106
+              },
+              "brow-right": {
+                "src": "pets/parts/virus-brow-right.webp",
+                "x": 171,
+                "y": 65,
+                "w": 75,
+                "h": 38,
+                "radius": 86.3,
+                "width": 75,
+                "height": 38
+              },
+              "nose": {
+                "src": "pets/parts/virus-nose.webp",
+                "x": 133,
+                "y": 167,
+                "w": 59,
+                "h": 50,
+                "radius": 92.7,
+                "width": 59,
+                "height": 50
+              },
+              "mouth": {
+                "src": "pets/parts/virus-mouth.webp",
+                "x": 130,
+                "y": 219,
+                "w": 70,
+                "h": 25,
+                "radius": 98.1,
+                "width": 70,
+                "height": 25
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 125.7,
+                "y": 217.7,
+                "w": 74.5,
+                "h": 48.4,
+                "radius": 68.4,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 128.5,
+                "y": 214.7,
+                "w": 69.0,
+                "h": 44.8,
+                "radius": 69.3,
+                "width": 200,
+                "height": 130
+              }
+            }
+          }
         },
         "visibleWidth": 0.8547,
-        "bytes": 51132
+        "bytes": 72132
       }
     },
     {
@@ -2527,25 +4875,119 @@
             0,
             0
           ],
-          "faces": {
-            "neutral": {
-              "src": "pets/parts/whiteboard-body-neutral.webp",
-              "width": 305,
-              "height": 330
-            },
-            "closed": {
-              "src": "pets/parts/whiteboard-body-closed.webp",
-              "width": 305,
-              "height": 330
-            }
-          },
           "base": [
             -133,
             -111
-          ]
+          ],
+          "bare": {
+            "src": "pets/parts/whiteboard-bare.webp",
+            "width": 305,
+            "height": 330
+          },
+          "back": {
+            "src": "pets/parts/whiteboard-back.webp",
+            "width": 305,
+            "height": 330
+          },
+          "face": {
+            "middle": 152.0,
+            "radius": 150.0,
+            "lens": 33.0,
+            "parts": {
+              "lens-left": {
+                "src": "pets/parts/whiteboard-lens-left.webp",
+                "x": 68,
+                "y": 47,
+                "w": 96,
+                "h": 79,
+                "width": 96,
+                "height": 79
+              },
+              "lid-left": {
+                "src": "pets/parts/whiteboard-lid-left.webp",
+                "x": 68,
+                "y": 47,
+                "w": 96,
+                "h": 79,
+                "width": 96,
+                "height": 79
+              },
+              "brow-left": {
+                "src": "pets/parts/whiteboard-brow-left.webp",
+                "x": 92,
+                "y": 17,
+                "w": 61,
+                "h": 31,
+                "radius": 135.9,
+                "width": 61,
+                "height": 31
+              },
+              "lens-right": {
+                "src": "pets/parts/whiteboard-lens-right.webp",
+                "x": 160,
+                "y": 47,
+                "w": 87,
+                "h": 75,
+                "width": 87,
+                "height": 75
+              },
+              "lid-right": {
+                "src": "pets/parts/whiteboard-lid-right.webp",
+                "x": 160,
+                "y": 47,
+                "w": 87,
+                "h": 75,
+                "width": 87,
+                "height": 75
+              },
+              "brow-right": {
+                "src": "pets/parts/whiteboard-brow-right.webp",
+                "x": 166,
+                "y": 17,
+                "w": 61,
+                "h": 29,
+                "radius": 135.9,
+                "width": 61,
+                "height": 29
+              },
+              "nose": {
+                "src": "pets/parts/whiteboard-nose.webp",
+                "x": 143,
+                "y": 90,
+                "w": 43,
+                "h": 38,
+                "radius": 134.1,
+                "width": 43,
+                "height": 38
+              }
+            },
+            "mouths": {
+              "joy": {
+                "src": "pets/parts/mouth-joy.webp",
+                "x": 137.3,
+                "y": 129.3,
+                "w": 53.5,
+                "h": 34.7,
+                "radius": 133.2,
+                "width": 200,
+                "height": 130
+              },
+              "sad": {
+                "src": "pets/parts/mouth-sad.webp",
+                "x": 139.2,
+                "y": 127.1,
+                "w": 49.5,
+                "h": 32.2,
+                "radius": 133.2,
+                "width": 200,
+                "height": 130
+              }
+            }
+          },
+          "flat": 0.14
         },
         "visibleWidth": 0.7872,
-        "bytes": 34574
+        "bytes": 46210
       }
     }
   ]

@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "kidney-body-neutral"
+    "bare": {
+      "src": "kidney-bare"
+    },
+    "back": {
+      "src": "kidney-back"
+    },
+    "face": {
+      "middle": 133.0,
+      "radius": 138.0,
+      "lens": 42.0,
+      "parts": {
+        "lens-left": {
+          "src": "kidney-lens-left",
+          "x": 0,
+          "y": 110,
+          "w": 122,
+          "h": 97
+        },
+        "lid-left": {
+          "src": "kidney-lid-left",
+          "x": 0,
+          "y": 106,
+          "w": 122,
+          "h": 99
+        },
+        "brow-left": {
+          "src": "kidney-brow-left",
+          "x": 43,
+          "y": 72,
+          "w": 73,
+          "h": 39,
+          "radius": 94.5
+        },
+        "lens-right": {
+          "src": "kidney-lens-right",
+          "x": 118,
+          "y": 109,
+          "w": 141,
+          "h": 98
+        },
+        "lid-right": {
+          "src": "kidney-lid-right",
+          "x": 118,
+          "y": 109,
+          "w": 142,
+          "h": 98
+        },
+        "brow-right": {
+          "src": "kidney-brow-right",
+          "x": 127,
+          "y": 72,
+          "w": 74,
+          "h": 58,
+          "radius": 97.2
+        },
+        "nose": {
+          "src": "kidney-nose",
+          "x": 96,
+          "y": 163,
+          "w": 53,
+          "h": 46,
+          "radius": 88.2
+        },
+        "mouth": {
+          "src": "kidney-mouth",
+          "x": 93,
+          "y": 204,
+          "w": 63,
+          "h": 34,
+          "radius": 96.3
+        }
       },
-      "closed": {
-        "src": "kidney-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 89.0,
+          "y": 208.1,
+          "w": 68.0,
+          "h": 44.2,
+          "radius": 93.6
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 91.5,
+          "y": 205.4,
+          "w": 63.0,
+          "h": 41.0,
+          "radius": 94.5
+        }
       }
     }
   },
@@ -92,7 +175,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "kidney-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -111,7 +202,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "kidney-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

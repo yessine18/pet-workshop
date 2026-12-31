@@ -12,7 +12,8 @@ function press(buttons, active) {
   for (const button of buttons) button.setAttribute("aria-pressed", String(button === active));
 }
 
-const pet = new PetController(element);
+const pet = new PetController(element, { depth: 130, autonomous: false });
+pet.autonomous.configure({ walkHeight: [0, 60] });
 const center = () => (pet.bounds.min + pet.bounds.max) / 2;
 
 // ---- Actions ----------------------------------------------------------------
@@ -20,6 +21,8 @@ const center = () => (pet.bounds.min + pet.bounds.max) / 2;
 const actions = {
   "walk-left": ["walk", () => pet.walk("left")],
   "walk-right": ["walk", () => pet.walk("right")],
+  "walk-up": ["walk", () => pet.walk("up")],
+  "walk-down": ["walk", () => pet.walk("down")],
   idle: ["idle", () => pet.stop()],
   jump: ["jump", () => pet.jump()],
   shake: ["shake", () => pet.shake()],
@@ -31,7 +34,7 @@ const actions = {
   sit: ["sit", () => pet.sit()],
   sleep: ["sleep", () => pet.sleep()],
   wake: [null, () => pet.wake()],
-  reset: [null, () => pet.reset(center())],
+  reset: [null, () => pet.reset(center(), 0)],
 };
 
 document.querySelector(".panel").addEventListener("click", (event) => {
@@ -47,12 +50,21 @@ document.querySelector(".panel").addEventListener("click", (event) => {
   run();
 });
 
+const views = [...document.querySelectorAll("[data-view]")];
+function view(name) {
+  pet.setView(name);
+  press(views, views.find((button) => button.dataset.view === name));
+}
+for (const button of views) button.addEventListener("click", () => view(button.dataset.view));
+view("auto");
+
 // ---- Pose editor ----------------------------------------------------------------
 
 const arm = (side, label) => [
   [`${label} upper arm`, -40, 180, 34, `${side}Arm`, 0],
   [`${label} forearm`, -60, 200, 4, `${side}Arm`, 1],
   [`${label} wrist`, -60, 60, 0, `${side}Arm`, 2],
+  [`${label} arm forwards`, -60, 90, 0, `${side}Arm`, 3],
 ];
 const foot = (side, label) => [
   [`${label} foot sideways`, -16, 16, 0, `${side}Foot`, 0],
@@ -61,6 +73,8 @@ const foot = (side, label) => [
 ];
 const poseSliders = [
   ...arm("left", "Left"), ...arm("right", "Right"), ...foot("left", "Left"), ...foot("right", "Right"),
+  ["Turn (0 front, 180 back)", -180, 180, 14, "view"],
+  ["Look aside", -45, 45, 0, "look"],
   ["Head tilt", -25, 25, 0, "head"],
   ["Body tilt", -25, 25, 0, "body", "tilt"],
   ["Body height", -25, 10, 0, "body", "y"],
@@ -104,6 +118,7 @@ function showPose() {
   if (!pet.canEnter("pose")) say(pet.state === "sleep" ? "Asleep: wake the pet first." : `Wait until "${pet.state}" is over.`);
   else {
     say("");
+    view("auto"); // the pose has its own
     pet.pose(readEditor());
   }
 }
@@ -130,6 +145,7 @@ function showAbilities() {
   const rig = pet.pet.rig;
   const has = (part) => Boolean(rig) && (/Arm|Hand/.test(part) ? rig.arms : /Foot/.test(part) ? rig.legs : part === "head" ? rig.body.neck : true);
   for (const { row, part } of [...poseSliders, ...poseChoices]) row.hidden = !has(part);
+  for (const button of views) button.disabled = !rig;
   $("#poser-hint").textContent = rig
     ? "Move a slider and the pet takes that position."
     : "This is one flat picture, so it cannot be posed.";
@@ -202,7 +218,7 @@ function updateDebug() {
   const values = {
     state: pet.state,
     direction: pet.direction,
-    position: `${Math.round(pet.position)} of ${Math.round(pet.bounds.max)} px`,
+    position: `${Math.round(pet.position)} of ${Math.round(pet.bounds.max)} px, ${Math.round(pet.positionY)} px back`,
     animation: pet.animation,
     autonomous: pet.autonomous.status,
     asset: asset ? asset.src.split("/").pop() : "none",

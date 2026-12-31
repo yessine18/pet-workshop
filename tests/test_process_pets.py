@@ -14,7 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import process_pets  # noqa: E402
@@ -198,6 +198,49 @@ class PipelineTest(unittest.TestCase):
         (rigs / "parts" / "arm.png").unlink()
         self.assertEqual(self.run_pipeline("--rigs", str(rigs))[0], 1)
         self.assertIn("missing image", self.log)
+
+    def test_painted_shadow_is_removed(self):
+        clear = blob(box=(150, 40, 250, 250))
+        shadow = Image.new("RGBA", clear.size)
+        ImageDraw.Draw(shadow).ellipse((60, 225, 340, 275), fill=(20, 24, 30, 90))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(6))
+        shadow.alpha_composite(clear)
+        shadow.save(self.raw / "clear.png")
+        white = Image.new("RGBA", clear.size, (255, 255, 255, 255))
+        white.alpha_composite(shadow)
+        white.convert("RGB").save(self.raw / "white.png")
+        clear.save(self.raw / "none.png")
+        half = Image.new("RGBA", clear.size)  # a dark, see-through character is no shadow
+        ImageDraw.Draw(half).ellipse((150, 40, 250, 250), fill=(30, 30, 34, 120))
+        half.save(self.raw / "ghost.png")
+        self.run_pipeline("--lossless", "--padding", "0")
+        for name in ("clear", "white", "none", "ghost"):
+            image = self.output(name)
+            self.assertAlmostEqual(image.width, 101, delta=5, msg=name)
+            self.assertAlmostEqual(image.height, 211, delta=5, msg=name)
+        self.assertEqual(self.log.count("painted shadow removed"), 2)
+        self.run_pipeline("--shadows", "keep", "--padding", "0")
+        self.assertGreater(self.output("clear").width, 200)
+
+    def test_animated_images_keep_moving(self):
+        frames = [blob(box=(100 + 20 * i, 50, 200 + 20 * i, 250)) for i in range(4)]
+        frames[0].save(self.raw / "one.webp", save_all=True, append_images=frames[1:], duration=80, lossless=True)
+        frames[0].save(self.raw / "two.gif", save_all=True, append_images=frames[1:], duration=120, disposal=2)
+        frames[0].save(self.raw / "three.png", save_all=True, append_images=frames[1:], duration=50)
+        code, pets = self.run_pipeline("--padding", "10")
+        self.assertEqual(code, 0, self.log)
+        for name in ("one", "two", "three"):
+            moving = pets[name]["animated"]
+            with Image.open(self.dist / moving["src"]) as image:
+                self.assertEqual((image.n_frames, moving["frames"]), (4, 4), name)
+                self.assertEqual(image.size, (pets[name]["width"], pets[name]["height"]))
+                lefts = []
+                for index in range(4):
+                    image.seek(index)
+                    lefts.append(process_pets.content_box(image.convert("RGBA"))[0])
+                self.assertEqual(lefts, [10, 30, 50, 70], name)  # one shared crop: it moves as drawn
+            with Image.open(self.dist / pets[name]["src"]) as still:
+                self.assertEqual(getattr(still, "n_frames", 1), 1)
 
     def test_output_inside_input_is_refused(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):

@@ -41,7 +41,7 @@ dist/                   what you ship
   pet-controller.js     state machine, movement, autonomous mode
   pet-rig.js            puppet skeleton and its movements
 rigs/                   puppet definitions and cut-out parts
-scripts/                process_pets.py, serve.py, build_rigs.py, build_avatar.py, sculpt.py, cut_rig_parts.py
+scripts/                process_pets.py, serve.py, build_rigs.py, build_avatar.py, split_faces.py, reshape_heart.py, sculpt.py, cut_rig_parts.py
 sandbox/                test page
 examples/               vanilla, React, Next.js, Vue
 tests/                  pipeline and browser tests
@@ -49,11 +49,13 @@ tests/                  pipeline and browser tests
 
 ## Adding a pet
 
-1. Put a PNG, JPEG or WebP in `raw/`. The file name becomes the id: `Red Panda.png` is `red-panda`.
+1. Put a PNG, JPEG, WebP or GIF in `raw/`. The file name becomes the id: `Red Panda.png` is `red-panda`.
 2. Run `python scripts/process_pets.py`.
 3. Reload the sandbox.
 
 **Sprites for a state.** `cat-sleep.png` next to `cat.png` is shown whenever the cat sleeps, instead of becoming a second pet. This works for every state name: `cat-jump`, `cat-happy` and so on. A pet and its variants share one scale and ground line. If their source images have the same dimensions, their alignment is kept exactly; otherwise they are aligned bottom-center.
+
+**Animated images** (GIF, APNG, animated WebP) keep moving. A still first frame takes over while the pet is paused, the page is hidden or reduced motion is on.
 
 **Per-pet settings** go in `raw/pets.config.json`, keyed by id. All are optional:
 
@@ -65,7 +67,7 @@ tests/                  pipeline and browser tests
 
 - `name`: label and image alt text.
 - `facing`: the way the artwork looks, `right` (default) or `left`. Use `front` for art that must never be mirrored, such as text.
-- `shadow`: `false` when the artwork already contains a shadow.
+- `shadow`: `false` for no live shadow. A soft shadow painted under the character is removed by the pipeline, so the live one can stay on the ground during a jump. With `--shadows keep`, set this to `false`.
 
 ## Image pipeline
 
@@ -84,6 +86,7 @@ python scripts/process_pets.py --lossless --padding 20
 | `--background` | auto | `auto` cuts out opaque images only, `remove` always, `keep` never |
 | `--bg-method` | auto | `flat` for plain backdrops, `rembg` for any, `auto` tries flat first |
 | `--bg-tolerance` | 32 | how far a color may be from the backdrop and still count as background |
+| `--shadows` | remove | `remove` takes out a ground shadow painted into the artwork, `keep` leaves it |
 | `--input`, `--output` | `raw/`, `dist/` | folders |
 | `--prune` | off | remove pets whose original is gone, and unused puppet parts |
 
@@ -125,8 +128,8 @@ Commands return a promise that never rejects: `true` if the action ran to its en
 
 | Command | Effect |
 |---|---|
-| `walkTo(x)` | walk to `x` px, limited to the container |
-| `walk("left" \| "right")` | walk to that edge; without an argument, straight ahead |
+| `walkTo(x, y?)` | walk to `x` px, and `y` px above the ground line (further back on the floor), limited to the container |
+| `walk("left" \| "right" \| "up" \| "down")` | walk to that edge; without an argument, straight ahead |
 | `jump()` `shake()` `happy()` `fall()` | play once, then idle |
 | `sleep()` / `wake()` | sleep until woken |
 | `stop()` | end a walk, shake or happy early |
@@ -137,21 +140,22 @@ These act at once and return nothing:
 | Method | Effect |
 |---|---|
 | `setDirection("left" \| "right")` | turn, in any state, without interrupting it |
-| `setPosition(x)` | move without walking |
-| `reset(x?)` | force idle, whatever is happening |
+| `setPosition(x, y?)` | move without walking |
+| `setView(view)` | see a puppet from the `"front"`, `"side"`, `"back"` or 0–180 degrees; `"auto"` lets it decide. It always turns to where it walks |
+| `reset(x?, y?)` | force idle, whatever is happening |
 | `setSpeed(px/s)` `setSize(px)` `setIntensity(0–2)` `setDuration(×)` | live settings |
 | `pause()` / `resume()` | freeze and continue everything |
 | `destroy()` | remove timers, listeners, observers and added elements |
 
 `setPet(entry)` switches character. It resolves once the new images are ready and rejects if one cannot be loaded.
 
-Read-only: `state`, `direction`, `position`, `bounds`, `speed`, `animation`, `pet`, `paused`, `prefersReducedMotion`, `can(state)` (has the limbs for it), `canEnter(state)` (and may do it right now), and `ready`, a promise for the first image.
+Read-only: `state`, `direction`, `position`, `positionY`, `bounds` (`min`, `max`, `maxY`), `speed`, `animation`, `pet`, `paused`, `prefersReducedMotion`, `can(state)` (has the limbs for it), `canEnter(state)` (and may do it right now), and `ready`, a promise for the first image.
 
-Position is the left edge of the visible character, measured from the container's left edge.
+`position` is the left edge of the visible character, measured from the container's left edge. `positionY` is its height above the ground line. Once a pet has walked up or down, its `z-index` follows, so pets in front cover pets further back. Pets keep their size at any distance.
 
 ### Constructor options
 
-`pet`, `container` (default: parent element), `position`, `direction`, `speed` (120), `size`, `intensity`, `duration`, `autonomous`, `random`, and `reducedMotion`: `"auto"` follows the system, `"always"` or `"never"` override it.
+`pet`, `container` (default: parent element), `position`, `positionY`, `depth` (how far up it may walk in px; default: as far as the container has room, 0 for a flat line), `direction`, `speed` (120), `size`, `intensity`, `duration`, `autonomous`, `random`, and `reducedMotion`: `"auto"` follows the system, `"always"` or `"never"` override it.
 
 ### Events
 
@@ -179,7 +183,7 @@ Set these on `.pet`: `--pet-size`, `--pet-intensity`, `--pet-duration`, `--pet-t
 
 ## Puppets
 
-Every character is a puppet whose parts move separately. Limbs are only there where they suit the character:
+Every character is a puppet whose parts move separately. It turns to where it walks, shows its back when walking away, and has a neutral, happy, sad and closed-eyed face. Limbs are only there where they suit the character:
 
 | Limbs | Pets |
 |---|---|
@@ -228,12 +232,14 @@ await pet.play([
 
 | Part | Value |
 |---|---|
-| `leftArm`, `rightArm` | `[upper arm, forearm, wrist]` in degrees: 0 hangs down, 90 points outwards, 180 points up. The wrist is relative to the forearm. |
+| `leftArm`, `rightArm` | `[upper arm, forearm, wrist, forwards]` in degrees: 0 hangs down, 90 points outwards, 180 points up. The wrist is relative to the forearm. `forwards` swings the arm ahead and shows when seen from the side. |
 | `leftFoot`, `rightFoot` | `[sideways, height, turn]` from the standing position, in % of the pet's height and degrees. Knees bend by themselves. |
 | `body` | `{ x, y, tilt, squash }`, in % of height and degrees |
 | `head` | degrees; only Avatar has a neck, others ignore it |
 | `leftHand`, `rightHand` | `"fist"`, `"open"` or `"palm"` |
-| `face` | `"neutral"`, `"closed"`; Heart also has `"joy"` and `"sad"` |
+| `view` | degrees the pet is turned: 0 front, 90 side, 180 back; 14 when standing |
+| `look` | degrees the face turns further than the body |
+| `face` | `"neutral"`, `"joy"`, `"sad"` or `"closed"` |
 | `seat` | 0 (standing) to 1 (sitting on the stool, which appears by itself) |
 | `turn` | 0 (legs to the front) to 1 (legs sideways, as when walking) |
 | `knees`, `legsInFront` | 0 (straight) to 1 (bent); draw legs over the body |
@@ -245,11 +251,13 @@ The easiest way to find a pose is the sandbox's **Pose editor**: move the slider
 ### Changing or adding puppets
 
 - Built-in movements are the `MOVES` in `dist/pet-rig.js`: each is a function from time to a pose, shared by all puppets.
-- **To give a new pet limbs**, add it to `PETS` in `scripts/build_rigs.py`, then run that script and `process_pets.py`. It finds the shoulders and hips from the outline. `"arms": False` and `"legs": False` leave limbs off; to change which pets have them, edit those and run `process_pets.py --prune` afterwards. `hand`, `foot` and `look` choose the design; the shapes are modelled in `scripts/sculpt.py` (`python scripts/sculpt.py sheet.png` draws them all). Other settings adjust colors, thickness and positions. A pet without a `-sleep` picture also needs its eye positions in `LIDS`.
+- **To give a new pet limbs**, add it to `PETS` in `scripts/build_rigs.py`, then run that script, `split_faces.py` and `process_pets.py`. It finds the shoulders and hips from the outline. `"arms": False` and `"legs": False` leave limbs off; to change which pets have them, edit those, then run `split_faces.py` and `process_pets.py --prune`. `hand`, `foot` and `look` choose the design; the shapes are modelled in `scripts/sculpt.py` (`python scripts/sculpt.py sheet.png` draws them all). Other settings adjust colors, thickness and positions. A pet without a `-sleep` picture also needs its eye positions in `LIDS`.
 - `rigs/<pet id>.json` places the joints, in pixels from the point on the ground below the pet, and names the images in `rigs/parts/`. A pet becomes a puppet as soon as that file exists and the pipeline has run. `build_rigs.py` overwrites the files of the pets it lists; `avatar.json` comes from `build_avatar.py`; `heart.json` and `chrono.json` are edited by hand.
+- `scripts/split_faces.py` lifts glasses, eyes, brows, nose and mouth off each face so they can move, and makes the happy and sad mouths and the back view. Each pet needs a line in its `FACES`. **Always run it after `build_rigs.py` or `build_avatar.py`:** those write faces in one piece, which the animation cannot use.
+- `scripts/reshape_heart.py` gives Heart its point. The artwork had a knob there; the original pictures are in `rigs/source/`.
 - `scripts/build_avatar.py` makes Avatar's body from the portrait: it paints the lower jacket and places everything else.
 - `scripts/cut_rig_parts.py` cut the shoes, bodies and faces of Heart and Chrono out of the artwork in `raw/` and `rigs/source/`. The latter holds heart pictures that are not pets themselves.
-- <http://localhost:8420/tests/filmstrip.html?pet=chrono> shows every movement frame by frame. Add `&moves=walk,sit&size=230` to look closer, or use `?pet=all&moves=wave` to compare every pet.
+- <http://localhost:8420/tests/filmstrip.html?pet=chrono> shows every movement frame by frame. Add `&moves=walk,sit&size=230` to look closer, or use `?pet=all&moves=wave` to compare every pet. `up`, `down`, `view:90` and `face:sad` work there too.
 
 ## Autonomous mode
 
@@ -267,6 +275,7 @@ pet.autonomous.status; // "off", "running" or "paused"
 | `weights` | idle 3, look 3, walk 4, shake 1, jump 1, happy 0.5, wave 1, dance 0.5 | relative likelihood; 0 disables |
 | `idleDelay` | [1200, 4000] | ms between actions |
 | `walkDistance` | [60, 280] | px per stroll |
+| `walkHeight` | [0, 0] | px up or down per stroll; raise it to let the pet roam the floor |
 | `sleepAfter` | 45000 | ms without a manual command before sleeping; `Infinity` for never |
 | `sleepDuration` | [8000, 16000] | ms asleep |
 | `manualHold` | 3000 | extra quiet ms after a manual command |
@@ -311,9 +320,8 @@ The browser tests drive a headless Chrome or Edge. All but the `sandbox` group r
 
 ## Known limitations
 
-- Only Heart has happy and sad faces. The others keep their usual expression, apart from closing their eyes.
-- Puppets are drawn from the front. They cannot turn to a side or back view.
-- Pets travel horizontally only.
-- A shadow painted into the artwork moves with the pet when it jumps.
-- Needs a browser with individual CSS transforms: Chrome or Edge 104+, Safari 14.1+, Firefox 72+.
-- Animated source images use their first frame.
+- Side views are made from the front artwork: the face slides around the body and the outline narrows. Seen exactly from the side (90°), flat pets such as Cards and Chrono become thin, and round ones have no true profile.
+- Back views are generated from the front, so they show no details the artwork does not have.
+- An image you add yourself starts out flat: it is mirrored to turn, and has only the expressions you supply as `name-happy`, `name-sleep` and so on.
+- Shadow removal looks for a soft, colorless shadow below the character. A hard or colored one stays.
+- Needs Chrome or Edge 85+, Safari 15+ or Firefox 90+. These versions follow from the features used; only current Chrome was tested. Before `@property` support (Safari 16.4, Firefox 128), flat pets turn at once instead of smoothly.

@@ -35,6 +35,8 @@
         <div class="actions" id="actions">
           <button type="button" data-action="walk-left">Walk left</button>
           <button type="button" data-action="walk-right">Walk right</button>
+          <button type="button" data-action="walk-up">Walk away</button>
+          <button type="button" data-action="walk-down">Walk closer</button>
           <button type="button" data-action="idle">Idle</button>
           <button type="button" data-action="jump">Jump</button>
           <button type="button" data-action="shake">Shake</button>
@@ -46,6 +48,12 @@
           <button type="button" data-action="sit">Sit</button>
           <button type="button" data-action="sleep">Sleep</button>
           <button type="button" data-action="wake">Wake up</button>
+        </div>
+        <div class="views" id="views" role="group" aria-label="Seen from">
+          <button type="button" data-view="auto">Auto view</button>
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="side">Side</button>
+          <button type="button" data-view="back">Back</button>
         </div>
         <button type="button" class="wide" data-action="reset">Reset position</button>
       </section>

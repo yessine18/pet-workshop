@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "bone-body-neutral"
+    "bare": {
+      "src": "bone-bare"
+    },
+    "back": {
+      "src": "bone-back"
+    },
+    "face": {
+      "middle": 108.5,
+      "radius": 112.8,
+      "lens": 36.0,
+      "parts": {
+        "lens-left": {
+          "src": "bone-lens-left",
+          "x": 1,
+          "y": 118,
+          "w": 110,
+          "h": 84
+        },
+        "lid-left": {
+          "src": "bone-lid-left",
+          "x": 1,
+          "y": 118,
+          "w": 110,
+          "h": 84
+        },
+        "brow-left": {
+          "src": "bone-brow-left",
+          "x": 38,
+          "y": 85,
+          "w": 65,
+          "h": 30,
+          "radius": 73.3
+        },
+        "lens-right": {
+          "src": "bone-lens-right",
+          "x": 107,
+          "y": 118,
+          "w": 111,
+          "h": 83
+        },
+        "lid-right": {
+          "src": "bone-lid-right",
+          "x": 107,
+          "y": 118,
+          "w": 111,
+          "h": 83
+        },
+        "brow-right": {
+          "src": "bone-brow-right",
+          "x": 116,
+          "y": 84,
+          "w": 64,
+          "h": 31,
+          "radius": 74.4
+        },
+        "nose": {
+          "src": "bone-nose",
+          "x": 86,
+          "y": 165,
+          "w": 47,
+          "h": 40,
+          "radius": 51.8
+        },
+        "mouth": {
+          "src": "bone-mouth",
+          "x": 84,
+          "y": 208,
+          "w": 53,
+          "h": 20,
+          "radius": 56.2
+        }
       },
-      "closed": {
-        "src": "bone-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 81.8,
+          "y": 208.3,
+          "w": 58.3,
+          "h": 37.9,
+          "radius": 68.0
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 84.0,
+          "y": 205.9,
+          "w": 54.0,
+          "h": 35.1,
+          "radius": 60.8
+        }
       }
     }
   },
@@ -99,7 +182,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "bone-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -118,7 +209,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "bone-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

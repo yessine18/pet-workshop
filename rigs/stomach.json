@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "stomach-body-neutral"
+    "bare": {
+      "src": "stomach-bare"
+    },
+    "back": {
+      "src": "stomach-back"
+    },
+    "face": {
+      "middle": 180.0,
+      "radius": 128.8,
+      "lens": 40.0,
+      "parts": {
+        "lens-left": {
+          "src": "stomach-lens-left",
+          "x": 55,
+          "y": 120,
+          "w": 121,
+          "h": 93
+        },
+        "lid-left": {
+          "src": "stomach-lid-left",
+          "x": 55,
+          "y": 120,
+          "w": 121,
+          "h": 93
+        },
+        "brow-left": {
+          "src": "stomach-brow-left",
+          "x": 101,
+          "y": 83,
+          "w": 67,
+          "h": 36,
+          "radius": 82.2
+        },
+        "lens-right": {
+          "src": "stomach-lens-right",
+          "x": 172,
+          "y": 120,
+          "w": 119,
+          "h": 93
+        },
+        "lid-right": {
+          "src": "stomach-lid-right",
+          "x": 172,
+          "y": 120,
+          "w": 119,
+          "h": 93
+        },
+        "brow-right": {
+          "src": "stomach-brow-right",
+          "x": 180,
+          "y": 84,
+          "w": 69,
+          "h": 35,
+          "radius": 71.8
+        },
+        "nose": {
+          "src": "stomach-nose",
+          "x": 149,
+          "y": 173,
+          "w": 51,
+          "h": 43,
+          "radius": 99.9
+        },
+        "mouth": {
+          "src": "stomach-mouth",
+          "x": 144,
+          "y": 220,
+          "w": 60,
+          "h": 20,
+          "radius": 91.8
+        }
       },
-      "closed": {
-        "src": "stomach-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 142.6,
+          "y": 216.9,
+          "w": 64.8,
+          "h": 42.1,
+          "radius": 88.2
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 145.0,
+          "y": 214.2,
+          "w": 60.0,
+          "h": 39.0,
+          "radius": 90.0
+        }
       }
     }
   },
@@ -91,7 +174,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "stomach-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -110,7 +201,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "stomach-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

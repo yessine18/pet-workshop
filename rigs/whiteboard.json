@@ -10,17 +10,93 @@
       0,
       0
     ],
-    "faces": {
-      "neutral": {
-        "src": "whiteboard-body-neutral"
-      },
-      "closed": {
-        "src": "whiteboard-body-closed"
-      }
-    },
     "base": [
       -133,
       -111
-    ]
+    ],
+    "bare": {
+      "src": "whiteboard-bare"
+    },
+    "back": {
+      "src": "whiteboard-back"
+    },
+    "face": {
+      "middle": 152.0,
+      "radius": 150.0,
+      "lens": 33.0,
+      "parts": {
+        "lens-left": {
+          "src": "whiteboard-lens-left",
+          "x": 68,
+          "y": 47,
+          "w": 96,
+          "h": 79
+        },
+        "lid-left": {
+          "src": "whiteboard-lid-left",
+          "x": 68,
+          "y": 47,
+          "w": 96,
+          "h": 79
+        },
+        "brow-left": {
+          "src": "whiteboard-brow-left",
+          "x": 92,
+          "y": 17,
+          "w": 61,
+          "h": 31,
+          "radius": 135.9
+        },
+        "lens-right": {
+          "src": "whiteboard-lens-right",
+          "x": 160,
+          "y": 47,
+          "w": 87,
+          "h": 75
+        },
+        "lid-right": {
+          "src": "whiteboard-lid-right",
+          "x": 160,
+          "y": 47,
+          "w": 87,
+          "h": 75
+        },
+        "brow-right": {
+          "src": "whiteboard-brow-right",
+          "x": 166,
+          "y": 17,
+          "w": 61,
+          "h": 29,
+          "radius": 135.9
+        },
+        "nose": {
+          "src": "whiteboard-nose",
+          "x": 143,
+          "y": 90,
+          "w": 43,
+          "h": 38,
+          "radius": 134.1
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 137.3,
+          "y": 129.3,
+          "w": 53.5,
+          "h": 34.7,
+          "radius": 133.2
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 139.2,
+          "y": 127.1,
+          "w": 49.5,
+          "h": 32.2,
+          "radius": 133.2
+        }
+      }
+    },
+    "flat": 0.14
   }
 }

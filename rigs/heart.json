@@ -1,25 +1,210 @@
 {
   "height": 570,
   "width": 440,
-  "tube": { "root": 62, "width": 25, "flow": 0.22, "colors": ["#c8373b", "#e94a4b", "#f58f8b"] },
+  "tube": {
+    "root": 62,
+    "width": 25,
+    "flow": 0.22,
+    "colors": [
+      "#c8373b",
+      "#e94a4b",
+      "#f58f8b"
+    ]
+  },
   "body": {
-    "x": -179, "y": -569, "pivot": [0, -175],
-    "faces": {
-      "neutral": { "src": "heart-body-neutral" },
-      "joy": { "src": "heart-body-joy" },
-      "sad": { "src": "heart-body-sad" },
-      "closed": { "src": "heart-body-closed" }
+    "x": -179,
+    "y": -569,
+    "pivot": [
+      0,
+      -175
+    ],
+    "bare": {
+      "src": "heart-bare"
+    },
+    "back": {
+      "src": "heart-back"
+    },
+    "face": {
+      "middle": 173.5,
+      "radius": 176.6,
+      "lens": 56.5,
+      "parts": {
+        "lens-left": {
+          "src": "heart-lens-left",
+          "x": 7,
+          "y": 158,
+          "w": 175,
+          "h": 132
+        },
+        "lid-left": {
+          "src": "heart-lid-left",
+          "x": 6,
+          "y": 154,
+          "w": 176,
+          "h": 133
+        },
+        "brow-left": {
+          "src": "heart-brow-left",
+          "x": 66,
+          "y": 100,
+          "w": 100,
+          "h": 45,
+          "radius": 148.1
+        },
+        "lens-right": {
+          "src": "heart-lens-right",
+          "x": 178,
+          "y": 159,
+          "w": 167,
+          "h": 130
+        },
+        "lid-right": {
+          "src": "heart-lid-right",
+          "x": 178,
+          "y": 159,
+          "w": 167,
+          "h": 131
+        },
+        "brow-right": {
+          "src": "heart-brow-right",
+          "x": 190,
+          "y": 102,
+          "w": 104,
+          "h": 81,
+          "radius": 154.3
+        },
+        "nose": {
+          "src": "heart-nose",
+          "x": 143,
+          "y": 233,
+          "w": 71,
+          "h": 62,
+          "radius": 127.4
+        },
+        "mouth": {
+          "src": "heart-mouth",
+          "x": 139,
+          "y": 289,
+          "w": 87,
+          "h": 38,
+          "radius": 101.2
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 136.2,
+          "y": 288.0,
+          "w": 91.5,
+          "h": 59.5,
+          "radius": 89.5
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 139.6,
+          "y": 284.3,
+          "w": 84.8,
+          "h": 55.1,
+          "radius": 95.9
+        }
+      }
     }
   },
-  "arms": { "upper": 88, "lower": 84, "left": [-146, -322], "right": [146, -322] },
+  "arms": {
+    "upper": 88,
+    "lower": 84,
+    "left": [
+      -146,
+      -322
+    ],
+    "right": [
+      146,
+      -322
+    ]
+  },
   "legs": {
     "length": 156,
-    "left": { "hip": [-48, -212], "ankle": [-52, -76], "shoe": { "src": "heart-shoe-left", "ankle": [61, 10] } },
-    "right": { "hip": [46, -212], "ankle": [50, -76], "shoe": { "src": "heart-shoe-right", "ankle": [36, 10] } }
+    "left": {
+      "hip": [
+        -48,
+        -212
+      ],
+      "ankle": [
+        -52,
+        -76
+      ],
+      "shoe": {
+        "src": "heart-shoe-left",
+        "ankle": [
+          61,
+          10
+        ],
+        "back": {
+          "src": "heart-heel-left",
+          "ankle": [
+            99.2,
+            38.400000000000006
+          ],
+          "scale": 0.625
+        }
+      }
+    },
+    "right": {
+      "hip": [
+        46,
+        -212
+      ],
+      "ankle": [
+        50,
+        -76
+      ],
+      "shoe": {
+        "src": "heart-shoe-right",
+        "ankle": [
+          36,
+          10
+        ],
+        "back": {
+          "src": "heart-heel-right",
+          "ankle": [
+            99.2,
+            38.400000000000006
+          ],
+          "scale": 0.625
+        }
+      }
+    }
   },
   "hands": {
-    "open": { "src": "glove-open", "wrist": [86.4, 160], "angle": 0, "scale": 0.625, "reach": 88 },
-    "fist": { "src": "glove-fist", "wrist": [86.4, 160], "angle": 0, "scale": 0.625, "reach": 64 },
-    "palm": { "src": "glove-open", "wrist": [86.4, 160], "angle": 0, "scale": 0.625, "reach": 88 }
+    "open": {
+      "src": "glove-open",
+      "wrist": [
+        86.4,
+        160
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    },
+    "fist": {
+      "src": "glove-fist",
+      "wrist": [
+        86.4,
+        160
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 64
+    },
+    "palm": {
+      "src": "glove-open",
+      "wrist": [
+        86.4,
+        160
+      ],
+      "angle": 0,
+      "scale": 0.625,
+      "reach": 88
+    }
   }
 }

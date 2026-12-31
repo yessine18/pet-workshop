@@ -2,7 +2,7 @@
 """Turn flat pets into puppets, with or without limbs: python scripts/build_rigs.py [pet ...]
 
 Finds shoulders and hips from each pet's outline and writes rigs/<id>.json plus
-the images it needs in rigs/parts/. Run process_pets.py afterwards. Heart and
+the images it needs in rigs/parts/. Run split_faces.py and process_pets.py afterwards. Heart and
 Chrono are not in this list: their rigs are placed by hand, and share the
 blue gloves made here. Avatar has build_avatar.py.
 """
@@ -160,11 +160,13 @@ def build(pet: str) -> str:
         x0, y0 = sculpt.FOOT_BOX[:2]
         for name, side in (("left", -1), ("right", 1)):
             save(f"foot-{name}", sculpt.foot(style, side, main or tuple(color), accent or tuple(color)))
+            save(f"heel-{name}", sculpt.foot(style, side, main or tuple(color), accent or tuple(color), back=True))
             sink = 32 if style == "cloud" else 0  # the leg stands inside it
             legs[name] = {
                 "hip": hips[name],
                 "ankle": [hips[name][0] + side * 5, sink - GROUND_TO_ANKLE],
-                "shoe": {"src": f"{pet}-foot-{name}", "ankle": [-x0 * sculpt.PIXELS, (sink - y0) * sculpt.PIXELS], "scale": size, "over": True},
+                "shoe": {"src": f"{pet}-foot-{name}", "ankle": [-x0 * sculpt.PIXELS, (sink - y0) * sculpt.PIXELS], "scale": size, "over": True,
+                         "back": {"src": f"{pet}-heel-{name}", "ankle": [-x0 * sculpt.PIXELS, (sink - y0) * sculpt.PIXELS], "scale": size}},
             }
 
     hands = {}

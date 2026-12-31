@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "gallbladder-body-neutral"
+    "bare": {
+      "src": "gallbladder-bare"
+    },
+    "back": {
+      "src": "gallbladder-back"
+    },
+    "face": {
+      "middle": 126.5,
+      "radius": 131.3,
+      "lens": 44.0,
+      "parts": {
+        "lens-left": {
+          "src": "gallbladder-lens-left",
+          "x": 0,
+          "y": 151,
+          "w": 128,
+          "h": 102
+        },
+        "lid-left": {
+          "src": "gallbladder-lid-left",
+          "x": 0,
+          "y": 151,
+          "w": 128,
+          "h": 102
+        },
+        "brow-left": {
+          "src": "gallbladder-brow-left",
+          "x": 47,
+          "y": 111,
+          "w": 73,
+          "h": 37,
+          "radius": 88.7
+        },
+        "lens-right": {
+          "src": "gallbladder-lens-right",
+          "x": 124,
+          "y": 150,
+          "w": 130,
+          "h": 102
+        },
+        "lid-right": {
+          "src": "gallbladder-lid-right",
+          "x": 124,
+          "y": 150,
+          "w": 130,
+          "h": 102
+        },
+        "brow-right": {
+          "src": "gallbladder-brow-right",
+          "x": 134,
+          "y": 111,
+          "w": 74,
+          "h": 37,
+          "radius": 88.7
+        },
+        "nose": {
+          "src": "gallbladder-nose",
+          "x": 97,
+          "y": 208,
+          "w": 57,
+          "h": 48,
+          "radius": 100.4
+        },
+        "mouth": {
+          "src": "gallbladder-mouth",
+          "x": 97,
+          "y": 256,
+          "w": 62,
+          "h": 24,
+          "radius": 89.5
+        }
       },
-      "closed": {
-        "src": "gallbladder-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 93.4,
+          "y": 254.4,
+          "w": 71.3,
+          "h": 46.3,
+          "radius": 82.4
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 96.0,
+          "y": 251.5,
+          "w": 66.0,
+          "h": 42.9,
+          "radius": 85.0
+        }
       }
     }
   },
@@ -90,7 +173,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "gallbladder-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -109,7 +200,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "gallbladder-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

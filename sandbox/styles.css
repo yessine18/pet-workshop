@@ -81,8 +81,9 @@ button[aria-pressed="true"] { background: var(--accent); border-color: var(--acc
 }
 .scene[data-background="dark"] .pet { --pet-shadow-color: rgb(0 0 0 / 0.55); --pet-zzz-color: #a9b8ff; }
 
-.scene .pet-stage { flex: 1; }
-.ground { height: 64px; border-top: 2px solid var(--edge); background: var(--floor); }
+/* The floor is deep enough to walk away on; see `depth` in app.js. */
+.scene .pet-stage { flex: 1; margin-bottom: 26px; }
+.ground { position: absolute; right: 0; bottom: 0; left: 0; height: 170px; border-top: 2px solid var(--edge); background: var(--floor); }
 .scene .pet-stage { z-index: 1; }
 
 .backgrounds { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; gap: 6px; }
@@ -124,6 +125,8 @@ button[aria-pressed="true"] { background: var(--accent); border-color: var(--acc
 .panel section { display: grid; gap: 10px; }
 .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .actions button { padding: 0 4px; }
+.views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.views button { padding: 0 4px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .quiet { min-height: 28px; padding: 0 8px; border-color: transparent; background: none; color: var(--accent); }
 

@@ -10,12 +10,95 @@
       0,
       -164
     ],
-    "faces": {
-      "neutral": {
-        "src": "bladder-body-neutral"
+    "bare": {
+      "src": "bladder-bare"
+    },
+    "back": {
+      "src": "bladder-back"
+    },
+    "face": {
+      "middle": 122.0,
+      "radius": 126.7,
+      "lens": 41.0,
+      "parts": {
+        "lens-left": {
+          "src": "bladder-lens-left",
+          "x": 0,
+          "y": 117,
+          "w": 124,
+          "h": 95
+        },
+        "lid-left": {
+          "src": "bladder-lid-left",
+          "x": 0,
+          "y": 116,
+          "w": 124,
+          "h": 96
+        },
+        "brow-left": {
+          "src": "bladder-brow-left",
+          "x": 42,
+          "y": 71,
+          "w": 74,
+          "h": 50,
+          "radius": 89.1
+        },
+        "lens-right": {
+          "src": "bladder-lens-right",
+          "x": 120,
+          "y": 117,
+          "w": 125,
+          "h": 95
+        },
+        "lid-right": {
+          "src": "bladder-lid-right",
+          "x": 120,
+          "y": 117,
+          "w": 125,
+          "h": 95
+        },
+        "brow-right": {
+          "src": "bladder-brow-right",
+          "x": 129,
+          "y": 71,
+          "w": 74,
+          "h": 49,
+          "radius": 89.1
+        },
+        "nose": {
+          "src": "bladder-nose",
+          "x": 95,
+          "y": 168,
+          "w": 53,
+          "h": 46,
+          "radius": 99.0
+        },
+        "mouth": {
+          "src": "bladder-mouth",
+          "x": 96,
+          "y": 221,
+          "w": 51,
+          "h": 17,
+          "radius": 70.2
+        }
       },
-      "closed": {
-        "src": "bladder-body-closed"
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 88.8,
+          "y": 216.5,
+          "w": 66.4,
+          "h": 43.2,
+          "radius": 56.7
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 91.2,
+          "y": 213.8,
+          "w": 61.5,
+          "h": 40.0,
+          "radius": 63.0
+        }
       }
     }
   },
@@ -46,7 +129,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "bladder-heel-left",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     },
     "right": {
@@ -65,7 +156,15 @@
           41.6
         ],
         "scale": 0.625,
-        "over": true
+        "over": true,
+        "back": {
+          "src": "bladder-heel-right",
+          "ankle": [
+            99.2,
+            41.6
+          ],
+          "scale": 0.625
+        }
       }
     }
   }

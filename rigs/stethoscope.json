@@ -10,17 +10,101 @@
       0,
       0
     ],
-    "faces": {
-      "neutral": {
-        "src": "stethoscope-body-neutral"
-      },
-      "closed": {
-        "src": "stethoscope-body-closed"
-      }
-    },
     "base": [
       -57,
       56
-    ]
+    ],
+    "bare": {
+      "src": "stethoscope-bare"
+    },
+    "back": {
+      "src": "stethoscope-back"
+    },
+    "face": {
+      "middle": 98.5,
+      "radius": 97.5,
+      "lens": 28.5,
+      "parts": {
+        "lens-left": {
+          "src": "stethoscope-lens-left",
+          "x": 22,
+          "y": 192,
+          "w": 78,
+          "h": 66
+        },
+        "lid-left": {
+          "src": "stethoscope-lid-left",
+          "x": 22,
+          "y": 192,
+          "w": 78,
+          "h": 68
+        },
+        "brow-left": {
+          "src": "stethoscope-brow-left",
+          "x": 40,
+          "y": 168,
+          "w": 56,
+          "h": 27,
+          "radius": 77.0
+        },
+        "lens-right": {
+          "src": "stethoscope-lens-right",
+          "x": 96,
+          "y": 189,
+          "w": 81,
+          "h": 70
+        },
+        "lid-right": {
+          "src": "stethoscope-lid-right",
+          "x": 96,
+          "y": 189,
+          "w": 81,
+          "h": 70
+        },
+        "brow-right": {
+          "src": "stethoscope-brow-right",
+          "x": 103,
+          "y": 167,
+          "w": 55,
+          "h": 28,
+          "radius": 76.0
+        },
+        "nose": {
+          "src": "stethoscope-nose",
+          "x": 81,
+          "y": 229,
+          "w": 39,
+          "h": 33,
+          "radius": 86.9
+        },
+        "mouth": {
+          "src": "stethoscope-mouth",
+          "x": 72,
+          "y": 261,
+          "w": 51,
+          "h": 18,
+          "radius": 80.5
+        }
+      },
+      "mouths": {
+        "joy": {
+          "src": "mouth-joy",
+          "x": 75.9,
+          "y": 259.9,
+          "w": 46.2,
+          "h": 30.0,
+          "radius": 77.9
+        },
+        "sad": {
+          "src": "mouth-sad",
+          "x": 77.6,
+          "y": 258.0,
+          "w": 42.8,
+          "h": 27.8,
+          "radius": 78.8
+        }
+      }
+    },
+    "flat": 0.3
   }
 }

@@ -2,7 +2,8 @@
 <!-- Every puppet movement frame by frame, for judging by eye.
      Open /tests/filmstrip.html?pet=heart&moves=walk,wave through scripts/serve.py.
      ?pet=all&moves=wave&at=0.4 compares every puppet at one moment instead;
-     &only=brain,drop picks some. -->
+     &only=brain,drop picks some. Besides the movements there are "up" and "down"
+     (walking away and closer), "view:80" (degrees) and "face:joy". -->
 <html lang="en">
 <meta charset="utf-8">
 <title>Filmstrip</title>
@@ -12,6 +13,7 @@
   body { margin: 8px; background: #eef3f0; font: 13px system-ui, sans-serif; }
   .strip { display: flex; align-items: end; gap: 6px; border-bottom: 1px solid #b9c8bf; height: 176px; margin-bottom: 10px; }
   .strip b { width: 44px; }
+  .still { transform: none !important; }
   .cell { width: 128px; height: 120px; }
   .all .strip { flex-wrap: wrap; height: auto; row-gap: 60px; padding-top: 50px; }
   .big .cell { width: 250px; height: 230px; } .big .strip { height: 300px; } .big { width: 2400px }
@@ -56,13 +58,17 @@
       cell.append(document.createElement("div"));
       strip.append(cell);
       // Walk along an endless strip, then draw the pet in its cell.
-      const wide = move === "walk" ? document.createElement("div") : null;
-      if (wide) Object.defineProperty(wide, "clientWidth", { value: 2000 });
-      const pet = new PetController(cell.firstChild, { pet: cells[i], size, container: wide ?? cell });
+      const walking = ["walk", "up", "down"].includes(move);
+      const wide = walking ? document.createElement("div") : null;
+      if (wide) for (const side of ["clientWidth", "clientHeight"]) Object.defineProperty(wide, side, { value: 2000 });
+      const pet = new PetController(cell.firstChild, { pet: cells[i], size, container: wide ?? cell, positionY: move === "down" ? 1500 : 0 });
       await pet.ready;
-      if (move !== "idle") pet.setState(move);
-      run(0.3 * (move === "walk") + lengths[move] * (all ? Number(query.get("at") ?? 0.4) : (i + 0.5) / 9));
-      if (wide) cell.firstChild.style.transform = "none";
+      if (move.startsWith("view:")) pet.setView(Number(move.slice(5)));
+      else if (move.startsWith("face:")) pet.pose({ face: move.slice(5), view: 0 });
+      else if (move === "up" || move === "down") pet.walk(move);
+      else if (move !== "idle") pet.setState(move);
+      run(0.3 * walking + (lengths[move] ?? (walking ? 0.86 : 1)) * (all ? Number(query.get("at") ?? 0.4) : (i + 0.5) / 9));
+      if (wide) cell.firstChild.classList.add("still");
       queue.clear();
     }
   }
