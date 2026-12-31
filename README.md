@@ -151,11 +151,11 @@ These act at once and return nothing:
 
 Read-only: `state`, `direction`, `position`, `positionY`, `bounds` (`min`, `max`, `maxY`), `speed`, `animation`, `pet`, `paused`, `prefersReducedMotion`, `can(state)` (has the limbs for it), `canEnter(state)` (and may do it right now), and `ready`, a promise for the first image.
 
-`position` is the left edge of the visible character, measured from the container's left edge. `positionY` is its height above the ground line. Once a pet has walked up or down, its `z-index` follows, so pets in front cover pets further back. Pets keep their size at any distance.
+`position` is the left edge of the visible character, measured from the container's left edge. `positionY` is its height above the ground line. Once a pet has walked up or down, its `z-index` follows, so pets in front cover pets further back. Further back a pet looks smaller and walks slower; `perspective: 0` turns that off.
 
 ### Constructor options
 
-`pet`, `container` (default: parent element), `position`, `positionY`, `depth` (how far up it may walk in px; default: as far as the container has room, 0 for a flat line), `direction`, `speed` (120), `size`, `intensity`, `duration`, `autonomous`, `random`, and `reducedMotion`: `"auto"` follows the system, `"always"` or `"never"` override it.
+`pet`, `container` (default: parent element), `position`, `positionY`, `depth` (how far up it may walk in px; default: as far as the container has room, 0 for a flat line), `perspective` (0.25; how much smaller a pet gets further back), `direction`, `speed` (120), `size`, `intensity`, `duration`, `autonomous`, `random`, and `reducedMotion`: `"auto"` follows the system, `"always"` or `"never"` override it.
 
 ### Events
 

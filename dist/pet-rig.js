@@ -838,12 +838,13 @@ export class PetRig {
 
         // Turned aside, one arm is in front of the body and the other behind it.
         const depth = -sign * aside;
-        const place = depth > 0.5 ? "near" : depth < -0.5 ? "far" : "side";
+        const place = depth > 0.5 ? "near" : depth < -0.5 ? (inFront || !legs ? "far" : "farthest") : "side";
         const arm = nodes[`${side}Arm`];
         if (arm.place !== place) {
           arm.place = place;
           const parts = [hand.group, ...(hand.sleeve ? [hand.sleeve.group] : [])];
           if (place === "near") nodes.body.after(arm.group, ...parts);
+          else if (place === "farthest") nodes.legLayer.prepend(arm.group, ...parts); // behind the legs too
           else {
             nodes.armLayer.append(arm.group);
             if (place === "far") nodes.armLayer.append(...parts);
@@ -881,7 +882,8 @@ export class PetRig {
         drawLimb(limb, legs.tube ?? tube, curve, this.#clock, inFront ? 0 : 1);
         // Both feet point where the pet walks. Heels show from behind.
         const behind = Boolean(heel) && across < -0.4;
-        const toes = turn * sign < 0 ? mix(1, -1, abs(turn)) : 1;
+        const flip = turn * sign < 0 ? mix(1, -1, abs(turn)) : 1;
+        const toes = Math.sign(flip || 1) * max(abs(flip), 0.7); // seen from its tip a shoe is narrow, not flat
         holder.setAttribute("transform", `translate(${n(ankle[0])} ${n(ankle[1])}) rotate(${n(pose[`${side}Turn`])}) scale(${(behind ? 1 : toes).toFixed(2)} 1)`);
         shoe.setAttribute("display", behind ? "none" : "inline");
         heel?.setAttribute("display", behind ? "inline" : "none");
@@ -938,18 +940,21 @@ export class PetRig {
     const { middle } = face;
     // Flat things foreshorten evenly; round ones carry their face around the curve.
     const round = clamp01((flat - 0.3) / 0.5);
-    const at = (x, radius) => {
+    const at = (x, radius, stiff) => {
       const away = x - middle;
       if (face.fixed) return middle + away * hypot(across, flat * aside);
       const curved = radius * sin(Math.asin(min(max(away / radius, -0.995), 0.995)) + angle);
-      return middle + mix(away * across + radius * 0.05 * aside, curved, round);
+      // Glasses are stiff: they turn as one piece in front of the face.
+      const turned = stiff ? mix(curved, away * cos(angle) + face.radius * 0.45 * sin(angle), 0.65) : curved;
+      return middle + mix(away * across + radius * 0.05 * aside, turned, round);
     };
     for (const [name, { part, node }] of Object.entries(features)) {
       const shown = name.startsWith("lens") ? !closed : name.startsWith("lid") ? closed : name in face.mouths || name === "mouth" ? name === mouth : true;
       const out = name === "nose" ? 0.07 : 0; // the nose sticks out
       const radius = min(part.radius ?? face.radius, face.radius);
-      const left = at(part.x, radius) + out * radius * aside;
-      const right = at(part.x + part.w, radius) + out * radius * aside;
+      const stiff = /^(lens|lid|brow)/.test(name);
+      const left = at(part.x, radius, stiff) + out * radius * aside;
+      const right = at(part.x + part.w, radius, stiff) + out * radius * aside;
       const width = (right - left) / part.w;
       if (!shown || across < 0 || width < 0.04) {
         node.setAttribute("display", "none");

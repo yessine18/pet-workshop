@@ -49,6 +49,7 @@
   box-sizing: border-box;
   width: var(--pet-size);
   height: var(--pet-size);
+  transform-origin: 50% calc((1 - var(--pet-ground-inset)) * 100%); /* shrinks towards its feet */
   isolation: isolate;
   user-select: none;
   -webkit-user-select: none;

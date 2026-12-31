@@ -253,6 +253,19 @@ export const groups = {
       equal(await flatFloor.pet.walkTo(50, 80), true);
       equal(flatFloor.pet.positionY, 0);
     },
+    async "gets smaller further back, standing on the same spot"() {
+      const { pet, element, stage } = await make({ pet: puppet, size: 100 });
+      const feet = () => stage.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom;
+      const size = () => element.getBoundingClientRect().height;
+      pet.setPosition(60, 0);
+      equal(size(), 100);
+      pet.setPosition(60, 100);
+      assert(Math.abs(size() - 80) < 0.1, `height ${size()}`);
+      assert(Math.abs(feet() - 100) < 1, `feet at ${feet()}`);
+      const plain = await make({ size: 100, perspective: 0 });
+      plain.pet.setPosition(0, 100);
+      equal(plain.element.getBoundingClientRect().height, 100);
+    },
     async "an animated picture rests while the pet is paused"() {
       const moving = { ...heart, animated: { src: pets.find((p) => p.id === "brain").src, frames: 2 } };
       const { pet, sprite } = await make({ pet: moving });

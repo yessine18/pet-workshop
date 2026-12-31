@@ -161,6 +161,7 @@ export class PetController {
   #x = 0; // left edge of the visible character, px from the container's left
   #y = 0; // px above the ground line: further back on the floor
   #layout = { min: 0, max: 0, maxY: 0, offset: 0 };
+  #perspective; // how much smaller it gets further back
   #depth; // how far back the floor goes; unset: as far as the container allows
   #walk = null; // { target, targetY, velocity, last }
   #frame = 0;
@@ -189,6 +190,8 @@ export class PetController {
    * @param {number} [options.positionY=0] Start height above the ground line, px.
    * @param {number} [options.depth] How far up it may walk, px (default: as far
    *   as the container has room).
+   * @param {number} [options.perspective=0.25] How much smaller it gets further
+   *   back; 0 keeps its size.
    * @param {"left"|"right"} [options.direction]
    * @param {number} [options.speed=120] Walking speed, px per second.
    * @param {number} [options.size] Display size in px.
@@ -219,6 +222,7 @@ export class PetController {
     }
     this.#reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+    this.#perspective = finite(options.perspective ?? 0.25, "perspective");
     if (options.depth !== undefined) this.#depth = finite(options.depth, "depth");
     this.#speed = finite(options.speed ?? 120, "speed", 1);
     this.#applyWalkRate();
@@ -682,10 +686,11 @@ export class PetController {
       walk.velocity + acceleration * dt,
       Math.sqrt(2 * acceleration * remaining) + 4, // brake for a soft stop
     );
-    const travel = walk.velocity * dt;
+    // Further back it is smaller, and so are its steps.
+    const travel = walk.velocity * dt * this.#scale;
     // Walking backwards, away from where it faces, reverses the steps.
     const forwards = Math.abs(dx) < 0.01 || (dx > 0) === (this.#direction === "right");
-    this.#travel += forwards ? travel : -travel;
+    this.#travel += (forwards ? travel : -travel) / this.#scale;
     if (remaining - travel < 0.5) {
       this.#place(walk.target, walk.targetY);
       this.#finish(this.#token);
@@ -695,12 +700,16 @@ export class PetController {
     this.#requestFrame();
   }
 
+  get #scale() {
+    return 1 / (1 + (this.#perspective * this.#y) / (this.#width || 160));
+  }
+
   #place(x, y = this.#y) {
     this.#x = x;
     // Who stands closer to the viewer is drawn over who stands further back.
     if (y !== this.#y || y) this.#element.style.zIndex = String(Math.max(0, Math.round(this.#layout.maxY - y)));
     this.#y = y;
-    this.#element.style.transform = `translate3d(${(x - this.#layout.offset).toFixed(2)}px, ${(-y).toFixed(2)}px, 0)`;
+    this.#element.style.transform = `translate3d(${(x - this.#layout.offset).toFixed(2)}px, ${(-y).toFixed(2)}px, 0)${this.#scale < 1 ? ` scale(${this.#scale.toFixed(4)})` : ""}`;
   }
 
   /** Read layout once per resize, so walking never has to. */
